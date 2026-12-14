@@ -1,3 +1,20 @@
+<p align="center"><img src=".github/assets/banner.svg" alt="CollegeStat: find universities, compare options and plan applications with sourced data" width="100%"></p>
+
+<p align="center">
+  <a href="https://collegestat.xyz"><img src="https://img.shields.io/badge/live-collegestat.xyz-0061fc" alt="live site"></a>
+  <a href="https://github.com/britexstudy-gif/CollegeStat/actions/workflows/checks.yml"><img src="https://github.com/britexstudy-gif/CollegeStat/actions/workflows/checks.yml/badge.svg" alt="checks"></a>
+  <img src="https://img.shields.io/badge/React-19-0061fc" alt="React 19">
+  <img src="https://img.shields.io/badge/TypeScript-strict-0061fc" alt="TypeScript">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-070d22" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  <a href="#run-locally">Run locally</a> ·
+  <a href="#product">Product</a> ·
+  <a href="#repository-map">Repository map</a> ·
+  <a href="#check-changes">Check changes</a>
+</p>
+
 # CollegeStat
 
 Find universities, compare your options, and plan an application using sourced information.
