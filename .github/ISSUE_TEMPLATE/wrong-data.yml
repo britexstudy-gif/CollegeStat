@@ -1,0 +1,28 @@
+name: Report wrong data
+description: A number, date or fact on CollegeStat is wrong or out of date.
+title: "[Data] "
+labels: ["data"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page on CollegeStat
+      description: Link to the university or page with the problem.
+      placeholder: https://collegestat.xyz/...
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong?
+      placeholder: "Tuition shows $12,000 but the official page says $14,500 for 2026–27."
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source
+      description: A link to the university's own page or an official dataset. We need this to change anything.
+      placeholder: https://
+    validations:
+      required: true

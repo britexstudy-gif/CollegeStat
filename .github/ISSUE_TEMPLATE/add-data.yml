@@ -1,0 +1,26 @@
+name: Suggest something to add
+description: A university, scholarship, deadline or source that is missing.
+title: "[Add] "
+labels: ["data", "enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What do you want to add?
+      options: [University, Scholarship or funding, Application deadline, Program or degree, Data source, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Details
+      placeholder: "Name, country, and what should appear on CollegeStat."
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source
+      placeholder: https://
+    validations:
+      required: true
