@@ -13,6 +13,8 @@ export const WORKER_CACHING_EXPORTS = {
 export function applyWorkerCachingExports(wranglerConfigPath: string): boolean {
   if (!existsSync(wranglerConfigPath)) return false;
   const config = JSON.parse(readFileSync(wranglerConfigPath, "utf8")) as Record<string, unknown>;
+  // @cloudflare/vite-plugin 1.37 emits legacy_env, which Wrangler 4.153+ rejects.
+  delete config.legacy_env;
   const existing =
     config.exports && typeof config.exports === "object"
       ? (config.exports as Record<string, unknown>)

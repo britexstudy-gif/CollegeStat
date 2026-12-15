@@ -69,10 +69,11 @@ test("applyWorkerCachingExports writes CachedPage Workers Caching exports into w
   const dir = mkdtempSync(join(tmpdir(), "cs-wrangler-"));
   try {
     const file = join(dir, "wrangler.json");
-    writeFileSync(file, JSON.stringify({ name: "collegestat" }));
+    writeFileSync(file, JSON.stringify({ name: "collegestat", legacy_env: true }));
     assert.equal(applyWorkerCachingExports(file), true);
     const updated = JSON.parse(readFileSync(file, "utf8"));
     assert.deepEqual(updated.exports, WORKER_CACHING_EXPORTS);
+    assert.equal("legacy_env" in updated, false);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
