@@ -4,7 +4,7 @@
  */
 export function defersPublicCatalogue(pathname: string): boolean {
   return (
-    /^\/(?:auth|staff|admin|dashboard|articles|rankings|scholarships|guides|uz|ru)(?:\/|$)/.test(pathname) ||
+    /^\/(?:auth|staff|admin|dashboard|articles|rankings|scholarships|guides|uz|ru|university)(?:\/|$)/.test(pathname) ||
     ["/dashboard", "/profile", "/saved"].includes(pathname)
   );
 }

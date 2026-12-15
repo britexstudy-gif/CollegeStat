@@ -10,10 +10,9 @@ import { EmptyState } from "@/components/college/primitives";
 import { useCollege } from "@/components/college/provider";
 import { useT } from "@/components/college/i18n";
 import { rememberUniversity } from "@/components/college/recent-exploration";
-import { UniversityQuickStart } from "@/components/college/university-quickstart";
+import { SignedInFitBanner, UniversitySidebar } from "@/components/college/university-quickstart";
 import { useChanceProfile } from "@/components/college/admission-chip";
 import { SectionNav, UniversityHeader } from "@/components/college/university-profile-header";
-import { EssentialsCheck } from "@/components/college/essentials-check";
 import {
   ApplyBody, CheckedLine, CostsBody, FaqBody, applyChecked, costsChecked, GuidesBody, SourcesLine, OutcomesBody, OverviewBody, ProfileCard, RankingsBody, ScholarshipsBody, outcomesData,
 } from "@/components/college/university-profile-sections";
@@ -248,22 +247,25 @@ export default function UniversityPage({
     }
   };
   return (
-    <div className="up-page" data-shell={dashboard ? "dashboard" : "public"}>
-      <Link className="up-back" href="/universities">← {t("up.back")}</Link>
+    <div className="up-page" data-shell={dashboard ? "dashboard" : "public"} data-signed-in={signedIn ? "true" : "false"}>
       <UniversityHeader university={u} foundedFallback={extras.facts?.founded?.year} typeFallback={extras.facts?.type?.value} />
-      <EssentialsCheck university={u} />
-      <UniversityQuickStart university={u} view={view} signedIn={signedIn} />
-      {sections.length > 1 && <SectionNav sections={sections} initial={target && sections.includes(target) ? target : null} />}
-      <div className="up-sections">
-        {sections.map(card)}
-        {extras.guides && (
-          <ProfileCard id="guides" title={t("ud.guides.title", { country: countryName(u.country_code) })}>
-            <GuidesBody items={extras.guides} />
-          </ProfileCard>
-        )}
+      <SignedInFitBanner university={u} view={view} signedIn={signedIn} />
+      <div className="up-layout">
+        <div className="up-main">
+          {sections.length > 1 && <SectionNav sections={sections} initial={target && sections.includes(target) ? target : null} />}
+          <div className="up-sections">
+            {sections.map(card)}
+            {extras.guides && (
+              <ProfileCard id="guides" title={t("ud.guides.title", { country: countryName(u.country_code) })}>
+                <GuidesBody items={extras.guides} />
+              </ProfileCard>
+            )}
+          </div>
+          <DataGaps name={name} website={u.website} present={sections} />
+          <SourcesLine university={u} />
+        </div>
+        <UniversitySidebar university={u} view={view} signedIn={signedIn} />
       </div>
-      <DataGaps name={name} website={u.website} present={sections} />
-      <SourcesLine university={u} />
     </div>
   );
 }

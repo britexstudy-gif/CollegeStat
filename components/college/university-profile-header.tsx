@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { VerifiedMark } from "./essentials-check";
-import { ArrowUpRight, Check, MapPin, Plus, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Check, MapPin, Plus, Sparkles } from "lucide-react";
+import { CoverageBadge, VerifiedMark } from "./essentials-check";
+import { WorkspaceLink as Link } from "./workspace-link";
 import type { University } from "@/lib/domain";
 import { countryName } from "@/lib/domain";
 import { displayName } from "@/lib/university-display-name";
@@ -25,7 +26,8 @@ const factLabels: Record<KeyFactId, MessageKey> = {
   deadline: "uni.fact.deadline",
 };
 
-/** Logo tile, name, place, type and a row of the key facts that exist. */
+/** Editorial unboxed university header: utility row, optional compact banner,
+ * identity + actions, and a single hairline key-facts strip. */
 export function UniversityHeader({ university: u, foundedFallback: founded0, typeFallback }: { university: University; foundedFallback?: number | null; typeFallback?: string | null }) {
   const t = useT();
   const s = useCollege();
@@ -36,9 +38,17 @@ export function UniversityHeader({ university: u, foundedFallback: founded0, typ
   const [bannerBroken, setBannerBroken] = useState(false);
   const inCompare = s.compare.includes(u.id);
   const meta = [kind, founded ? t("up.founded", { year: founded }) : null].filter(Boolean);
+  const showBanner = !!banner && !bannerBroken;
   return (
-    <header className={"up-head" + (banner && !bannerBroken ? " has-banner" : "")}>
-      {banner && !bannerBroken && (
+    <header className={"up-head" + (showBanner ? " has-banner" : "")}>
+      <div className="up-toprow">
+        <Link className="up-back" href="/universities">
+          <ArrowLeft size={14} aria-hidden="true" />
+          <span>{t("up.back")}</span>
+        </Link>
+        <CoverageBadge university={u} compact />
+      </div>
+      {showBanner && (
         <div className="up-banner">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={campusAssets[banner.url] || banner.url} alt="" fetchPriority="high" decoding="async" referrerPolicy="no-referrer" onError={() => setBannerBroken(true)} />
@@ -64,11 +74,11 @@ export function UniversityHeader({ university: u, foundedFallback: founded0, typ
         <div className="up-actions">
           <SaveButton id={u.id} />
           <button type="button" className="up-btn" aria-pressed={inCompare} onClick={() => s.toggleCompare(u.id)}>
-            {inCompare ? <Check size={15} aria-hidden="true" /> : <Plus size={15} aria-hidden="true" />}
+            {inCompare ? <Check size={14} aria-hidden="true" /> : <Plus size={14} aria-hidden="true" />}
             {t("up.compare")}
           </button>
           <a className="up-btn" rel="nofollow" href={"/dashboard/assistant?ask=" + encodeURIComponent(t("up.askai.q", { name: u.name }))}>
-            <Sparkles size={15} aria-hidden="true" />
+            <Sparkles size={14} aria-hidden="true" />
             {t("up.askai")}
           </a>
           {u.website && (

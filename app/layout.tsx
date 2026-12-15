@@ -120,11 +120,10 @@ export default async function Layout({
   const requestHeaders = await headers();
   const requestPath = requestHeaders.get("x-collegestat-request-path") || "";
   const accountRoute = defersPublicCatalogue(requestPath);
-  if (!accountRoute)
-    prefetchRouteData(
-      requestPath,
-      requestHeaders.get("x-collegestat-request-search") || "",
-    );
+  prefetchRouteData(
+    requestPath,
+    requestHeaders.get("x-collegestat-request-search") || "",
+  );
   const catalogue = accountRoute
     ? { universities: [], scholarships: [] }
     : await layoutCatalogue();

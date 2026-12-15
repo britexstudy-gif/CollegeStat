@@ -31,13 +31,13 @@ test("account and external reading bootstraps defer cards while discovery retain
     "/uz/articles/sat-central-asia",
     "/ru",
     "/ru/guides/universities-under-5000",
+    "/university/mit",
   ])
     assert.equal(defersPublicCatalogue(path), true, path);
   for (const path of [
     "",
     "/",
     "/universities",
-    "/university/mit",
     "/authentic",
     "/dashboard-fake",
     "/administrator",
