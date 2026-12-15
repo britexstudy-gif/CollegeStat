@@ -111,6 +111,7 @@ test("robots.txt welcomes AI crawlers, keeps private routes closed and lists the
 test("blockedCrawler catches wasteful SEO scrapers while allowing search engines, AI bots and browsers", () => {
   for (const ua of [
     "Mozilla/5.0 (compatible; SemrushBot/7~bl; +http://www.semrush.com/bot.html)",
+    "Mozilla/5.0 (compatible; ElevenlabsCrawler/1.0; +https://elevenlabs.io)",
     "Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)",
     "Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 Bytespider",
     "Scrapy/2.11 (+https://scrapy.org)",

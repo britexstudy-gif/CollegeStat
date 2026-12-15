@@ -142,6 +142,8 @@ Disallow: /saved
 Disallow: /profile
 
 User-agent: SemrushBot
+User-agent: ElevenlabsCrawler
+User-agent: ElevenLabs
 User-agent: AhrefsBot
 User-agent: MJ12bot
 User-agent: DotBot
