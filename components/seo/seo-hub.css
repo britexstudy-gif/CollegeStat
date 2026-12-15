@@ -2,7 +2,7 @@
   max-width: 1040px;
   margin: 0 auto;
   padding: clamp(28px, 4vw, 56px) clamp(16px, 3vw, 28px) 72px;
-  color: var(--ink, var(--foreground));
+  color: var(--cs-ink, var(--foreground));
 }
 
 .sh-top {
@@ -20,7 +20,7 @@
   align-items: center;
   gap: 6px;
   font-size: 13px;
-  color: var(--muted, var(--muted-foreground));
+  color: var(--cs-muted, var(--muted-foreground));
 }
 
 .sh-crumb a {
@@ -29,7 +29,7 @@
 }
 
 .sh-crumb a:hover {
-  color: var(--ink, var(--foreground));
+  color: var(--cs-ink, var(--foreground));
   text-decoration: underline;
 }
 
@@ -38,9 +38,9 @@
   align-items: center;
   gap: 4px;
   padding: 3px;
-  border: 1px solid var(--line, var(--border));
+  border: 1px solid var(--cs-line, var(--border));
   border-radius: 999px;
-  background: var(--surface, var(--card));
+  background: var(--cs-surface, var(--card));
 }
 
 .sh-langs a,
@@ -50,16 +50,16 @@
   font-size: 12.5px;
   font-weight: 500;
   text-decoration: none;
-  color: var(--muted, var(--muted-foreground));
+  color: var(--cs-muted, var(--muted-foreground));
 }
 
 .sh-langs a:hover {
-  color: var(--ink, var(--foreground));
+  color: var(--cs-ink, var(--foreground));
 }
 
 .sh-langs .is-active {
-  background: var(--ink, var(--foreground));
-  color: var(--bg, var(--background));
+  background: var(--cs-ink, var(--foreground));
+  color: var(--cs-bg, var(--background));
 }
 
 .sh-hero {
@@ -72,7 +72,7 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--accent, var(--primary));
+  color: var(--cs-accent, var(--primary));
   margin-bottom: 10px;
 }
 
@@ -88,7 +88,7 @@
 .sh-lead {
   font-size: clamp(15.5px, 1.8vw, 18px);
   line-height: 1.6;
-  color: var(--muted, var(--muted-foreground));
+  color: var(--cs-muted, var(--muted-foreground));
   max-width: 66ch;
   margin: 0;
 }
@@ -104,9 +104,9 @@
 
 .sh-highlights li {
   padding: 14px 16px;
-  border: 1px solid var(--line, var(--border));
+  border: 1px solid var(--cs-line, var(--border));
   border-radius: 12px;
-  background: var(--surface, var(--card));
+  background: var(--cs-surface, var(--card));
   font-size: 14px;
   line-height: 1.5;
 }
@@ -135,7 +135,7 @@
 .sh-more {
   font-size: 14px;
   font-weight: 500;
-  color: var(--accent, var(--primary));
+  color: var(--cs-accent, var(--primary));
   text-decoration: none;
 }
 
@@ -154,23 +154,23 @@
   flex-direction: column;
   gap: 8px;
   padding: 18px;
-  border: 1px solid var(--line, var(--border));
+  border: 1px solid var(--cs-line, var(--border));
   border-radius: 14px;
-  background: var(--surface, var(--card));
+  background: var(--cs-surface, var(--card));
   text-decoration: none;
   color: inherit;
   transition: border-color 140ms ease, transform 140ms ease;
 }
 
 .sh-card:hover {
-  border-color: var(--accent, var(--primary));
+  border-color: var(--cs-accent, var(--primary));
   transform: translateY(-1px);
 }
 
 .sh-card-meta {
   font-size: 12px;
   font-weight: 500;
-  color: var(--muted, var(--muted-foreground));
+  color: var(--cs-muted, var(--muted-foreground));
 }
 
 .sh-card h3 {
@@ -183,7 +183,7 @@
 .sh-card p {
   font-size: 13.5px;
   line-height: 1.5;
-  color: var(--muted, var(--muted-foreground));
+  color: var(--cs-muted, var(--muted-foreground));
   margin: 0;
 }
 
@@ -193,9 +193,9 @@
 }
 
 .sh-faq details {
-  border: 1px solid var(--line, var(--border));
+  border: 1px solid var(--cs-line, var(--border));
   border-radius: 12px;
-  background: var(--surface, var(--card));
+  background: var(--cs-surface, var(--card));
   padding: 14px 18px;
 }
 
@@ -210,7 +210,7 @@
   margin: 10px 0 0;
   font-size: 14.5px;
   line-height: 1.6;
-  color: var(--muted, var(--muted-foreground));
+  color: var(--cs-muted, var(--muted-foreground));
 }
 
 .sh-article-body {
@@ -246,7 +246,7 @@
 }
 
 .sh-article-body a {
-  color: var(--accent, var(--primary));
+  color: var(--cs-accent, var(--primary));
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -254,7 +254,7 @@
 .sh-sources {
   margin-top: 32px;
   padding-top: 20px;
-  border-top: 1px solid var(--line, var(--border));
+  border-top: 1px solid var(--cs-line, var(--border));
 }
 
 .sh-sources ul {
@@ -267,5 +267,5 @@
 
 .sh-sources a {
   font-size: 14px;
-  color: var(--accent, var(--primary));
+  color: var(--cs-accent, var(--primary));
 }

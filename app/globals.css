@@ -84,6 +84,9 @@ body {
     max-height: 92dvh;
     overflow-y: auto;
   }
+  .site-dock {
+    display: none !important;
+  }
 }
 
 .workspace-route {

@@ -275,7 +275,7 @@ export function SeoHubPage({ locale }: { locale: SeoLocale }) {
           ),
         ]}
       />
-      <main className="sh-wrap">
+      <div className="sh-wrap">
         <div className="sh-top">
           <nav className="sh-crumb" aria-label="Breadcrumb">
             <Link href="/">{ui.home}</Link>
@@ -353,7 +353,7 @@ export function SeoHubPage({ locale }: { locale: SeoLocale }) {
             </div>
           </section>
         )}
-      </main>
+      </div>
     </div>
   );
 }
@@ -396,7 +396,7 @@ export async function SearchGuidePage({ locale, slug }: { locale: SeoLocale; slu
             : []),
         ]}
       />
-      <main className="sh-wrap">
+      <div className="sh-wrap">
         <div className="sh-top">
           <nav className="sh-crumb" aria-label="Breadcrumb">
             <Link href="/">{ui.home}</Link>
@@ -500,7 +500,7 @@ export async function SearchGuidePage({ locale, slug }: { locale: SeoLocale; slu
             ))}
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 }
@@ -536,7 +536,7 @@ export function LocalizedArticlePage({ locale, slug }: { locale: NativeSeoLocale
           }),
         ]}
       />
-      <main className="sh-wrap">
+      <div className="sh-wrap">
         <div className="sh-top">
           <nav className="sh-crumb" aria-label="Breadcrumb">
             <Link href="/">{ui.home}</Link>
@@ -598,7 +598,7 @@ export function LocalizedArticlePage({ locale, slug }: { locale: NativeSeoLocale
             </div>
           </section>
         )}
-      </main>
+      </div>
     </div>
   );
 }

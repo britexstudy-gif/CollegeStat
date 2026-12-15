@@ -34,14 +34,16 @@
   width: 100%;
   max-width: 520px;
   margin: 0 auto;
+  text-align: center;
 }
 
 .recovery-simple .recovery-card .eyebrow {
-  display: inline-block;
+  display: block;
+  text-align: center;
   font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.1em;
-  color: var(--muted-foreground);
+  color: var(--cs-muted, var(--muted-foreground));
   margin-bottom: 12px;
 }
 
@@ -51,13 +53,15 @@
   letter-spacing: -0.03em;
   line-height: 1.15;
   color: var(--foreground);
+  text-align: center;
   margin: 0 0 12px;
 }
 
 .recovery-simple .recovery-card > p {
   font-size: 15px;
   line-height: 1.6;
-  color: var(--muted-foreground);
+  color: var(--cs-muted, var(--muted-foreground));
+  text-align: center;
   max-width: 44ch;
   margin: 0 auto;
 }
@@ -177,10 +181,18 @@
 @media (orientation: landscape) and (max-height: 540px) {
   .recovery-page.research-page.recovery-simple {
     min-height: auto;
-    padding-top: 12px;
+    justify-content: flex-start;
+    padding-top: 8px;
     padding-bottom: 24px;
   }
   .recovery-simple .recovery-art {
     display: none;
+  }
+  .recovery-simple .recovery-search {
+    margin: 14px auto 12px;
+    min-height: 46px;
+  }
+  .recovery-simple .recovery-links {
+    margin-top: 14px;
   }
 }
