@@ -2,12 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { fillVars, translate, translateFrom } from "../lib/i18n/messages";
 import { resolveLang, type Lang } from "../lib/i18n/languages";
+import { pickTranslateLang, retiredLanguageRedirect } from "../lib/i18n/translate-languages";
 import { en } from "../lib/i18n/locales/en";
-import { ru } from "../lib/i18n/locales/ru";
-import { uz } from "../lib/i18n/locales/uz";
-import { es } from "../lib/i18n/locales/es";
-import { de } from "../lib/i18n/locales/de";
-import { zh } from "../lib/i18n/locales/zh";
 
 test("missing messages fall back to English, then to the key", () => {
   type Key = "hello" | "only_en" | "nowhere";
@@ -25,25 +21,27 @@ test("placeholders are filled; unknown ones stay visible", () => {
   assert.equal(fillVars("{n} of {max}", { n: 3, max: 5 }), "3 of 5");
   assert.equal(fillVars("{n} of {max}", { n: 0 }), "0 of {max}");
   assert.equal(fillVars("no vars {n}"), "no vars {n}");
-  assert.equal(translate("de", "wd.timer.minutes", { n: 25 }), "25 Minuten");
   assert.equal(translate("en", "obp.title.named", { name: "Aziza" }), "Aziza, your personalised plan");
 });
 
-test("every language has the same keys, placeholders and emphasis tags as English", () => {
-  const placeholders = (s: string) => (s.match(/\{\w+\}/g) || []).sort().join(",");
-  const tags = (s: string) => ["<em>", "</em>", "<b>", "</b>"].map((t) => s.split(t).length - 1).join(",");
-  for (const [lang, dict] of Object.entries({ ru, uz, es, de, zh }) as [string, Record<string, string>][]) {
-    assert.deepEqual(Object.keys(dict).sort(), Object.keys(en).sort(), lang + " keys");
-    for (const [key, source] of Object.entries(en)) {
-      assert.ok(dict[key].trim(), `${lang} ${key} is empty`);
-      assert.equal(placeholders(dict[key]), placeholders(source), `${lang} ${key} placeholders`);
-      assert.equal(tags(dict[key]), tags(source), `${lang} ${key} tags`);
-    }
-  }
+test("every English message has text", () => {
+  for (const [key, text] of Object.entries(en)) assert.ok(text.trim(), key + " is empty");
 });
 
-test("Uzbek stays in Latin script", () => {
-  for (const [key, text] of Object.entries(uz)) assert.ok(!/[Ѐ-ӿ]/.test(text), "Cyrillic in uz " + key);
+test("translation uses the saved choice, then the browser, then English", () => {
+  assert.equal(pickTranslateLang("ru", ["de-DE"]), "ru");
+  assert.equal(pickTranslateLang("xx", ["fr-FR", "kk-KZ"]), "kk");
+  assert.equal(pickTranslateLang(undefined, ["zh-TW"]), "zh");
+  assert.equal(pickTranslateLang(null, ["fr", "it"]), "en");
+});
+
+test("old ?lang= addresses lead to the one English page and keep the choice", () => {
+  const moved = retiredLanguageRedirect(new Request("https://collegestat.xyz/rankings?lang=uz&q=mit"));
+  assert.equal(moved?.status, 301);
+  assert.equal(moved?.headers.get("location"), "/rankings?q=mit");
+  assert.match(moved?.headers.get("set-cookie") ?? "", /^cs-lang=uz;/);
+  for (const path of ["/rankings", "/rankings?lang=xx", "/api/catalog?lang=ru"])
+    assert.equal(retiredLanguageRedirect(new Request("https://collegestat.xyz" + path)), null);
 });
 
 test("language comes from the cookie, then the browser, then English", () => {

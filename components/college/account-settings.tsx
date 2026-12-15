@@ -14,7 +14,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { LANGUAGES, isLang } from "@/lib/i18n/languages";
+import { isTranslateLang, TRANSLATE_LANGUAGES } from "@/lib/i18n/translate-languages";
 import { exportAccount } from "@/services/workspace";
 import { deleteProfileAccount } from "@/services/profile-account";
 import type { AccountToken } from "@/lib/account-owner";
@@ -26,7 +26,7 @@ import { Btn, List, ListRow, Page, PageHeader, Section, Select } from "./dash-ui
  * The profile form (grades, tests, goals) lives on /dashboard/profile. */
 export function AccountSettings() {
   const s = useCollege();
-  const { t, lang, setLang } = useI18n();
+  const { t, shownLang, setShownLang } = useI18n();
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [busy, setBusy] = useState<"" | "export" | "signout" | "delete">("");
@@ -89,8 +89,8 @@ export function AccountSettings() {
             title={<label htmlFor="set-lang">{t("oc.set.lang")}</label>}
             meta={t("oc.set.lang.text")}
             trailing={
-              <Select id="set-lang" value={lang} onChange={(e) => isLang(e.target.value) && setLang(e.target.value)} className="min-w-40">
-                {LANGUAGES.map((l) => (
+              <Select id="set-lang" value={shownLang} onChange={(e) => isTranslateLang(e.target.value) && setShownLang(e.target.value)} className="notranslate min-w-40">
+                {TRANSLATE_LANGUAGES.map((l) => (
                   <option key={l.code} value={l.code}>
                     {l.name}
                   </option>

@@ -1,6 +1,7 @@
+import { GoogleOneTap } from "@/components/college/google-one-tap";
 import type { Metadata } from "next";
 import { cache } from "react";
-import { cookies, headers } from "next/headers";
+import { headers } from "next/headers";
 import "./globals.css";
 import "./ranking-studio-oct15.css";
 import "./product-identity.css";
@@ -15,7 +16,6 @@ import { hostedCatalogue } from "@/server/hosted-catalogue";
 import { defersPublicCatalogue } from "@/lib/page-bootstrap";
 import { I18nProvider } from "@/components/college/i18n";
 import { SITE_NAME, SITE_URL } from "@/lib/seo/site";
-import { LANG_COOKIE, resolveLang } from "@/lib/i18n/languages";
 import { shortEdgeCache } from "@/server/edge-cache";
 import { sharedCataloguePreview } from "@/server/discovery-preview";
 import { prefetchRouteData } from "@/server/route-prefetch";
@@ -43,8 +43,11 @@ export const metadata: Metadata = {
     "IELTS requirements", "university tuition", "application deadlines",
   ],
   icons: {
-    icon: [{ url: "/favicon.svg?v=cs-3", type: "image/svg+xml", sizes: "any" }],
-    shortcut: "/favicon.svg?v=cs-3",
+    icon: [
+      { url: "/favicon.ico?v=cs-5", sizes: "48x48" },
+      { url: "/favicon.svg?v=cs-5", type: "image/svg+xml", sizes: "any" },
+    ],
+    apple: "/apple-touch-icon.png?v=cs-5",
   },
 };
 const slow = Symbol("slow");
@@ -115,15 +118,11 @@ export default async function Layout({
       requestPath,
       requestHeaders.get("x-collegestat-request-search") || "",
     );
-  const lang = resolveLang(
-    (await cookies()).get(LANG_COOKIE)?.value,
-    requestHeaders.get("accept-language"),
-  );
   const catalogue = accountRoute
     ? { universities: [], scholarships: [] }
     : await layoutCatalogue();
   return (
-    <html lang={lang} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         {/* Inter as one variable font file; a <link> avoids the render-blocking CSS @import chain. */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -145,12 +144,13 @@ export default async function Layout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          <I18nProvider initial={lang}>
+          <I18nProvider>
             <CollegeProvider
               initialScholarships={catalogue.scholarships}
               initialUniversities={catalogue.universities}
             >
               <SiteShell>{children}</SiteShell>
+              <GoogleOneTap />
             </CollegeProvider>
           </I18nProvider>
         </ThemeProvider>

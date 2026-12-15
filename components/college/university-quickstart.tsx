@@ -38,7 +38,7 @@ function ChancesCard({ university: u, view, name }: { university: University; vi
         <h2>{t("u2.ch.signin.title", { name })}</h2>
         <p>{t("u2.ch.signin.text")}</p>
         {view.rate != null && <p className="uq-rate"><strong>{pct(view.rate)}%</strong> {t("u2.ch.rate")}</p>}
-        <Link className="up-btn is-primary" href={"/auth/sign-in?next=" + encodeURIComponent("/university/" + u.slug)}>
+        <Link className="up-btn is-primary" rel="nofollow" href={"/auth/sign-in?next=" + encodeURIComponent("/university/" + u.slug)}>
           {t("u2.ch.signin.cta")} <ArrowRight size={15} aria-hidden="true" />
         </Link>
       </article>
@@ -88,7 +88,7 @@ function ChancesCard({ university: u, view, name }: { university: University; vi
           <h2>{t("u2.ch.noscores.title")}</h2>
           <p>{t("u2.ch.noscores.text")}</p>
           {view.rate != null && <p className="uq-rate"><strong>{pct(view.rate)}%</strong> {t("u2.ch.rate")}</p>}
-          <Link className="up-btn is-primary" href="/dashboard/welcome?step=tests">
+          <Link className="up-btn is-primary" rel="nofollow" href="/dashboard/welcome?step=tests">
             {t("u2.ch.noscores.cta")} <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </>
@@ -190,7 +190,7 @@ function WhereCard({ university: u, where: w }: { university: University; where:
             {t(OPEN[w.official.kind])} <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         )}
-        <Link className="up-btn" href={"/dashboard/application-practice?u=" + encodeURIComponent(u.slug)}>
+        <Link className="up-btn" rel="nofollow" href={"/dashboard/application-practice?u=" + encodeURIComponent(u.slug)}>
           <Play size={14} aria-hidden="true" /> {t("u2.where.practise")}
         </Link>
       </div>
@@ -207,7 +207,7 @@ function ReportStrip({ note }: { note: NonNullable<ReportNote> }) {
       <p>
         <b>{t("u2.report.title")}</b> <span className="uq-tag">{tier}</span> {note.reason}
       </p>
-      <Link href="/dashboard/report">{t("u2.report.open")} <ArrowRight size={14} aria-hidden="true" /></Link>
+      <Link rel="nofollow" href="/dashboard/report">{t("u2.report.open")} <ArrowRight size={14} aria-hidden="true" /></Link>
     </aside>
   );
 }

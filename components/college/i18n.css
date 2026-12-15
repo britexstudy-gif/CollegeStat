@@ -44,3 +44,25 @@
     display: none;
   }
 }
+.lang-credit {
+  margin: 4px 0 0;
+  padding: 8px;
+  border-top: 1px solid var(--cs-line);
+  color: var(--cs-muted);
+  font-size: 12px;
+}
+/* Google Translate: the site has its own language menu, so the widget's toolbar,
+   hover boxes and page offset stay hidden. */
+body > .skiptranslate,
+iframe.skiptranslate,
+#goog-gt-tt,
+.goog-te-spinner-pos {
+  display: none !important;
+}
+body {
+  top: 0 !important;
+}
+font[style*="vertical-align"] {
+  background: none !important;
+  box-shadow: none !important;
+}

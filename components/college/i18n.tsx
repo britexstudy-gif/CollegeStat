@@ -1,6 +1,5 @@
 "use client";
-import "@/lib/intl-uz";
-import { createContext, Fragment, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, Fragment, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Check, Languages } from "lucide-react";
 import {
   DropdownMenu,
@@ -8,35 +7,41 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { DEFAULT_LANG, LANG_COOKIE, LANGUAGES, type Lang } from "@/lib/i18n/languages";
+import { DEFAULT_LANG, type Lang } from "@/lib/i18n/languages";
+import { TRANSLATE_LANGUAGES, type TranslateLang } from "@/lib/i18n/translate-languages";
+import { chooseTranslation, currentTranslateLang, startTranslation } from "./google-translate";
 import { translate, type MessageKey, type MessageVars } from "@/lib/i18n/messages";
 import "./i18n.css";
 
 export type Translate = (key: MessageKey, vars?: MessageVars) => string;
-type I18n = { lang: Lang; setLang: (lang: Lang) => void; t: Translate };
+type I18n = {
+  /** The language the site is written in; always English. */
+  lang: Lang;
+  /** The language the reader sees, through Google Translate. */
+  shownLang: TranslateLang;
+  setShownLang: (lang: TranslateLang) => void;
+  t: Translate;
+};
+const t: Translate = (key, vars) => translate(DEFAULT_LANG, key, vars);
+const Context = createContext<I18n>({ lang: DEFAULT_LANG, shownLang: "en", setShownLang: () => {}, t });
 
-const Context = createContext<I18n>({
-  lang: DEFAULT_LANG,
-  setLang: () => {},
-  t: (key, vars) => translate(DEFAULT_LANG, key, vars),
-});
-
-/** Interface language for the whole app. The server picks the first value
- * from the saved cookie or the browser's languages, so pages render in the
- * right language before any script runs. */
-export function I18nProvider({ initial, children }: { initial: Lang; children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(initial);
-  const setLang = useCallback((next: Lang) => {
-    setLangState(next);
-    try {
-      document.cookie = `${LANG_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
-      document.documentElement.lang = next;
-    } catch {}
+/** Pages are rendered in English. After hydration, Google Translate shows them
+ * in the reader's saved language, or else the first browser language we list. */
+export function I18nProvider({ children }: { children: ReactNode }) {
+  const [shownLang, setShown] = useState<TranslateLang>("en");
+  useEffect(() => {
+    const lang = currentTranslateLang();
+    setShown(lang);
+    const start = () => setTimeout(() => startTranslation(lang), 0);
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
   }, []);
-  const value = useMemo<I18n>(
-    () => ({ lang, setLang, t: (key, vars) => translate(lang, key, vars) }),
-    [lang, setLang],
-  );
+  const setShownLang = useCallback((next: TranslateLang) => {
+    setShown(next);
+    chooseTranslation(next);
+  }, []);
+  const value = useMemo<I18n>(() => ({ lang: DEFAULT_LANG, shownLang, setShownLang, t }), [shownLang, setShownLang]);
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }
 
@@ -64,14 +69,14 @@ export function Rich({ text }: { text: string }) {
 /** Language menu. `compact` shows only the icon and code (navbar);
  * otherwise the current language name is shown (settings, onboarding). */
 export function LanguageSwitcher({ compact = false, align = "end" }: { compact?: boolean; align?: "start" | "end" }) {
-  const { lang, setLang, t } = useI18n();
-  const current = LANGUAGES.find((l) => l.code === lang)!;
+  const { shownLang, setShownLang, t } = useI18n();
+  const current = TRANSLATE_LANGUAGES.find((l) => l.code === shownLang)!;
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className={"lang-switch" + (compact ? " is-compact" : "")}
+          className={"lang-switch notranslate" + (compact ? " is-compact" : "")}
           aria-label={t("lang.label") + ": " + current.name}
           title={t("lang.label")}
         >
@@ -79,13 +84,14 @@ export function LanguageSwitcher({ compact = false, align = "end" }: { compact?:
           <span>{compact ? current.code.toUpperCase() : current.name}</span>
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align={align} className="lang-menu">
-        {LANGUAGES.map((l) => (
-          <DropdownMenuItem key={l.code} lang={l.code} onSelect={() => setLang(l.code)}>
+      <DropdownMenuContent align={align} className="lang-menu notranslate">
+        {TRANSLATE_LANGUAGES.map((l) => (
+          <DropdownMenuItem key={l.code} lang={l.code} onSelect={() => setShownLang(l.code)}>
             <span>{l.name}</span>
-            {l.code === lang && <Check size={15} aria-hidden="true" />}
+            {l.code === shownLang && <Check size={15} aria-hidden="true" />}
           </DropdownMenuItem>
         ))}
+        <p className="lang-credit">Translated by Google</p>
       </DropdownMenuContent>
     </DropdownMenu>
   );

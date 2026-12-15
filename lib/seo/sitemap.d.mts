@@ -5,5 +5,7 @@ export function buildSitemaps(input: {
   today: string;
   universities: { slug: string; lastmod?: string | null }[];
   scholarships?: { slug: string; lastmod?: string | null }[];
+  guideSlugs?: string[];
+  articles?: { slug: string; lastmod?: string | null; locales?: ("uz" | "ru")[] }[];
   articlesCheckedAt?: string | null;
 }): Record<string, string>;

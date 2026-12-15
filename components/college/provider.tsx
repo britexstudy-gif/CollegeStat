@@ -35,9 +35,8 @@ import {
 import { isUUID } from "@/lib/student-writing";
 import { effectivePlan, limitsOf } from "@/lib/plans";
 import { translate } from "@/lib/i18n/messages";
-import { resolveLang } from "@/lib/i18n/languages";
-
-const pageLang = () => resolveLang(typeof document === "undefined" ? null : document.documentElement.lang, null);
+import { DEFAULT_LANG } from "@/lib/i18n/languages";
+import { rememberSignOut } from "@/lib/google-one-tap";
 import { ownsSignOutResult, runAccountSignOut } from "@/lib/account-signout";
 type State = {
   universities: University[];
@@ -357,7 +356,7 @@ export function CollegeProvider({
       const plan = effectivePlan(profile?.preferences);
       const max = limitsOf(plan).listSize;
       if (saved.length >= max) {
-        const lang = pageLang();
+        const lang = DEFAULT_LANG;
         toast(translate(lang, "d2.limit.list", { n: max }), {
           action: { label: translate(lang, "d2.limit.see"), onClick: () => router.push("/dashboard/plans") },
         });
@@ -519,6 +518,7 @@ export function CollegeProvider({
     )
       return;
     signOutBusy.current = true;
+    rememberSignOut(true);
     try {
       const confirmed = await runAccountSignOut(
         accountScope.current,

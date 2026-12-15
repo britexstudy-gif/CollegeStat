@@ -4,7 +4,7 @@ import type { University } from "../lib/domain";
 import type { Scholarship } from "../lib/scholarships-data";
 import type { AssistantEvent } from "../lib/ai-assistant";
 import { countryCodes, createAssistantTools, scamFlags, toolArgs, type ToolDeps } from "../server/ai-tools";
-import { MAX_STEPS, markupFilter, runAssistant } from "../server/ai-agent";
+import { ASSISTANT_SYSTEM, MAX_STEPS, compactResult, markupFilter, recentHistory, runAssistant } from "../server/ai-agent";
 import { AI_ENDPOINTS } from "../services/openrouter-provider";
 
 // Synthetic records only; nothing touches the network or the database.
@@ -185,7 +185,7 @@ test("multi-step run: streams steps, cards and text, sends tool results back, an
   assert.equal(bodies.length, 3);
   assert.equal(bodies[0].stream, true);
   assert.ok(bodies[0].tools?.length);
-  assert.match(bodies[0].messages[0].content, /Reply in Russian/);
+  assert.match(bodies[0].messages[1].content, /Reply in Russian/);
   assert.match(bodies[0].messages[0].content, /Never invent/);
   assert.deepEqual(bodies[1].messages.filter((m) => m.role === "tool").length, 2);
   assert.deepEqual(
@@ -258,4 +258,31 @@ test("tool-call markup the model writes as text is never shown, even split acros
   g.push(" 4");
   g.end();
   assert.equal(plain.join(""), "a < b and 3 < 4");
+});
+
+test("the fixed rules hold nothing that changes, so the provider can cache them", () => {
+  assert.doesNotMatch(ASSISTANT_SYSTEM, /Today is|Reply in (English|Russian)|20\d\d-\d\d/);
+});
+
+test("tool results drop empty fields and stay valid JSON when long", () => {
+  assert.equal(compactResult({ a: null, b: "", c: 0, d: false, e: [null, 1] }), '{"c":0,"d":false,"e":[1]}');
+  const long = compactResult({ rows: Array.from({ length: 300 }, (_, i) => ({ i, text: "x".repeat(80) })) });
+  assert.ok(long.length <= 7000);
+  const back = JSON.parse(long);
+  assert.equal(back.rows[0].i, 0);
+  assert.ok(back.note_shortened);
+});
+
+test("old replies are shortened, the latest exchange and student messages are not", () => {
+  const long = "y".repeat(3000);
+  const out = recentHistory([
+    { role: "user", content: long },
+    { role: "assistant", content: long },
+    { role: "user", content: "more" },
+    { role: "assistant", content: long },
+    { role: "user", content: "last" },
+  ]);
+  assert.equal(out[0].content.length, 3000);
+  assert.ok(out[1].content.length < 1300);
+  assert.equal(out[3].content.length, 3000);
 });

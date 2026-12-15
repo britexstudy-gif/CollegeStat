@@ -9,6 +9,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import { absoluteUrl } from "@/lib/seo/site";
 import { articleDestination } from "@/lib/source-library";
 import { localizedArticle } from "@/lib/articles-i18n";
+import { availableGuideLocales } from "@/lib/seo/localized-articles";
 import { requestLang } from "@/lib/request-lang";
 import type { Lang } from "@/lib/i18n/languages";
 
@@ -21,11 +22,22 @@ export const generateStaticParams = () => allArticles.map((a) => ({ id: a.slug }
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const a = own((await params).id);
   if (!a) return { title: "Article" };
+  const avail = a.kind === "own" ? availableGuideLocales(a.slug) : [];
+  const alternates = avail.length
+    ? {
+        languages: {
+          en: absoluteUrl("/articles/" + a.slug),
+          "x-default": absoluteUrl("/articles/" + a.slug),
+          ...Object.fromEntries(avail.map((loc) => [loc, absoluteUrl(`/${loc}/articles/${a.slug}`)])),
+        },
+      }
+    : undefined;
   return pageMetadata({
     title: a.title,
     description: a.summary ?? `${a.title}: a CollegeStat guide.`,
     path: "/articles/" + a.slug,
     image: { url: "/og/article/" + a.slug, alt: a.title, card: true },
+    alternates,
   });
 }
 

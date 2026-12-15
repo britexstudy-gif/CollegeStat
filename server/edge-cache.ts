@@ -1,14 +1,12 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { LANG_COOKIE, resolveLang } from "@/lib/i18n/languages";
 
 /** Edge cache for anonymous, user-independent public pages and public API JSON.
  *
  * The Worker entry (worker/index.ts) looks a GET up in the data center's Cache
  * API before rendering. A fresh entry is returned as is; a stale one is
  * returned at once and re-rendered in the background (ctx.waitUntil). These
- * pages read no session on the server: the only request input the HTML uses
- * is the interface language (cs-lang cookie, else Accept-Language), so the
- * resolved language is part of the key. Theme is applied in the browser.
+ * pages read no session on the server and are the same for every visitor:
+ * theme and translation are applied in the browser.
  *
  * Never add account, auth, dashboard, staff or admin routes here. */
 
@@ -31,6 +29,11 @@ const PUBLIC_PAGES = [
   /^\/scholarships\/[^/]{1,200}$/,
   /^\/articles$/,
   /^\/articles\/[^/]{1,200}$/,
+  /^\/guides$/,
+  /^\/guides\/[a-z0-9-]{1,160}$/,
+  /^\/(?:uz|ru)$/,
+  /^\/(?:uz|ru)\/guides\/[a-z0-9-]{1,160}$/,
+  /^\/(?:uz|ru)\/articles\/[^/]{1,200}$/,
   /^\/compare$/,
   /^\/(?:methodology|sources|about|terms|privacy)$/,
 ];
@@ -39,8 +42,6 @@ const PUBLIC_APIS = [
   /^\/api\/rankings\/national$/,
   /^\/api\/learning-resources$/,
   /^\/api\/public\/university\/[a-z0-9-]{1,160}$/,
-  // 1200x630 share cards (app/og); the route's public s-maxage sets the lifetime.
-  /^\/og\/(?:university|article)\/[a-z0-9-]{1,200}$/,
   // 1200x630 share cards (app/og): public s-maxage from the route decides.
   /^\/og\/(?:university|article)\/[a-z0-9-]{1,200}$/,
 ];
@@ -83,14 +84,12 @@ export function edgeCachePolicy(
   );
   for (const [name, value] of params) key.searchParams.append(name, value);
   key.searchParams.set("__build", buildStamp);
-  if (kind === "page") {
-    key.searchParams.set(
-      "__lang",
-      resolveLang(
-        cookieValue(request.headers.get("cookie"), LANG_COOKIE),
-        request.headers.get("accept-language"),
-      ),
-    );
+  const mode = kind === "page" ? routerMode(request) : null;
+  if (mode) {
+    // One entry per page and render mode, whichever page the visitor came from.
+    key.searchParams.delete("_rsc");
+    key.searchParams.set("__router", mode);
+  } else if (kind === "page") {
     const router = ROUTER_HEADERS.map(
       (name) => name + "=" + (request.headers.get(name) ?? ""),
     ).join("\n");
@@ -100,12 +99,52 @@ export function edgeCachePolicy(
   return { key: key.href, kind };
 }
 
-function cookieValue(header: string | null, name: string) {
-  for (const part of (header || "").split(";")) {
-    const [key, ...value] = part.trim().split("=");
-    if (key === name) return value.join("=");
+const RENDER_MODE = "x-vinext-rsc-render-mode";
+const RENDER_MODES = new Set([
+  "prefetch-empty",
+  "prefetch-dynamic-shell",
+  "prefetch-loading-shell",
+]);
+
+/** The render mode of a client navigation or prefetch, or null when the request
+ * is a document or its payload depends on more than the mode.
+ *
+ * The router also sends the page the visitor is on (Next-Router-State-Tree,
+ * Next-Url). vinext reads those only to pick intercepting routes and parallel
+ * slots, which this app has none of (tests/edge-cache-router.test.ts guards
+ * that), and to derive the mode of a prefetch that names no segment. Keying on
+ * them stored every page once per page it was linked from. */
+export function routerMode(request: Request): string | null {
+  const { headers } = request;
+  if (headers.get("rsc") !== "1") return null;
+  const mode = headers.get(RENDER_MODE) ?? "";
+  if (RENDER_MODES.has(mode)) return mode;
+  if (headers.has("next-router-prefetch") && !headers.has("next-router-segment-prefetch"))
+    return null;
+  return "navigation";
+}
+
+/** The request the shared entry is rendered from: only the headers the payload
+ * depends on, with the matching `_rsc` value (vinext redirects a mismatch). */
+export async function canonicalRouterRequest(request: Request, mode: string) {
+  const headers = new Headers(request.headers);
+  for (const name of ROUTER_HEADERS) headers.delete(name);
+  headers.delete("x-vinext-client-reuse-manifest");
+  headers.set("RSC", "1");
+  let hash = "";
+  if (mode !== "navigation") {
+    headers.set(RENDER_MODE, mode);
+    const digest = await crypto.subtle.digest(
+      "SHA-256",
+      new TextEncoder().encode("0,0,0,0,0,0," + mode),
+    );
+    hash = btoa(String.fromCharCode(...new Uint8Array(digest).subarray(0, 12)))
+      .replaceAll("+", "-")
+      .replaceAll("/", "_");
   }
-  return undefined;
+  const url = new URL(request.url);
+  url.searchParams.set("_rsc", hash);
+  return new Request(url, { headers });
 }
 
 /** 64-bit FNV-1a: a short, stable key part for long router-state headers. */

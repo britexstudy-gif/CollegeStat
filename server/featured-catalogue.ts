@@ -7,6 +7,8 @@ import officialWebJSON from "@/data/published/official-web-profiles.json";
 import publisherStudentsJSON from "@/data/published/publisher-students.json";
 import admissionsJSON from "@/data/published/admissions-current.json";
 import feesJSON from "@/data/published/application-fees-current.json";
+import segmentFeesJSON from "@/data/published/application-fees-segment-nov14.json";
+import { dedupeBy } from "@/lib/requirements-merge";
 import {
   currentScholarships,
   scholarshipsForUniversity,
@@ -372,6 +374,11 @@ function card(row: DirectoryRecord, ref?: University): University {
         ...costs,
         ...(feesJSON as University["costs"]).filter(
           (fee) => fee.university_id === row.id,
+        ),
+        ...dedupeBy(
+          (feesJSON as University["costs"]).filter((fee) => fee.university_id === row.id),
+          (segmentFeesJSON as University["costs"]).filter((fee) => fee.university_id === row.id),
+          (fee) => String(fee.category),
         ),
       ],
       admissions: [

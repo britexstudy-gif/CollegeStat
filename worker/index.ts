@@ -1,16 +1,26 @@
+import { WorkerEntrypoint } from "cloudflare:workers";
 import handler from "vinext/server/fetch-handler";
 import {
+  canonicalRouterRequest,
   edgeCachePolicy,
   edgeHints,
   edgeLifetime,
-  pageCacheControl,
+  routerMode,
   type EdgeHint,
   type EdgePolicy,
 } from "../server/edge-cache";
-import { localizeSeo } from "../server/seo-languages";
+import { retiredLanguageRedirect } from "../lib/i18n/translate-languages";
 
-/** Production Worker: the vinext app behind a data-center edge cache for
- * public, user-independent pages (server/edge-cache.ts decides which). */
+/** Production Worker, in two parts:
+ *
+ * - The default export is a small gateway that runs on every request. For a
+ *   public, user-independent page or API (server/edge-cache.ts decides which)
+ *   it works out the cache key and asks the CachedPage entrypoint through ctx.exports.
+ * - CachedPage renders the page. Workers Caching sits in front of it (see
+ *   "exports" in vite.config.ts): a hit is served by Cloudflare's tiered cache
+ *   without running it, so a hit costs no CPU beyond the gateway.
+ *
+ * Everything else (account, auth, admin, POST) goes straight to the app. */
 
 type Handler = {
   fetch(request: Request, env: unknown, ctx: ExecutionContext): Promise<Response>;
@@ -18,126 +28,85 @@ type Handler = {
 const app = handler as unknown as Handler;
 // A new deployment ships new hashed scripts; never serve HTML from an older one.
 const BUILD = process.env.COLLEGESTAT_BUILD_STAMP || "dev";
-const STORED_AT = "x-collegestat-edge-stored";
-const FRESH_UNTIL = "x-collegestat-edge-fresh";
-const CLIENT_CONTROL = "x-collegestat-client-cache-control";
-const CLIENT_VARY = "x-collegestat-client-vary";
-const refreshing = new Set<string>();
-const edgeStore = () => (caches as unknown as { default: Cache }).default;
-// The language cookie and Accept-Language select the cached HTML.
+// Sent to browsers for cached pages. Router headers select an RSC payload
+// instead of HTML.
 const PAGE_VARY =
-  "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch, Next-Url, X-Vinext-Interception-Context, X-Vinext-Mounted-Slots, X-Vinext-Rsc-Render-Mode, Accept-Language, Cookie";
+  "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch, Next-Url, X-Vinext-Interception-Context, X-Vinext-Mounted-Slots, X-Vinext-Rsc-Render-Mode";
+const POLICY_KIND = "x-collegestat-edge-kind";
 
-async function render(request: Request, env: unknown, ctx: ExecutionContext) {
-  const hint: EdgeHint = { skip: false, fallback: false };
-  const response = await edgeHints.run(hint, () => app.fetch(request, env, ctx));
-  return { response, hint };
-}
+type CachedExports = {
+  CachedPage?: { fetch(request: Request, init?: RequestInit): Promise<Response> };
+};
 
-/** Render, return the response, and store a copy once its body has streamed. */
-async function renderAndStore(
-  request: Request,
-  env: unknown,
-  ctx: ExecutionContext,
-  policy: EdgePolicy,
-) {
-  const { response, hint } = await render(request, env, ctx);
-  // The lifetime is decided after the body completes: an error reported while
-  // streaming (instrumentation.ts) still keeps the page out of the cache.
-  if (response.status !== 200 || !response.body) return response;
-  const [client, copy] = response.body.tee();
-  const headers = new Headers(response.headers);
-  const preliminary = edgeLifetime(policy, response, hint);
-  if (preliminary && policy.kind === "page") {
-    headers.set("Cache-Control", pageCacheControl(preliminary));
-    headers.set("Vary", PAGE_VARY);
-  }
-  if (preliminary) {
-    headers.set("X-Edge-Cache", "MISS");
-    // Seconds this render will be shared fresh; a short one means the bundled
+/** Renders a public page once per cache key. Its response carries
+ * Cloudflare-CDN-Cache-Control for the edge (stripped before it reaches the
+ * browser) and a short Cache-Control for the browser. */
+export class CachedPage extends WorkerEntrypoint {
+  async fetch(request: Request): Promise<Response> {
+    const kind = request.headers.get(POLICY_KIND) === "api" ? "api" : "page";
+    const headers = new Headers(request.headers);
+    headers.delete(POLICY_KIND);
+    const inner = new Request(request, { headers });
+    const policy: EdgePolicy = { key: "", kind };
+    const hint: EdgeHint = { skip: false, fallback: false };
+    const response = await edgeHints.run(hint, () =>
+      app.fetch(inner, this.env, this.ctx),
+    );
+    if (response.status !== 200 || !response.body) return noStore(response);
+    // The lifetime is decided after the whole body has rendered: an error
+    // reported while streaming (instrumentation.ts) keeps it out of the cache.
+    const body = await response.arrayBuffer();
+    const lifetime = edgeLifetime(policy, response, hint);
+    const out = new Response(body, response);
+    if (!lifetime) return noStore(out);
+    out.headers.set(
+      "Cloudflare-CDN-Cache-Control",
+      `public, max-age=${lifetime.fresh}, stale-while-revalidate=${lifetime.stale}`,
+    );
+    if (kind === "page") out.headers.set("Cache-Control", "public, max-age=0");
+    // Seconds this render is shared fresh; a short one means the bundled
     // fallback was used (scripts/warm-cache.mjs re-requests those).
-    headers.set("X-Edge-Ttl", String(preliminary.fresh));
+    out.headers.set("X-Edge-Ttl", String(lifetime.fresh));
+    // The key already holds everything the response depends on; a Vary on
+    // Cookie would split the cache per visitor.
+    out.headers.delete("Vary");
+    return out;
   }
-  ctx.waitUntil(
-    (async () => {
-      const body = await new Response(copy).arrayBuffer();
-      const lifetime = edgeLifetime(policy, response, hint);
-      if (!lifetime) return;
-      const stored = new Headers(headers);
-      const now = Date.now();
-      if (policy.kind === "page")
-        stored.set("Cache-Control", pageCacheControl(lifetime));
-      stored.delete("X-Edge-Cache");
-      stored.delete("X-Edge-Ttl");
-      stored.set(STORED_AT, String(now));
-      stored.set(FRESH_UNTIL, String(now + lifetime.fresh * 1000));
-      // The Cache API keeps the entry for the whole stale window; freshness is
-      // checked against FRESH_UNTIL on lookup.
-      const entry = new Response(body, { status: 200, headers: stored });
-      entry.headers.set(
-        "Cache-Control",
-        `public, max-age=${lifetime.fresh + lifetime.stale}`,
-      );
-      entry.headers.set(CLIENT_CONTROL, stored.get("Cache-Control") || "");
-      // Vary is part of the key above; the Cache API does not match on it.
-      entry.headers.set(CLIENT_VARY, stored.get("Vary") || "");
-      entry.headers.delete("Vary");
-      await edgeStore().put(policy.key, entry);
-    })().catch(() => {}),
-  );
-  return new Response(client, {
-    status: response.status,
-    statusText: response.statusText,
-    headers,
-  });
 }
 
-function fromCache(entry: Response, state: "HIT" | "STALE") {
-  const headers = new Headers(entry.headers);
-  headers.set("Cache-Control", headers.get(CLIENT_CONTROL) || "public, max-age=0");
-  if (headers.get(CLIENT_VARY)) headers.set("Vary", headers.get(CLIENT_VARY)!);
-  headers.delete(CLIENT_CONTROL);
-  headers.delete(CLIENT_VARY);
-  const age = Math.max(0, Math.round((Date.now() - Number(headers.get(STORED_AT))) / 1000));
-  headers.delete(STORED_AT);
-  headers.delete(FRESH_UNTIL);
-  headers.set("Age", String(age));
-  headers.set("X-Edge-Cache", state);
-  return new Response(entry.body, { status: entry.status, headers });
+function noStore(response: Response) {
+  const out = new Response(response.body, response);
+  out.headers.set("Cloudflare-CDN-Cache-Control", "no-store");
+  return out;
 }
 
 const worker = {
   ...(handler as object),
   async fetch(request: Request, env: unknown, ctx: ExecutionContext) {
-    return localizeSeo(request, await serve(request, env, ctx));
+    const moved = retiredLanguageRedirect(request);
+    if (moved) return moved;
+    const policy = edgeCachePolicy(request, BUILD);
+    const cached = (ctx as unknown as { exports?: CachedExports }).exports
+      ?.CachedPage;
+    if (!policy || BUILD === "dev" || !cached)
+      return app.fetch(request, env, ctx);
+    const key = new URL(policy.key);
+    const mode = policy.kind === "page" ? routerMode(request) : null;
+    const shared = mode ? await canonicalRouterRequest(request, mode) : request;
+    const headers = new Headers(shared.headers);
+    headers.set(POLICY_KIND, policy.kind);
+    const response = await cached.fetch(new Request(shared, { headers }), {
+      cf: { cacheKey: key.pathname + key.search },
+    } as RequestInit);
+    // A redirect's address carries a hash of the visitor's own router headers.
+    if (mode && response.status >= 300 && response.status < 400)
+      return app.fetch(request, env, ctx);
+    const out = new Response(response.body, response);
+    out.headers.set("X-Edge-Cache", response.headers.get("cf-cache-status") || "MISS");
+    if (policy.kind === "page" && response.status === 200)
+      out.headers.set("Vary", PAGE_VARY);
+    return out;
   },
 };
-
-async function serve(request: Request, env: unknown, ctx: ExecutionContext): Promise<Response> {
-  {
-    const policy = edgeCachePolicy(request, BUILD);
-    if (!policy || BUILD === "dev" || typeof caches === "undefined")
-      return app.fetch(request, env, ctx);
-    let entry: Response | undefined;
-    try {
-      entry = await edgeStore().match(policy.key);
-    } catch {
-      entry = undefined;
-    }
-    if (!entry) return renderAndStore(request, env, ctx, policy);
-    if (Date.now() < Number(entry.headers.get(FRESH_UNTIL)))
-      return fromCache(entry, "HIT");
-    if (!refreshing.has(policy.key)) {
-      refreshing.add(policy.key);
-      ctx.waitUntil(
-        renderAndStore(new Request(request), env, ctx, policy)
-          .then((fresh) => fresh.body?.cancel())
-          .catch(() => {})
-          .finally(() => refreshing.delete(policy.key)),
-      );
-    }
-    return fromCache(entry, "STALE");
-  }
-}
 
 export default worker;

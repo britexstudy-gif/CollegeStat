@@ -1,11 +1,11 @@
 "use client";
+import { googleDirect, readGoogleReturn, startGoogleDirect, startGoogleRedirect } from "@/lib/google-direct";
 import "./workspace-studio.css";
 import { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import Link from "next/link";
 import {
   ArrowRight,
-  Mail,
   Eye,
   EyeOff,
   ShieldCheck,
@@ -21,6 +21,7 @@ import { Brand } from "./primitives";
 import { isStaffPath, STAFF_PATH } from "@/lib/staff-route";
 import { isDashboardPath, postAuthDestination, writeSessionHint } from "@/lib/auth-navigation";
 import { authErrorKey } from "@/lib/auth-errors";
+import { callbackProblem } from "@/lib/auth-callback-error";
 import { AuthCodeStep } from "./auth-code-step";
 import { useI18n, useT } from "./i18n";
 import { HOME_FIRST, HOME_OTHER } from "./onboarding-steps";
@@ -30,7 +31,9 @@ import "./auth-v2.css";
 import dynamic from "next/dynamic";
 // WebGL backdrop, purely decorative: loads after the page is interactive.
 const Aurora = dynamic(() => import("@/components/react-bits/Aurora"), { ssr: false });
+import { rememberSignOut } from "@/lib/google-one-tap";
 import type { AuthAvailability } from "@/lib/auth-availability";
+const PROVIDER_NAMES = { google: "Google", github: "GitHub", apple: "Apple", telegram: "Telegram" } as const;
 export function AuthForm({ staffOnly = false }: { staffOnly?: boolean } = {}) {
   const s = useCollege(),
     t = useT(),
@@ -61,6 +64,7 @@ export function AuthForm({ staffOnly = false }: { staffOnly?: boolean } = {}) {
   const [providersChecked, setProvidersChecked] = useState(false);
   const enabled = availability || {
     google: false,
+    github: false,
     apple: false,
     telegram: false,
     email: process.env.NEXT_PUBLIC_AUTH_EMAIL_ENABLED !== "false",
@@ -176,8 +180,7 @@ export function AuthForm({ staffOnly = false }: { staffOnly?: boolean } = {}) {
   const oauth = async (provider: "google" | "github" | "apple" | "custom:telegram") => {
     if (submitting.current) return;
     const key = provider === "custom:telegram" ? "telegram" : provider;
-    // GitHub is not in the availability report: it is tried, and "not enabled" is shown kindly.
-    if (key !== "github" && !enabled[key]) {
+    if (!enabled[key]) {
       setError(t("au.err.unavailable"));
       return;
     }
@@ -190,25 +193,19 @@ export function AuthForm({ staffOnly = false }: { staffOnly?: boolean } = {}) {
     submitting.current = true;
     setError("");
     try {
-      const { data, error } = await db.auth.signInWithOAuth({
+      if (provider === "google" && googleDirect(location.origin)) {
+        await startGoogleDirect(next);
+        return;
+      }
+      const { error } = await db.auth.signInWithOAuth({
         provider: provider as Parameters<
           typeof db.auth.signInWithOAuth
         >[0]["provider"],
-        options: { redirectTo: callback(), skipBrowserRedirect: provider === "github" },
+        options: { redirectTo: callback() },
       });
       if (error) throw error;
-      if (provider === "github" && data?.url) {
-        // Supabase answers a disabled provider with a JSON error page, so look first.
-        const probe = await fetch(data.url, { redirect: "manual" }).catch(() => null);
-        if (probe && probe.type !== "opaqueredirect" && probe.status === 400) {
-          const body = await probe.text().catch(() => "");
-          if (/not enabled|unsupported provider/i.test(body)) throw new Error("provider is not enabled");
-        }
-        location.assign(data.url);
-      }
-    } catch (err) {
-      const soon = key === "github" && /not enabled|unsupported provider/i.test(String((err as Error)?.message || ""));
-      setError(soon ? t("gh.soon") : t("au.err.provider", { name: key === "github" ? "GitHub" : key[0].toUpperCase() + key.slice(1) }));
+    } catch {
+      setError(t("au.err.provider", { name: PROVIDER_NAMES[key] }));
       setBusy(false);
       submitting.current = false;
     }
@@ -426,7 +423,7 @@ export function AuthForm({ staffOnly = false }: { staffOnly?: boolean } = {}) {
                   !staff && (
                     <div className="auth-providers">
                       {(["google", "github", "apple", "telegram"] as const)
-                        .filter((provider) => provider === "google" || provider === "github" || enabled[provider])
+                        .filter((provider) => (provider === "google" && !providersChecked) || enabled[provider])
                         .map((provider) => (
                           <button
                             type="button"
@@ -452,7 +449,7 @@ export function AuthForm({ staffOnly = false }: { staffOnly?: boolean } = {}) {
                             )}
                             <span>
                               {t(signup ? "au.provider.signup" : "au.provider.signin", {
-                                name: provider === "github" ? "GitHub" : provider[0].toUpperCase() + provider.slice(1),
+                                name: PROVIDER_NAMES[provider],
                               })}
                             </span>
                           </button>
@@ -520,7 +517,6 @@ export function AuthForm({ staffOnly = false }: { staffOnly?: boolean } = {}) {
                       <div className="auth-field">
                         <label htmlFor="auth-email">{t("au.field.email")}</label>
                         <div className="auth-input">
-                          <Mail size={18} aria-hidden="true" />
                           <input
                             id="auth-email"
                             name="email"
@@ -638,11 +634,7 @@ export function AuthForm({ staffOnly = false }: { staffOnly?: boolean } = {}) {
                               : codeMode
                                 ? t("au3.btn.code")
                                 : t("au.btn.signin")}
-                      {busy ? (
-                        <LoaderCircle className="auth-loading" size={17} />
-                      ) : (
-                        <ArrowRight size={17} />
-                      )}
+                      {busy && <LoaderCircle className="auth-loading" size={16} />}
                     </button>
                   </form>
                 )}
@@ -654,7 +646,7 @@ export function AuthForm({ staffOnly = false }: { staffOnly?: boolean } = {}) {
                 {providersChecked &&
                   !reset &&
                   !enabled.email &&
-                  !(enabled.google || enabled.apple || enabled.telegram) &&
+                  !(enabled.google || enabled.github || enabled.apple || enabled.telegram) &&
                   s.configured && (
                     <p className="inline-error" role="status">
                       {t("au.err.unavailable")}
@@ -671,7 +663,6 @@ export function AuthForm({ staffOnly = false }: { staffOnly?: boolean } = {}) {
                       setUsePassword((v) => !v);
                     }}
                   >
-                    {usePassword ? <Mail size={15} aria-hidden="true" /> : <LockKeyhole size={15} aria-hidden="true" />}
                     {t(usePassword ? "au3.use.code" : "au3.use.password")}
                   </button>
                 )}
@@ -682,14 +673,12 @@ export function AuthForm({ staffOnly = false }: { staffOnly?: boolean } = {}) {
                 {t("au.unavailable")}
               </p>
             )}
-            <div className="auth-privacy">
-              <ShieldCheck size={16} aria-hidden="true" />
-              <span>
-                {staff
-                  ? "Access is checked against your database role."
-                  : t("au.privacy")}
-              </span>
-            </div>
+            {staff && (
+              <div className="auth-privacy">
+                <ShieldCheck size={16} aria-hidden="true" />
+                <span>Access is checked against your database role.</span>
+              </div>
+            )}
             {signup && (
               <p className="auth-terms">
                 {t("au.terms.lead")} <Link href="/terms">{t("au.terms.terms")}</Link>{" "}
@@ -853,8 +842,29 @@ export function AuthCallback() {
     ran.current = true;
     const db = getSupabase(),
       code = params.get("code");
-    if (params.get("error") || !db || !code) {
-      setError(t("au.cb.expired"));
+    const google = readGoogleReturn();
+    if (google) {
+      if ("problem" in google || !db) {
+        setError(t("problem" in google ? google.problem : "au.cb.expired"));
+        return;
+      }
+      db.auth
+        .signInWithIdToken({ provider: "google", token: google.token, nonce: google.nonce })
+        .then(({ data, error }) => {
+          if (error || !data.session) {
+            // Supabase may not know this Google client yet: use its own Google sign-in.
+            return startGoogleRedirect(db, google.next).catch(() => setError(t("au.cb.provider")));
+          }
+          rememberSignOut(false);
+          writeSessionHint(true);
+          router.replace(postAuthDestination(google.next, data.session.user, { recovery: false }));
+        })
+        .catch(() => setError(t("au.err.network")));
+      return;
+    }
+    const problem = callbackProblem(location.search, location.hash);
+    if (problem || !db || !code) {
+      setError(t(problem || "au.cb.expired"));
       return;
     }
     db.auth
@@ -867,6 +877,7 @@ export function AuthCallback() {
           setError(t(lost ? "au.cb.browser" : "au.cb.expired"));
           return;
         }
+        rememberSignOut(false);
         writeSessionHint(true);
         router.replace(
           postAuthDestination(params.get("next"), data.session.user, {

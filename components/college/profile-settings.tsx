@@ -28,7 +28,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { LANGUAGES, isLang } from "@/lib/i18n/languages";
+import { isTranslateLang, TRANSLATE_LANGUAGES } from "@/lib/i18n/translate-languages";
 import { exportAccount } from "@/services/workspace";
 import { deleteProfileAccount, saveProfile } from "@/services/profile-account";
 import type { AccountToken } from "@/lib/account-owner";
@@ -271,7 +271,7 @@ function General() {
 }
 
 function Prefs() {
-  const { t, lang, setLang } = useI18n();
+  const { t, shownLang, setShownLang } = useI18n();
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
@@ -289,8 +289,8 @@ function Prefs() {
           title={<label htmlFor="pfs-lang">{t("oc.set.lang")}</label>}
           meta={t("oc.set.lang.text")}
           trailing={
-            <Select id="pfs-lang" value={lang} onChange={(e) => isLang(e.target.value) && setLang(e.target.value)} className="min-w-40">
-              {LANGUAGES.map((l) => (
+            <Select id="pfs-lang" value={shownLang} onChange={(e) => isTranslateLang(e.target.value) && setShownLang(e.target.value)} className="notranslate min-w-40">
+              {TRANSLATE_LANGUAGES.map((l) => (
                 <option key={l.code} value={l.code}>
                   {l.name}
                 </option>

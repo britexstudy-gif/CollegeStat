@@ -1,9 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 
-test("reviewed profile repair is atomic, idempotent and preserves unrelated history", async () => {
+test("reviewed profile repair is atomic, idempotent and preserves unrelated history", async (t) => {
+  if (!existsSync("data/raw/rankings/the-2026.json")) {
+    t.skip("gitignored raw publisher file data/raw/rankings/the-2026.json not present in this checkout");
+    return;
+  }
   const repair = execFileSync("python3", ["scripts/database/prepare-reviewed-profile-cache-oct11.py", "--print-sql"], {encoding:"utf8"});
   const db = new PGlite();
   const a="3f15a83c-c1d9-50da-85e9-4cfa84fe5c04", b="fcd1cd76-2c2e-526f-acd6-38a74eb5954d";

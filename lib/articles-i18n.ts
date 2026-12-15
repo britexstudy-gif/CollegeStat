@@ -7,12 +7,6 @@ import { DEFAULT_LANG, isLang, type Lang } from "./i18n/languages";
 export type ArticleText = { title: string; summary: string | null; body: string | null };
 type Table = Map<string, Partial<ArticleText>>;
 
-// import.meta.glob is compiled away by Vite; plain Node (tests) has no files to read.
-const vite = !!(import.meta as { env?: unknown }).env;
-const files = vite
-  ? (import.meta.glob("../data/review/articles-i18n/*/*.json", { eager: true, import: "default" }) as Record<string, unknown>)
-  : {};
-
 const text = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : undefined);
 
 /** Builds the `<lang>/<slug>` lookup from glob results keyed by file path. */
@@ -28,7 +22,8 @@ export function translationTable(found: Record<string, unknown>): Table {
   return table;
 }
 
-const translations = translationTable(files);
+// None are loaded: the site is English and Google Translate covers the rest.
+const translations: Table = new Map();
 
 type Localizable = Pick<Article, "slug" | "title" | "summary">;
 

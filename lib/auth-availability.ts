@@ -1,5 +1,6 @@
 export type AuthAvailability = {
   google: boolean;
+  github: boolean;
   apple: boolean;
   telegram: boolean;
   email: boolean;
@@ -32,6 +33,7 @@ export function authAvailability(
     });
   return {
     google: external.google === true,
+    github: external.github === true,
     apple: external.apple === true,
     telegram,
     email: external.email === true,

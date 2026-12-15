@@ -103,16 +103,57 @@ test("robots.txt welcomes AI crawlers, keeps private routes closed and lists the
   assert.match(txt, /Sitemap: https:\/\/example\.test\/sitemap\.xml/);
 });
 
-test("sitemap index covers pages, scholarships and chunked universities with lastmod", () => {
-  const universities = Array.from({ length: 2501 }, (_, i) => ({ slug: "u-" + i, lastmod: i === 0 ? "2026-09-26" : undefined }));
-  const files = buildSitemaps({ site: "https://example.test", today: "2026-11-14", universities, scholarships: [{ slug: "pearson", lastmod: "2026-10-02T00:00:00Z" }] });
-  assert.deepEqual(Object.keys(files).sort(), ["sitemap.xml", "sitemaps/pages.xml", "sitemaps/scholarships.xml", "sitemaps/universities-1.xml", "sitemaps/universities-2.xml"]);
-  for (const loc of ["pages", "scholarships", "universities-1", "universities-2"]) assert.match(files["sitemap.xml"], new RegExp(`/sitemaps/${loc}\\.xml`));
+import { SEARCH_GUIDES } from "../lib/seo/search-guides";
+
+test("sitemap index covers canonical pages, multilingual guides, scholarships and chunked universities without ?lang= redirects", () => {
+  const universities = Array.from({ length: 5001 }, (_, i) => ({ slug: "u-" + i, lastmod: i === 0 ? "2026-09-26" : undefined }));
+  const files = buildSitemaps({
+    site: "https://example.test",
+    today: "2026-11-14",
+    universities,
+    scholarships: [{ slug: "pearson", lastmod: "2026-10-02T00:00:00Z" }],
+    guideSlugs: ["study-in-korea"],
+    articles: [{ slug: "sat-central-asia", lastmod: "2026-11-14", locales: ["uz", "ru"] }],
+  });
+  assert.deepEqual(Object.keys(files).sort(), [
+    "sitemap.xml",
+    "sitemaps/guides.xml",
+    "sitemaps/pages.xml",
+    "sitemaps/scholarships.xml",
+    "sitemaps/universities-1.xml",
+    "sitemaps/universities-2.xml",
+  ]);
+  for (const loc of ["pages", "guides", "scholarships", "universities-1", "universities-2"]) {
+    assert.match(files["sitemap.xml"], new RegExp(`/sitemaps/${loc}\\.xml`));
+  }
   assert.match(files["sitemaps/universities-1.xml"], /<loc>https:\/\/example\.test\/university\/u-0<\/loc><lastmod>2026-09-26<\/lastmod>/);
-  assert.match(files["sitemaps/universities-2.xml"], /u-2500<\/loc><lastmod>2026-11-14/);
-  // Each page is listed once per language, with hreflang alternates.
-  assert.match(files["sitemaps/universities-1.xml"], /<loc>https:\/\/example\.test\/university\/u-0\?lang=ru<\/loc>/);
-  assert.match(files["sitemaps/universities-1.xml"], /hreflang="x-default" href="https:\/\/example\.test\/university\/u-0"/);
+  assert.match(files["sitemaps/universities-2.xml"], /u-5000<\/loc><lastmod>2026-11-14/);
+  // No retired ?lang=xx 301-redirect URLs anywhere in the sitemap.
+  for (const [name, xml] of Object.entries(files)) {
+    assert.doesNotMatch(xml, /\?lang=/, `${name} must not include retired ?lang= URLs`);
+  }
+  assert.equal((files["sitemaps/universities-1.xml"].match(/<url>/g) || []).length, 5000);
+  // Dedicated Uzbek/Russian guides and translated articles carry real hreflang alternates.
+  assert.match(files["sitemaps/guides.xml"], /<loc>https:\/\/example\.test\/uz<\/loc>/);
+  assert.match(files["sitemaps/guides.xml"], /<loc>https:\/\/example\.test\/ru\/guides\/study-in-korea<\/loc>/);
+  assert.match(files["sitemaps/guides.xml"], /hreflang="uz" href="https:\/\/example\.test\/uz\/articles\/sat-central-asia"/);
   assert.match(files["sitemaps/scholarships.xml"], /\/scholarships\/pearson<\/loc><lastmod>2026-10-02</);
-  assert.equal((files["sitemaps/universities-1.xml"].match(/<url>/g) || []).length, 2500 * 6);
+});
+
+test("search guides provide complete English, Uzbek and Russian SEO copy and FAQs", () => {
+  assert.ok(SEARCH_GUIDES.length >= 6);
+  const slugs = new Set<string>();
+  for (const g of SEARCH_GUIDES) {
+    assert.match(g.slug, /^[a-z0-9-]+$/);
+    assert.equal(slugs.has(g.slug), false, `duplicate slug ${g.slug}`);
+    slugs.add(g.slug);
+    for (const loc of ["en", "uz", "ru"] as const) {
+      const c = g.copy[loc];
+      assert.ok(c.title.length >= 20, `${g.slug}.${loc}.title`);
+      assert.ok(c.description.length >= 40, `${g.slug}.${loc}.description`);
+      assert.ok(c.h1.length >= 15, `${g.slug}.${loc}.h1`);
+      assert.ok(c.highlights.length >= 3, `${g.slug}.${loc}.highlights`);
+      assert.ok(c.faq.length >= 3, `${g.slug}.${loc}.faq`);
+    }
+  }
 });

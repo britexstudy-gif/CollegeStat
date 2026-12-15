@@ -198,7 +198,7 @@ function FinalCta() {
     <Reveal as="section" className="pr-cta" aria-labelledby="pr-cta">
       <h2 id="pr-cta" className="pr-h2">{t("pr.cta.title")}</h2>
       <p>{t("pr.cta.sub")}</p>
-      <Link href="/auth/sign-up" className="pr-cta-btn">
+      <Link href="/auth/sign-up" rel="nofollow" className="pr-cta-btn">
         {t("pr.cta.btn")} <ArrowRight className="size-4" aria-hidden="true" />
       </Link>
     </Reveal>

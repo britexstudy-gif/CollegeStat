@@ -23,6 +23,7 @@ test("provider actions require backend attestation and Telegram’s exact OIDC i
   assert.deepEqual(authAvailability(settings), {
     email: true,
     google: false,
+    github: false,
     apple: false,
     telegram: false,
     signup: true,
@@ -44,6 +45,7 @@ test("provider actions require backend attestation and Telegram’s exact OIDC i
   assert.deepEqual(authAvailability(null), {
     email: false,
     google: false,
+    github: false,
     apple: false,
     telegram: false,
     signup: false,

@@ -1,7 +1,7 @@
 import vinext from "vinext";
 import { defineConfig, loadEnv } from "vite";
 import { datasetJSONGuard } from "./build/dataset-json-plugin";
-import { assetDataDevStub, ssrBrowserOnlyDataStub } from "./build/asset-data-dev-plugin";
+import { assetDataDevStub, skipClientPreload, ssrBrowserOnlyDataStub, workerCachingExports } from "./build/asset-data-dev-plugin";
 
 // macOS Seatbelt blocks FSEvents, so Codex previews need polling for HMR.
 const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
@@ -100,12 +100,14 @@ export default defineConfig(async ({ mode }) => {
       datasetJSONGuard(),
       assetDataDevStub(),
       ssrBrowserOnlyDataStub(),
+      skipClientPreload(),
       vinext(),
       cloudflare({
         viteEnvironment: { name: "rsc", childEnvironments: ["ssr"] },
         inspectorPort: false,
         config: localBindingConfig(mode),
       }),
+      workerCachingExports(),
     ],
   };
 });

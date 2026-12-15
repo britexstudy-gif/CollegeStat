@@ -3,7 +3,7 @@
 // deploy, so the first real visitors get cached HTML instead of a cold render.
 //
 //   npm run warm                                  # https://collegestat.xyz
-//   npm run warm -- https://collegestat.xyz --concurrency=8 --langs=en,ru,uz --top=300
+//   npm run warm -- https://collegestat.xyz --concurrency=8 --top=300
 //   npm run warm -- --dry-run                     # list the URLs only
 //
 // What it requests (HTML documents only):
@@ -11,7 +11,7 @@
 //     /articles, /compare, info pages) in every interface language;
 //   - every scholarship page, the target universities (data/segment/targets.json)
 //     and the ~300 best-ranked universities (data/published/ranking-all.json),
-//     in --langs (default en,ru,uz).
+//     in --langs (default en).
 // Only university slugs listed in the live sitemap are requested.
 //
 // The cache key varies on the interface language (cs-lang cookie) and, for
@@ -34,8 +34,8 @@ const flag = (name, fallback) => {
 const base = (args.find((a) => !a.startsWith("--")) || "https://collegestat.xyz").replace(/\/+$/, "");
 const concurrency = Math.max(1, Number(flag("concurrency", 8)) || 8);
 const top = Math.max(0, Number(flag("top", 300)) || 0);
-const ALL_LANGS = ["en", "uz", "ru", "es", "de", "zh"]; // lib/i18n/languages.ts
-const deepLangs = String(flag("langs", "en,ru,uz")).split(",").filter((l) => ALL_LANGS.includes(l));
+const ALL_LANGS = ["en"]; // pages are cached once, in English
+const deepLangs = String(flag("langs", "en")).split(",").filter((l) => ALL_LANGS.includes(l));
 const dryRun = flag("dry-run", false) === true;
 const recheck = flag("no-recheck", false) !== true;
 const root = new URL("../", import.meta.url);

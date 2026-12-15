@@ -14,6 +14,7 @@ export function pageMetadata(input: {
   /** `card: true` marks a generated 1200x630 PNG (app/og/*). */
   image?: { url: string; alt?: string; card?: boolean } | null;
   noindex?: boolean;
+  locale?: "en" | "uz" | "ru";
   alternates?: Metadata["alternates"];
 }): Metadata {
   const url = absoluteUrl(input.path);
@@ -29,12 +30,14 @@ export function pageMetadata(input: {
     },
   ];
   const full = `${input.title} | ${SITE_NAME}`;
+  const ogLocale = input.locale === "uz" ? "uz_UZ" : input.locale === "ru" ? "ru_RU" : "en_US";
+  const altLocales = ["en_US", "ru_RU", "uz_UZ"].filter((l) => l !== ogLocale);
   return {
     title: input.title,
     description: input.description,
     alternates: { canonical: url, ...input.alternates },
     ...(input.noindex ? { robots: { index: false, follow: true } } : {}),
-    openGraph: { type: "website", url, siteName: SITE_NAME, locale: "en_US", alternateLocale: ["ru_RU", "uz_UZ"], title: full, description: input.description, images },
+    openGraph: { type: "website", url, siteName: SITE_NAME, locale: ogLocale, alternateLocale: altLocales, title: full, description: input.description, images },
     twitter: { card: "summary_large_image", title: full, description: input.description, images: images.map((i) => i.url) },
   };
 }

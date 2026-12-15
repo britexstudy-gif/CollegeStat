@@ -61,29 +61,22 @@ test("only public, user-independent GETs get an edge key", () => {
   assert.equal(edgeCachePolicy(get("/", { authorization: "Bearer x" }), "b1"), null);
 });
 
-test("the key separates language, build, query order and router payloads", () => {
+test("the key separates build, query order and router payloads", () => {
   const key = (path: string, headers: Record<string, string> = {}, build = "b1") =>
     edgeCachePolicy(get(path, headers), build)!.key;
-  assert.notEqual(key("/", { cookie: "cs-lang=ru" }), key("/", { cookie: "cs-lang=uz" }));
-  // The cookie wins over Accept-Language, exactly as the layout resolves it.
-  assert.equal(
-    key("/", { cookie: "a=1; cs-lang=ru", "accept-language": "de" }),
-    key("/", { cookie: "cs-lang=ru" }),
-  );
-  assert.equal(key("/", { "accept-language": "de-DE,de;q=0.9" }), key("/", { cookie: "cs-lang=de" }));
-  assert.equal(key("/"), key("/", { "accept-language": "fr" }));
+  // Translation happens in the browser, so every language shares one entry.
+  assert.equal(key("/", { cookie: "cs-lang=ru", "accept-language": "de" }), key("/"));
   // Session cookies do not split or personalise the entry.
   assert.equal(key("/", { cookie: "cs_session=1; sb-x-auth-token=abc" }), key("/"));
   assert.notEqual(key("/", {}, "b1"), key("/", {}, "b2"));
   assert.equal(key("/universities?b=2&a=1"), key("/universities?a=1&b=2"));
   assert.notEqual(key("/universities?country=DE"), key("/universities?country=FR"));
   assert.notEqual(key("/rankings", { rsc: "1" }), key("/rankings"));
-  assert.notEqual(
+  // The page a visitor came from does not split it (edge-cache-router.test.ts).
+  assert.equal(
     key("/rankings", { rsc: "1", "next-router-state-tree": "a" }),
     key("/rankings", { rsc: "1", "next-router-state-tree": "b" }),
   );
-  // API JSON does not depend on the interface language.
-  assert.equal(key("/api/catalog?q=a", { cookie: "cs-lang=ru" }), key("/api/catalog?q=a"));
   assert.ok(key("/").startsWith(site + "/?"));
 });
 

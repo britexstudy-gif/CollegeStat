@@ -1,16 +1,12 @@
 import { DEFAULT_LANG, type Lang } from "./languages";
 import { en } from "./locales/en";
-import { uz } from "./locales/uz";
-import { ru } from "./locales/ru";
-import { es } from "./locales/es";
-import { de } from "./locales/de";
-import { zh } from "./locales/zh";
 
 export type MessageKey = keyof typeof en;
 export type Messages = Record<MessageKey, string>;
 export type MessageVars = Record<string, string | number>;
 
-const DICTIONARIES: Record<Lang, Partial<Messages>> = { en, uz, ru, es, de, zh };
+// English only: Google Translate covers other languages (components/college/google-translate.ts).
+const DICTIONARIES: Partial<Record<Lang, Partial<Messages>>> = { en };
 
 /** Fills `{name}` placeholders; unknown names stay visible so gaps are noticed. */
 export function fillVars(text: string, vars?: MessageVars): string {

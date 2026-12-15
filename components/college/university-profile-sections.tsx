@@ -241,7 +241,7 @@ export function ApplyBody({ university: u, model: m }: { university: University;
         </ul>
       )}
       <div className="up-cta">
-        <Link className="up-btn is-primary is-lg" href={"/dashboard/application-practice?u=" + encodeURIComponent(u.slug)}>
+        <Link className="up-btn is-primary is-lg" rel="nofollow" href={"/dashboard/application-practice?u=" + encodeURIComponent(u.slug)}>
           <Play size={15} aria-hidden="true" /> {t("up.apply.simulator")}
         </Link>
         {m.applyUrl && (

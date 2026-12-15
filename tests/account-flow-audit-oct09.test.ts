@@ -60,6 +60,7 @@ test("auth availability requires backend booleans and exact Telegram OIDC tuple"
   assert.deepEqual(authAvailability(null), {
     email: false,
     google: false,
+    github: false,
     apple: false,
     telegram: false,
     signup: false,

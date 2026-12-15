@@ -135,7 +135,7 @@ export function buildSiteJsonLd(): JsonLdNode[] {
       "@id": SITE_URL + "/#organization",
       name: SITE_NAME,
       url: SITE_URL,
-      logo: absoluteUrl("/favicon.svg"),
+      logo: absoluteUrl("/brand/collegestat-icon-512.png"),
       description: SITE_DESCRIPTION,
     },
     {

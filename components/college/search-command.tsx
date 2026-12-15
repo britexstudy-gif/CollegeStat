@@ -19,7 +19,7 @@ import { searchCatalogue } from "@/lib/supabase/catalogue";
 import { countryName, countries, type University } from "@/lib/domain";
 import { parseResearchQuery, filterURL } from "@/lib/research";
 import { regions } from "@/lib/regions";
-import { exams } from "@/lib/certificates";
+import type { Exam } from "@/lib/certificates";
 import { externalArticles } from "@/lib/article-library";
 import { UniversityLogo } from "./primitives";
 import { useCollege } from "./provider";
@@ -56,8 +56,19 @@ export function SearchCommand() {
     [query, setQuery] = useState(""),
     [results, setResults] = useState<University[]>([]),
     [busy, setBusy] = useState(false),
-    [recent, setRecent] = useState<string[]>([]);
+    [recent, setRecent] = useState<string[]>([]),
+    [exams, setExams] = useState<Exam[]>([]);
 
+  // The exam list carries the whole question bank (1.7 MB): fetch it only when
+  // the search is opened, never with the shell that every page loads.
+  useEffect(() => {
+    if (!FEATURES.testPrep || !open) return;
+    let alive = true;
+    void import("@/lib/certificates").then((m) => alive && setExams(m.exams)).catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [open]);
   useEffect(() => {
     const show = (event: Event) => {
       const q = (event as CustomEvent<{ query?: string }>).detail?.query;

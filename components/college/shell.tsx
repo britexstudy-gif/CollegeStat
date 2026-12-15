@@ -116,6 +116,7 @@ function Navbar() {
           <>
             <Link
               href="/dashboard"
+              rel="nofollow"
               className="nav-dashboard"
               aria-label={t("nav.dashboard")}
               aria-current={path === "/dashboard" ? "page" : undefined}
@@ -134,13 +135,13 @@ function Navbar() {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="liquid-glass">
                 <DropdownMenuItem asChild>
-                  <Link href="/dashboard">
+                  <Link href="/dashboard" rel="nofollow">
                     <LayoutDashboard />
                     {t("nav.my_dashboard")}
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link href="/profile">
+                  <Link href="/profile" rel="nofollow">
                     <User />
                     {t("nav.my_profile")}
                   </Link>
@@ -156,6 +157,7 @@ function Navbar() {
         ) : s.authReady ? (
           <Link
             className="sign-in-button"
+            rel="nofollow"
             href={
               "/auth/sign-in?next=" +
               encodeURIComponent(
@@ -304,13 +306,16 @@ function Footer({ expressive = false }: { expressive?: boolean }) {
             <Link href="/rankings">{t("nav.rankings")}</Link>
             <Link href="/compare">{t("nav.compare")}</Link>
             <Link href="/scholarships">{t("nav.scholarships")}</Link>
+            <Link href="/guides">Guides</Link>
           </div>
           <div className="footer-link-group">
             <h2>{t("foot.workspace")}</h2>
-            <Link href="/dashboard">{t("nav.dashboard")}</Link>
+            <Link href="/dashboard" rel="nofollow">{t("nav.dashboard")}</Link>
             <Link href="/articles">{t("foot.articles")}</Link>
+            <Link href="/uz" hrefLang="uz">Oʻzbekcha</Link>
+            <Link href="/ru" hrefLang="ru">Русский</Link>
             {s.user ? (
-              <Link href="/profile">{t("dock.profile")}</Link>
+              <Link href="/profile" rel="nofollow">{t("dock.profile")}</Link>
             ) : (
               <button onClick={s.openAuth}>{t("nav.sign_in")}</button>
             )}

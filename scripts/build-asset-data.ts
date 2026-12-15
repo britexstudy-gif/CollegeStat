@@ -4,6 +4,7 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { ASSET_FILES, KEYED_DATASETS, bucketOf, bucketPath } from "../lib/asset-datasets";
+import { applyWorkerCachingExports } from "../build/asset-data-dev-plugin";
 
 const root = new URL("../", import.meta.url).pathname;
 const out = join(root, "dist/client/data");
@@ -44,4 +45,8 @@ for (const [dataset, select] of Object.entries(KEYED_DATASETS)) {
     files++;
   }
 }
-console.log("Published " + files + " dataset files to dist/client/data.");
+const wranglerPath = join(root, "dist/server/wrangler.json");
+if (!applyWorkerCachingExports(wranglerPath)) {
+  throw new Error("Missing dist/server/wrangler.json; cannot configure Workers Caching exports.");
+}
+console.log("Published " + files + " dataset files to dist/client/data and configured Workers Caching exports.");

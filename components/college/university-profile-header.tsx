@@ -67,7 +67,7 @@ export function UniversityHeader({ university: u, foundedFallback: founded0, typ
             {inCompare ? <Check size={15} aria-hidden="true" /> : <Plus size={15} aria-hidden="true" />}
             {t("up.compare")}
           </button>
-          <a className="up-btn" href={"/dashboard/assistant?ask=" + encodeURIComponent(t("up.askai.q", { name: u.name }))}>
+          <a className="up-btn" rel="nofollow" href={"/dashboard/assistant?ask=" + encodeURIComponent(t("up.askai.q", { name: u.name }))}>
             <Sparkles size={15} aria-hidden="true" />
             {t("up.askai")}
           </a>

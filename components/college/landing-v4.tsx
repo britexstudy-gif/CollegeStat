@@ -279,7 +279,7 @@ function Closing({ href }: { href: string }) {
           </h2>
           <p>{t("land.cta.text")}</p>
           <div className="lp-actions">
-            <Link className="lp-btn is-primary" href={href}>
+            <Link className="lp-btn is-primary" rel="nofollow" href={href}>
               {t("land.cta.primary")} <ArrowRight size={16} aria-hidden="true" />
             </Link>
             <Link className="lp-btn" href="/universities">
