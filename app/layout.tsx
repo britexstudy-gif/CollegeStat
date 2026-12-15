@@ -1,5 +1,6 @@
 import { GoogleOneTap } from "@/components/college/google-one-tap";
-import type { Metadata } from "next";
+import { DeployRecovery } from "@/components/college/deploy-recovery";
+import type { Metadata, Viewport } from "next";
 import { cache } from "react";
 import { headers } from "next/headers";
 import "./globals.css";
@@ -19,6 +20,12 @@ import { SITE_NAME, SITE_URL } from "@/lib/seo/site";
 import { shortEdgeCache } from "@/server/edge-cache";
 import { sharedCataloguePreview } from "@/server/discovery-preview";
 import { prefetchRouteData } from "@/server/route-prefetch";
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
@@ -151,6 +158,7 @@ export default async function Layout({
             >
               <SiteShell>{children}</SiteShell>
               <GoogleOneTap />
+              <DeployRecovery />
             </CollegeProvider>
           </I18nProvider>
         </ThemeProvider>

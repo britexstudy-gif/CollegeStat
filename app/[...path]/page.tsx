@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/metadata";
 import Info from "@/pages-ui/info";
 import { getSource } from "@/lib/source-library";
-import Scholarships from "@/pages-ui/scholarships";
 import { AuthForm } from "@/components/college/auth";
 const infoPages: Record<string, { title: string; description: string }> = {
   methodology: {
@@ -54,7 +53,17 @@ export default async function Page({
   )
     redirect("/articles/" + path[1]);
   if (path[0] === "scholarship" && path.length === 2)
-    return <Scholarships slug={path[1]} />;
+    redirect("/scholarships/" + encodeURIComponent(path[1]));
+  if (path.length === 1) {
+    const aliases: Record<string, string> = {
+      university: "/universities",
+      scholarship: "/scholarships",
+      ranking: "/rankings",
+      article: "/articles",
+      guide: "/guides",
+    };
+    if (Object.hasOwn(aliases, path[0])) redirect(aliases[path[0]]);
+  }
   if (
     path[0] === "auth" &&
     ["forgot-password", "reset-password"].includes(path[1])

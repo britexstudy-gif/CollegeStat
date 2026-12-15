@@ -1,146 +1,170 @@
 "use client";
 import "@/app/recovery-refinement.css";
+import { useEffect } from "react";
 import Link from "next/link";
-import { ArrowRight, Home, Search, RotateCcw } from "lucide-react";
+import { ArrowLeft, ArrowRight, Home, RefreshCw, RotateCcw, Search } from "lucide-react";
+import { isStaleDeployError, triggerStaleDeployReload } from "@/lib/deploy-recovery";
+
+const QUICK_LINKS = [
+  { href: "/universities", label: "Universities" },
+  { href: "/scholarships", label: "Scholarships" },
+  { href: "/rankings", label: "Rankings" },
+  { href: "/guides", label: "Guides" },
+  { href: "/uz", label: "Oʻzbekcha" },
+  { href: "/ru", label: "Русский" },
+] as const;
+
 export function RecoveryScreen({
   missing = false,
   retry,
+  error,
 }: {
   missing?: boolean;
   retry?: () => void;
+  error?: Error & { digest?: string };
 }) {
+  const stale = !missing && isStaleDeployError(error);
+
+  // If the visitor's tab is holding an outdated bundle after a deploy, reload once cleanly.
+  useEffect(() => {
+    if (stale) triggerStaleDeployReload();
+  }, [stale]);
+
+  const code = missing ? "404" : stale ? "UPDATE" : "ERROR";
+  const eyebrow = missing
+    ? "404 · PAGE NOT FOUND"
+    : stale
+      ? "NEW VERSION AVAILABLE"
+      : "SOMETHING WENT WRONG";
+  const title = missing
+    ? "We couldn’t find that page."
+    : stale
+      ? "CollegeStat was just updated."
+      : "This page couldn’t load right now.";
+  const subtitle = missing
+    ? "The link may have moved or been typed wrong. Search 14,000+ universities below or jump back into the catalogue."
+    : stale
+      ? "Your browser tab had an older copy of the site. Refresh once to load the latest version."
+      : "A temporary hiccup interrupted loading. Try again or refresh the page — your saved list and account are safe.";
+
+  const handleBack = () => {
+    if (typeof window !== "undefined" && window.history.length > 1) {
+      window.history.back();
+    } else if (typeof window !== "undefined") {
+      window.location.assign("/");
+    }
+  };
+
+  const handleReload = () => {
+    if (typeof window !== "undefined") window.location.reload();
+  };
+
   return (
     <div
       className={`research-page recovery-page recovery-simple${missing ? " recovery-illustrated" : ""}`}
     >
-      {missing && (
-        <figure className="recovery-art">
-          <svg
-            viewBox="0 0 480 290"
-            fill="none"
-            role="img"
-            aria-labelledby="recovery-illustration-title"
+      <figure className="recovery-art" aria-hidden="true">
+        <svg viewBox="0 0 480 240" fill="none">
+          <circle cx="240" cy="120" r="94" fill="currentColor" opacity=".045" />
+          <circle cx="240" cy="120" r="74" stroke="currentColor" strokeOpacity=".16" />
+          <ellipse cx="240" cy="120" rx="38" ry="74" stroke="currentColor" strokeOpacity=".16" />
+          <path
+            d="M168 100h144M168 140h144M240 46v148"
+            stroke="currentColor"
+            strokeOpacity=".16"
+          />
+          <rect
+            x="154"
+            y="88"
+            width="172"
+            height="66"
+            rx="12"
+            fill="var(--recovery-paper)"
+            stroke="currentColor"
+            strokeOpacity=".22"
+            transform={missing ? "rotate(-4 240 120)" : undefined}
+          />
+          <text
+            x="240"
+            y="134"
+            textAnchor="middle"
+            fill="currentColor"
+            fontFamily="var(--cs-font, Inter, system-ui, sans-serif)"
+            fontSize={missing ? "46" : "30"}
+            fontWeight="600"
+            letterSpacing="2.5"
+            transform={missing ? "rotate(-4 240 120)" : undefined}
           >
-            <title id="recovery-illustration-title">
-              A paper airplane finding its way around a globe marked 404
-            </title>
-            <circle
-              cx="240"
-              cy="145"
-              r="105"
-              fill="currentColor"
-              opacity=".04"
-            />
-            <circle
-              cx="240"
-              cy="145"
-              r="83"
-              stroke="currentColor"
-              strokeOpacity=".15"
-            />
-            <ellipse
-              cx="240"
-              cy="145"
-              rx="42"
-              ry="83"
-              stroke="currentColor"
-              strokeOpacity=".15"
-            />
-            <path
-              d="M159 123h162M159 167h162M240 62v166"
-              stroke="currentColor"
-              strokeOpacity=".15"
-            />
-            <rect
-              x="156"
-              y="111"
-              width="168"
-              height="73"
-              rx="11"
-              fill="var(--recovery-paper)"
-              stroke="currentColor"
-              strokeOpacity=".15"
-              transform="rotate(-6 240 145)"
-            />
-            <text
-              x="239"
-              y="166"
-              textAnchor="middle"
-              fill="currentColor"
-              fontFamily="var(--cs-font)"
-              fontSize="58"
-              letterSpacing="3"
-              transform="rotate(-6 240 145)"
-            >
-              404
-            </text>
-            <path
-              d="M91 205C123 236 172 234 166 212s-56 1-30 17 122 9 167-40 70-58 86-77"
-              stroke="currentColor"
-              strokeOpacity=".4"
-              strokeWidth="1.5"
-              strokeDasharray="4 6"
-              strokeLinecap="round"
-            />
-            <path
-              d="m375 110 39-13-15 39-7-18-17-8Z"
-              fill="currentColor"
-              opacity=".8"
-            />
-            <path d="m392 118 22-21" stroke="var(--recovery-paper)" />
-            <path
-              d="M115 91v14m-7-7h14M358 200v12m-6-6h12M328 59v8m-4-4h8"
-              stroke="currentColor"
-              strokeOpacity=".4"
-              strokeLinecap="round"
-            />
-            <circle cx="91" cy="205" r="4" fill="currentColor" opacity=".5" />
-          </svg>
-        </figure>
-      )}
+            {code}
+          </text>
+          <path
+            d="M92 178C128 206 174 202 168 182s-50 2-24 16 116 4 160-42 64-52 80-68"
+            stroke="currentColor"
+            strokeOpacity=".35"
+            strokeWidth="1.5"
+            strokeDasharray="4 6"
+            strokeLinecap="round"
+          />
+          <path d="m372 88 36-12-14 36-6-17-16-7Z" fill="currentColor" opacity=".82" />
+          <path d="m388 95 20-19" stroke="var(--recovery-paper)" />
+        </svg>
+      </figure>
+
       <section className="recovery-card">
-        <span className="eyebrow">
-          {missing ? "A SMALL DETOUR" : "PAGE UNAVAILABLE"}
-        </span>
-        <h1>
-          {missing
-            ? "A little lost. Still going places."
-            : "This page couldn’t load."}
-        </h1>
-        <p>
-          {missing
-            ? "We couldn’t find this page. Your next chapter is still out there."
-            : "Try loading the page again, or head back to explore."}
-        </p>
+        <span className="eyebrow">{eyebrow}</span>
+        <h1>{title}</h1>
+        <p>{subtitle}</p>
+
         <form action="/universities" method="get" className="recovery-search">
-          <Search size={17} aria-hidden="true" />
+          <Search size={18} aria-hidden="true" />
           <input
             name="q"
             aria-label="Find a university"
-            placeholder="Find a university, country or subject"
+            placeholder="Search a university, country, or scholarship..."
           />
           <button type="submit" aria-label="Search universities">
             <ArrowRight size={18} />
           </button>
         </form>
+
         <div className="control-row">
-          {retry && (
-            <button className="button button-primary" onClick={retry}>
-              <RotateCcw size={15} /> Try again
+          {stale ? (
+            <button type="button" className="button button-primary" onClick={handleReload}>
+              <RefreshCw size={15} /> Refresh page
+            </button>
+          ) : retry ? (
+            <>
+              <button type="button" className="button button-primary" onClick={retry}>
+                <RotateCcw size={15} /> Try again
+              </button>
+              <button type="button" className="button button-secondary" onClick={handleReload}>
+                <RefreshCw size={15} /> Reload page
+              </button>
+            </>
+          ) : (
+            <button type="button" className="button button-secondary" onClick={handleBack}>
+              <ArrowLeft size={15} /> Go back
             </button>
           )}
           <Link
             href="/"
-            className={
-              "button " + (retry ? "button-secondary" : "button-primary")
-            }
+            className={"button " + (retry || stale ? "button-secondary" : "button-primary")}
           >
             <Home size={15} /> Back home
           </Link>
-          <Link href="/universities" className="text-link">
-            Explore universities <ArrowRight size={15} />
-          </Link>
         </div>
+
+        <nav className="recovery-links" aria-label="Popular destinations">
+          {QUICK_LINKS.map((item) => (
+            <Link key={item.href} href={item.href}>
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        {!missing && error?.digest && (
+          <p className="recovery-digest">Reference: {error.digest}</p>
+        )}
       </section>
     </div>
   );

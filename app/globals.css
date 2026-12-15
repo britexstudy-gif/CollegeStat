@@ -60,6 +60,32 @@
 @source "../lib";
 @source "../vendor";
 
+/* Orientation & mobile viewport stability: prevent horizontal wobble without
+ * breaking position:sticky, prevent iOS landscape text auto-inflation, and
+ * respect safe-area insets on notched phones rotated to landscape. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
+}
+body {
+  overflow-x: clip;
+  min-height: 100dvh;
+}
+@supports (padding: max(0px)) {
+  .public-page-shell,
+  .site-footer {
+    padding-left: max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  [role="dialog"] {
+    max-height: 92dvh;
+    overflow-y: auto;
+  }
+}
+
 .workspace-route {
   width: 100%;
   max-width: none;

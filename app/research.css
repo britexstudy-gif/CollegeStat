@@ -1109,6 +1109,7 @@ textarea:focus-visible {
   display: grid;
   grid-template-columns: 220px 1fr;
   min-height: 100vh;
+  min-height: 100dvh;
 }
 .admin-rail {
   padding: 28px 20px;
@@ -1117,6 +1118,7 @@ textarea:focus-visible {
   position: sticky;
   top: 0;
   height: 100vh;
+  height: 100dvh;
 }
 .admin-rail nav {
   display: flex;

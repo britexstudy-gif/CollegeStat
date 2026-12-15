@@ -210,6 +210,7 @@ html body .workspace-studio .sb2 [aria-current="page"] {
     border-radius: 16px;
     margin: 8px 8px 8px 0;
     min-height: calc(100vh - 16px);
+    min-height: calc(100dvh - 16px);
     box-shadow: 0 1px 3px rgb(16 24 40 / 5%);
     overflow: clip;
   }

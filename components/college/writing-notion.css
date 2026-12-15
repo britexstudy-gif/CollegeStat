@@ -234,6 +234,7 @@ html.dark .wn-timer.is-done {
   top: 84px;
   gap: 10px;
   max-height: calc(100vh - 104px);
+  max-height: calc(100dvh - 104px);
   overflow-y: auto;
   padding: 16px 14px 16px 0;
 }
@@ -651,6 +652,7 @@ html body .workspace-studio .wn .wn-page > .wt-area textarea,
 .wn .wt-rail {
   top: 84px;
   max-height: calc(100vh - 104px);
+  max-height: calc(100dvh - 104px);
   padding: 16px 0 16px 20px;
   border-left: 1px solid var(--wd-line);
 }

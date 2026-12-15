@@ -64,10 +64,11 @@ export class CachedPage extends WorkerEntrypoint {
       "Cloudflare-CDN-Cache-Control",
       `public, max-age=${lifetime.fresh}, stale-while-revalidate=${lifetime.stale}`,
     );
-    if (kind === "page") out.headers.set("Cache-Control", "public, max-age=0");
+    if (kind === "page") out.headers.set("Cache-Control", "public, max-age=0, must-revalidate");
     // Seconds this render is shared fresh; a short one means the bundled
     // fallback was used (scripts/warm-cache.mjs re-requests those).
     out.headers.set("X-Edge-Ttl", String(lifetime.fresh));
+    out.headers.set("X-Edge-Build", BUILD);
     // The key already holds everything the response depends on; a Vary on
     // Cookie would split the cache per visitor.
     out.headers.delete("Vary");
@@ -78,6 +79,7 @@ export class CachedPage extends WorkerEntrypoint {
 function noStore(response: Response) {
   const out = new Response(response.body, response);
   out.headers.set("Cloudflare-CDN-Cache-Control", "no-store");
+  out.headers.set("Cache-Control", "private, no-store, must-revalidate");
   return out;
 }
 
