@@ -39,6 +39,23 @@ type CachedExports = {
   CachedPage?: { fetch(request: Request, init?: RequestInit): Promise<Response> };
 };
 
+export function buildCachedPageUrl(sharedUrl: string, policyKeyUrl: string): URL {
+  const url = new URL(sharedUrl);
+  const key = new URL(policyKeyUrl);
+  const build = key.searchParams.get("__build");
+  const router = key.searchParams.get("__router");
+  if (build) url.searchParams.set("__build", build);
+  if (router) url.searchParams.set("__router", router);
+  return url;
+}
+
+export function stripInternalCacheParams(requestUrl: string): URL {
+  const url = new URL(requestUrl);
+  url.searchParams.delete("__build");
+  url.searchParams.delete("__router");
+  return url;
+}
+
 /** Renders a public page once per cache key. Its response carries
  * Cloudflare-CDN-Cache-Control for the edge (stripped before it reaches the
  * browser) and a short Cache-Control for the browser. */
@@ -47,7 +64,8 @@ export class CachedPage extends WorkerEntrypoint {
     const kind = request.headers.get(POLICY_KIND) === "api" ? "api" : "page";
     const headers = new Headers(request.headers);
     headers.delete(POLICY_KIND);
-    const inner = new Request(request, { headers });
+    const innerUrl = stripInternalCacheParams(request.url);
+    const inner = new Request(innerUrl, { method: request.method, headers });
     const policy: EdgePolicy = { key: "", kind };
     const hint: EdgeHint = { skip: false, fallback: false };
     const response = await edgeHints.run(hint, () =>
@@ -106,14 +124,15 @@ const worker = {
       ?.CachedPage;
     if (!policy || BUILD === "dev" || !cached)
       return app.fetch(request, env, ctx);
-    const key = new URL(policy.key);
     const mode = policy.kind === "page" ? routerMode(request) : null;
     const shared = mode ? await canonicalRouterRequest(request, mode) : request;
     const headers = new Headers(shared.headers);
     headers.set(POLICY_KIND, policy.kind);
-    const response = await cached.fetch(new Request(shared, { headers }), {
-      cf: { cacheKey: key.pathname + key.search },
-    } as RequestInit);
+    // Workers Caching keys ctx.exports.CachedPage by the request URL itself
+    // (cf.cacheKey is ignored on non-Enterprise plans), so carry __build and
+    // __router on the internal URL and strip them inside CachedPage.
+    const cacheUrl = buildCachedPageUrl(shared.url, policy.key);
+    const response = await cached.fetch(new Request(cacheUrl, { headers }));
     // A redirect's address carries a hash of the visitor's own router headers.
     if (mode && response.status >= 300 && response.status < 400)
       return app.fetch(request, env, ctx);
