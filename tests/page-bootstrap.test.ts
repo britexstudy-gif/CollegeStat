@@ -22,6 +22,15 @@ test("account and external reading bootstraps defer cards while discovery retain
     "/saved",
     "/articles",
     "/articles/how-to-write-a-college-essay",
+    "/rankings",
+    "/scholarships",
+    "/scholarships/stipendium-hungaricum",
+    "/guides",
+    "/guides/study-in-korea",
+    "/uz",
+    "/uz/articles/sat-central-asia",
+    "/ru",
+    "/ru/guides/universities-under-5000",
   ])
     assert.equal(defersPublicCatalogue(path), true, path);
   for (const path of [
@@ -29,12 +38,13 @@ test("account and external reading bootstraps defer cards while discovery retain
     "/",
     "/universities",
     "/university/mit",
-    "/rankings",
-    "/scholarships",
     "/authentic",
     "/dashboard-fake",
     "/administrator",
     "/articles-extra",
+    "/rankings-extra",
+    "/uzbekistan",
+    "/russia",
   ])
     assert.equal(defersPublicCatalogue(path), false, path);
 });

@@ -1,9 +1,10 @@
-/** Account and external reading pages render without public discovery cards.
+/** Account, reading, rankings, scholarships and SEO guide routes load their own
+ * data directly and render without the root-layout discovery cards.
  * This is a loading hint, never an authentication or authorization decision.
  */
 export function defersPublicCatalogue(pathname: string): boolean {
   return (
-    /^\/(?:auth|staff|admin|dashboard|articles)(?:\/|$)/.test(pathname) ||
+    /^\/(?:auth|staff|admin|dashboard|articles|rankings|scholarships|guides|uz|ru)(?:\/|$)/.test(pathname) ||
     ["/dashboard", "/profile", "/saved"].includes(pathname)
   );
 }

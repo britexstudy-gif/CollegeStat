@@ -141,5 +141,20 @@ Disallow: /auth
 Disallow: /saved
 Disallow: /profile
 
+User-agent: SemrushBot
+User-agent: AhrefsBot
+User-agent: MJ12bot
+User-agent: DotBot
+User-agent: BLEXBot
+User-agent: DataForSeoBot
+User-agent: Bytespider
+User-agent: PetalBot
+User-agent: MegaIndex
+User-agent: Barkrowler
+User-agent: Sogou
+User-agent: YisouSpider
+User-agent: Scrapy
+Disallow: /
+
 Sitemap: https://collegestat.xyz/sitemap.xml
 # Machine-readable overview: https://collegestat.xyz/llms.txt

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { AI_CRAWLERS, robotsTxt } from "../lib/seo/crawlers.mjs";
+import { AI_CRAWLERS, BLOCKED_CRAWLERS, blockedCrawler, robotsTxt } from "../lib/seo/crawlers.mjs";
 import { buildSitemaps } from "../lib/seo/sitemap.mjs";
 import {
   buildArticleJsonLd,
@@ -100,7 +100,32 @@ test("robots.txt welcomes AI crawlers, keeps private routes closed and lists the
     assert.match(txt, new RegExp(`User-agent: ${bot}\\nAllow: /api/public/\\nAllow: /\\n`));
   }
   for (const path of ["/dashboard", "/admin", "/staff", "/api/", "/auth"]) assert.match(txt, new RegExp(`Disallow: ${path}\\n`));
+  for (const bad of ["SemrushBot", "AhrefsBot", "Bytespider"]) {
+    assert.ok(BLOCKED_CRAWLERS.includes(bad), bad);
+    assert.match(txt, new RegExp(`User-agent: ${bad}\\n`));
+  }
+  assert.match(txt, /Disallow: \/\n/);
   assert.match(txt, /Sitemap: https:\/\/example\.test\/sitemap\.xml/);
+});
+
+test("blockedCrawler catches wasteful SEO scrapers while allowing search engines, AI bots and browsers", () => {
+  for (const ua of [
+    "Mozilla/5.0 (compatible; SemrushBot/7~bl; +http://www.semrush.com/bot.html)",
+    "Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)",
+    "Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 Bytespider",
+    "Scrapy/2.11 (+https://scrapy.org)",
+  ]) {
+    assert.ok(blockedCrawler(new Request("https://collegestat.xyz/university/mit", { headers: { "User-Agent": ua } })), ua);
+  }
+  for (const ua of [
+    "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+    "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15 (Applebot/0.1)",
+    "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.1",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  ]) {
+    assert.equal(blockedCrawler(new Request("https://collegestat.xyz/university/mit", { headers: { "User-Agent": ua } })), null, ua);
+  }
 });
 
 import { SEARCH_GUIDES } from "../lib/seo/search-guides";

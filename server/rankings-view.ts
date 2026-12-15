@@ -46,9 +46,9 @@ const profileIndex = () => assetJson<Record<string, Profile>>("published/ranking
 const nationalSnapshot = () => assetJson<NationalSnapshot>("published/reviewed-national-rankings.json");
 const directoryRows = () => assetJson<Record<"cwur" | "unirank" | "webometrics", DirectoryRankingRow[]>>("generated/directory-ranking-rows.json");
 type Sources = {
-  records: WorldRecord[];
+  records?: WorldRecord[];
   profiles: Record<string, Profile>;
-  directory: Record<"cwur" | "unirank" | "webometrics", DirectoryRankingRow[]>;
+  directory?: Record<"cwur" | "unirank" | "webometrics", DirectoryRankingRow[]>;
   national?: NationalSnapshot;
 };
 let sources: Sources;
@@ -83,7 +83,7 @@ function memo(key: string, build: () => Line[]) {
 
 function worldLines(by: "qs" | "the" | "arwu", nationalPosition = false): Line[] {
   return memo(`${by}:${nationalPosition}`, () =>
-    sources.records
+    (sources.records ?? [])
       .filter((r) => r.provider === by && r.year === WORLD_YEAR[by])
       .map((r) => {
         const rank = label(r);
@@ -106,7 +106,7 @@ function worldLines(by: "qs" | "the" | "arwu", nationalPosition = false): Line[]
 
 function directoryLines(by: "cwur" | "unirank" | "webometrics", nationalPosition = false): Line[] {
   return memo(`${by}:${nationalPosition}`, () =>
-    sources.directory[by].map((r) => {
+    (sources.directory?.[by] ?? []).map((r) => {
       const world = r.world_rank === null ? "" : (r.world_tied ? "=" : "") + r.world_rank;
       return {
         name: r.name,
@@ -220,8 +220,15 @@ export async function rankingsView(params: URLSearchParams): Promise<RankingData
   const requestedPage = Number(params.get("page") || 1);
 
   const country = one(params.get("country")).toUpperCase().slice(0, 2);
+  const needsWorld = view === "qs" || view === "the" || view === "arwu" || view === "national";
+  const needsDirectory = view === "cwur" || view === "unirank" || view === "webometrics" || view === "national";
   const needsNational = view === "national" && (country === "US" || country === "IN");
-  const [records, profiles, directory, national] = await Promise.all([worldRecords(), profileIndex(), directoryRows(), needsNational ? nationalSnapshot() : undefined]);
+  const [records, profiles, directory, national] = await Promise.all([
+    needsWorld ? worldRecords() : undefined,
+    profileIndex(),
+    needsDirectory ? directoryRows() : undefined,
+    needsNational ? nationalSnapshot() : undefined,
+  ]);
   sources = { records, profiles, directory, national };
 
   let by: string = view;

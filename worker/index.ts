@@ -10,6 +10,7 @@ import {
   type EdgePolicy,
 } from "../server/edge-cache";
 import { retiredLanguageRedirect } from "../lib/i18n/translate-languages";
+import { blockedCrawler } from "../lib/seo/crawlers.mjs";
 
 /** Production Worker, in two parts:
  *
@@ -83,6 +84,19 @@ function noStore(response: Response) {
 const worker = {
   ...(handler as object),
   async fetch(request: Request, env: unknown, ctx: ExecutionContext) {
+    // Reject known CPU-burning SEO/scraper crawlers before any page render;
+    // still let them read /robots.txt so they see Disallow: /.
+    const bot = blockedCrawler(request);
+    if (bot && new URL(request.url).pathname !== "/robots.txt") {
+      return new Response("Forbidden", {
+        status: 403,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "public, max-age=86400",
+          "X-Robots-Tag": "noindex",
+        },
+      });
+    }
     const moved = retiredLanguageRedirect(request);
     if (moved) return moved;
     const policy = edgeCachePolicy(request, BUILD);
