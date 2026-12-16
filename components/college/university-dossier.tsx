@@ -115,7 +115,17 @@ function cleanSummary(u: University): string | null {
   const raw = u.history?.history || u.description?.trim() || null;
   if (!raw) return null;
   if (/Explore its admissions, published research and official application resources\.$/.test(raw) || /^Explore .+ official resources\.?$/.test(raw)) return null;
-  return raw;
+  // Trim cleanly at sentence boundary (~190 chars) so we never chop mid-word ("It wa...")
+  if (raw.length <= 200) return raw;
+  const sentences = raw.match(/[^.!?]+[.!?]+/g);
+  if (sentences && sentences.length > 0) {
+    let acc = sentences[0].trim();
+    if (acc.length < 130 && sentences[1] && (acc.length + sentences[1].length) <= 230) {
+      acc += " " + sentences[1].trim();
+    }
+    return acc;
+  }
+  return raw.slice(0, 195).replace(/\s+\S*$/, "") + ".";
 }
 
 function mapInitialTab(target: SectionId | null): DossierTab {
@@ -320,24 +330,28 @@ export function UniversityDossier({
   const left = rows.length - done;
   const checklistPct = rows.length > 0 ? Math.round((done / rows.length) * 100) : 0;
 
-  // Funnel numbers
+  // Funnel numbers — single consistent admit rate across hero, pills, and donut
   const applicants = u.cds?.applicants?.total ?? u.admission_summary?.applicants ?? null;
   const admitted = u.cds?.admitted?.total ?? u.admission_summary?.admitted ?? null;
   const enrolled = u.cds?.enrolled_first_year ?? u.admission_summary?.enrolled ?? null;
-  const admitRate =
-    liveChance.rate ??
-    (applicants && admitted ? Math.round((admitted / applicants) * 1000) / 10 : null);
+  const funnelPct = applicants && admitted ? Math.round((admitted / applicants) * 1000) / 10 : null;
+  const admitRate = liveChance.rate != null ? Math.round(liveChance.rate * 10) / 10 : funnelPct;
   const yieldPct = admitted && enrolled ? Math.round((enrolled / admitted) * 1000) / 10 : null;
   const enrolledShare = applicants && enrolled ? Math.max((enrolled / applicants) * 100, 1.8) : 0;
   const admittedOtherShare = applicants && admitted ? Math.max(((admitted - (enrolled || 0)) / applicants) * 100, enrolled ? 1 : 2.5) : 0;
 
-  // Cost snapshot for Overview bento
+  // Cost snapshot — always matches hero verified tuition & consistent math
   const cModel = view.costs;
-  const tuitionAmt = cModel.tuition?.amount ?? null;
-  const tuitionCur = cModel.tuition?.currency ?? "USD";
+  const heroTuitionFact = facts.find((f) => f.id === "tuition");
+  const verifiedIntlTuition = u.costs
+    ?.filter((c) => !c.program_id && c.category === "tuition" && c.period === "year" && c.student_category === "international" && c.verification_status === "verified" && Number.isFinite(c.amount) && c.amount > 0)
+    .sort((a, b) => (b.year ?? 0) - (a.year ?? 0))[0];
+  const tuitionAmt = verifiedIntlTuition?.amount ?? cModel.tuition?.amount ?? null;
+  const tuitionCur = verifiedIntlTuition?.currency ?? cModel.tuition?.currency ?? "USD";
   const livingSum = cModel.living.filter((l) => l.currency === tuitionCur).reduce((acc, l) => acc + l.amount, 0);
-  const totalAmt = cModel.total?.currency === tuitionCur ? cModel.total.amount : tuitionAmt != null && livingSum > 0 ? tuitionAmt + livingSum : null;
-  const tuitionShare = totalAmt && tuitionAmt ? Math.min(95, Math.max(10, (tuitionAmt / totalAmt) * 100)) : 70;
+  const totalAmt = tuitionAmt != null && livingSum > 0 ? tuitionAmt + livingSum : (cModel.total?.currency === tuitionCur ? cModel.total.amount : null);
+  const tuitionShare = totalAmt && tuitionAmt ? Math.min(92, Math.max(12, (tuitionAmt / totalAmt) * 100)) : 70;
+  void heroTuitionFact;
 
   // Research impact (OpenAlex live insights OR embedded research_identity)
   const researchStats = insights?.research_stats || (u.research_identity ? {
@@ -363,10 +377,10 @@ export function UniversityDossier({
   const showSatInput = bands.some((b) => b.test === "SAT") || u.country_code === "US";
   const showIeltsInput = bands.some((b) => b.test === "IELTS") || liveChance.english?.test === "IELTS" || !showSatInput;
 
-  // Verdict text
+  // Verdict text — tool-like calculator header when no score entered yet
   let verdictTone = "";
-  let verdictTitle = t("u2.ch.signin.title", { name: shortName });
-  let verdictHint = t("u2.ch.signin.text");
+  let verdictTitle = "Admission chances & test scores";
+  let verdictHint = "Enter your SAT or IELTS score to plot yourself against admitted students.";
   if (hasAnyScore) {
     if (liveChance.category === "unknown") {
       verdictTone = liveChance.english?.meets === false ? "is-reach" : liveChance.english?.meets ? "is-likely" : "";
@@ -437,7 +451,8 @@ export function UniversityDossier({
   const w = view.where;
   const direct = w.platform.id === "direct";
 
-  const rootStyle = brand ? ({ "--ud-brand": brand } as CSSProperties) : undefined;
+  const rootStyle = undefined as CSSProperties | undefined;
+  void brand;
 
   return (
     <div
@@ -446,7 +461,7 @@ export function UniversityDossier({
       data-signed-in={signedIn ? "true" : "false"}
       style={rootStyle}
     >
-      {/* ── LAYER 1: Brand-Tinted Split Hero Card ────────────────────────── */}
+      {/* ── LAYER 1: Clean Editorial Split Hero ──────────────────────────── */}
       <header className="ud-hero">
         <div className="ud-hero-top">
           <Link className="up-back" href="/universities">
@@ -455,7 +470,6 @@ export function UniversityDossier({
           </Link>
           <div className="ud-hero-badges">
             {insights?.qs2027?.research && <span className="ud-meta-pill">{insights.qs2027.research} research</span>}
-            {insights?.qs2027?.size && <span className="ud-meta-pill">{insights.qs2027.size}</span>}
             <CoverageBadge university={u} compact />
           </div>
         </div>
@@ -635,35 +649,36 @@ export function UniversityDossier({
 
               <p className="ud-muted-copy">{verdictHint}</p>
 
-              {/* Status chips */}
-              <div className="ud-chips-row">
-                {admitRate != null && <span className="up-chip">{t("pf.ch.rate", { rate: pctFmt(admitRate) })}</span>}
-                {hasAnyScore && liveChance.english && (
-                  <span className={"up-chip " + (liveChance.english.meets === false ? "is-short" : liveChance.english.meets ? "is-ok" : "")}>
-                    {t(liveChance.english.meets === false ? "pf.ch.english.below" : liveChance.english.meets ? "pf.ch.english.meets" : "pf.ch.english.min", {
-                      test: liveChance.english.test,
-                      min: liveChance.english.minimum,
-                    })}
-                  </span>
-                )}
-                {signedIn && liveChance.overBudget && liveChance.tuition != null && (
-                  <span className="up-chip is-short">
-                    {t("pf.ch.budget.over", { tuition: currency(liveChance.tuition, "USD") })}
-                  </span>
-                )}
-                {signedIn && rows.length > 0 && (
-                  <span className={"up-chip up-chip-prog" + (done === rows.length ? " is-ok" : "")}>
-                    <CheckCircle2 size={12} aria-hidden="true" />
-                    {done}/{rows.length} ready
-                    <span className="up-prog-track" aria-hidden="true"><span style={{ width: `${checklistPct}%` }} /></span>
-                  </span>
-                )}
-                {!signedIn && (
-                  <Link className="ud-inline-cta" rel="nofollow" href={"/auth/sign-in?next=" + encodeURIComponent("/university/" + u.slug)}>
-                    Save scores for all 14k colleges <ArrowRight size={12} aria-hidden="true" />
-                  </Link>
-                )}
-              </div>
+              {/* Status chips — only show non-redundant personal match signals */}
+              {(hasAnyScore || signedIn || !signedIn) && (
+                <div className="ud-chips-row">
+                  {hasAnyScore && liveChance.english && (
+                    <span className={"up-chip " + (liveChance.english.meets === false ? "is-short" : liveChance.english.meets ? "is-ok" : "")}>
+                      {t(liveChance.english.meets === false ? "pf.ch.english.below" : liveChance.english.meets ? "pf.ch.english.meets" : "pf.ch.english.min", {
+                        test: liveChance.english.test,
+                        min: liveChance.english.minimum,
+                      })}
+                    </span>
+                  )}
+                  {signedIn && liveChance.overBudget && liveChance.tuition != null && (
+                    <span className="up-chip is-short">
+                      {t("pf.ch.budget.over", { tuition: currency(liveChance.tuition, "USD") })}
+                    </span>
+                  )}
+                  {signedIn && rows.length > 0 && (
+                    <span className={"up-chip up-chip-prog" + (done === rows.length ? " is-ok" : "")}>
+                      <CheckCircle2 size={12} aria-hidden="true" />
+                      {done}/{rows.length} ready
+                      <span className="up-prog-track" aria-hidden="true"><span style={{ width: `${checklistPct}%` }} /></span>
+                    </span>
+                  )}
+                  {!signedIn && (
+                    <Link className="ud-inline-cta" rel="nofollow" href={"/auth/sign-in?next=" + encodeURIComponent("/university/" + u.slug)}>
+                      Save scores across all colleges <ArrowRight size={12} aria-hidden="true" />
+                    </Link>
+                  )}
+                </div>
+              )}
 
               {/* Visual SVG Acceptance Donut + Funnel side by side */}
               {(admitRate != null || (applicants && admitted)) && (
@@ -673,14 +688,14 @@ export function UniversityDossier({
                     {applicants && admitted ? (
                       <>
                         <div className="ud-funnel-bar-wrap">
-                          <div className="up-funnel-bar" aria-hidden="true">
+                          <div className="ud-funnel-bar" aria-hidden="true">
                             {enrolled ? <span className="is-enrolled" style={{ width: `${enrolledShare}%` }} /> : null}
                             <span className="is-admitted" style={{ width: `${admittedOtherShare}%` }} />
                           </div>
                         </div>
                         <dl className="ud-mini-funnel">
                           <div>
-                            <dt>{t("ud.snap.applicants")}</dt>
+                            <dt><i className="is-total" />{t("ud.snap.applicants")}</dt>
                             <dd>{applicants.toLocaleString("en-US")}</dd>
                           </div>
                           <div>
@@ -879,7 +894,7 @@ export function UniversityDossier({
                     )}
                     {extras.scholarships?.length ? (
                       <button type="button" className="ud-text-link" onClick={() => switchTab("costs")}>
-                        {extras.scholarships.length} scholarships
+                        {extras.scholarships.length} {extras.scholarships.length === 1 ? "scholarship" : "scholarships"}
                       </button>
                     ) : null}
                   </div>
@@ -947,30 +962,29 @@ export function UniversityDossier({
                     <dd>{researchStats.impact_2yr}</dd>
                   </div>
                 )}
-                {glance.tiles.slice(0, 3).map((x) => (
-                  <div key={x.id}>
-                    <dt>{x.id === "students" ? "Total students" : x.id === "intl" ? "International" : x.id === "ratio" ? "Student : faculty" : x.id}</dt>
-                    <dd>{x.valueKey ? t(x.valueKey) : x.value}</dd>
-                  </div>
-                ))}
               </dl>
             </article>
           </div>
 
-          {/* Row 3: Quick At-a-Glance + Known For */}
+          {/* Row 3: Clean At-a-Glance (no orphan Motto box) + Known For */}
           {(glance.tiles.length > 0 || u.history?.known_for?.length) && (
             <section className="ud-card">
               <header className="ud-card-head">
-                <h3>{t("ud.glance.title")}</h3>
+                <div>
+                  <h3>{t("ud.glance.title")}</h3>
+                  {glance.tiles.find((x) => x.id === "motto") && (
+                    <p className="ud-motto-line">“{glance.tiles.find((x) => x.id === "motto")!.value}”</p>
+                  )}
+                </div>
                 {u.history?.sources?.[0]?.url && (
                   <a className="up-src" href={u.history.sources[0].url} target="_blank" rel="noreferrer">{t("up.source")}</a>
                 )}
               </header>
-              {glance.tiles.length > 0 && (
-                <dl className="up-stats up-stats-dense">
-                  {glance.tiles.map((x) => (
-                    <div key={x.id} className={x.id === "motto" ? "is-wide" : undefined}>
-                      <dt>{x.id === "students" ? t("up.stat.students") : x.id === "intl" ? t("up.stat.intl") : x.id === "staff" ? t("ud.stat.staff") : x.id === "ratio" ? t("up.stat.ratio") : x.id === "founded" ? t("ud.stat.founded") : x.id === "type" ? t("ud.stat.type") : x.id === "campus" ? t("up.stat.campus") : x.id === "endowment" ? t("ud.stat.endowment") : t("ud.stat.motto")}</dt>
+              {glance.tiles.filter((x) => x.id !== "motto").length > 0 && (
+                <dl className="up-stats up-stats-dense ud-glance-grid">
+                  {glance.tiles.filter((x) => x.id !== "motto").map((x) => (
+                    <div key={x.id}>
+                      <dt>{x.id === "students" ? t("up.stat.students") : x.id === "intl" ? t("up.stat.intl") : x.id === "staff" ? t("ud.stat.staff") : x.id === "ratio" ? t("up.stat.ratio") : x.id === "founded" ? t("ud.stat.founded") : x.id === "type" ? t("ud.stat.type") : x.id === "campus" ? t("up.stat.campus") : t("ud.stat.endowment")}</dt>
                       <dd>
                         {x.valueKey ? t(x.valueKey) : x.value}
                         {x.note && <small>{x.note}</small>}
@@ -1075,7 +1089,7 @@ export function UniversityDossier({
                   <Search size={14} aria-hidden="true" />
                   <input
                     type="search"
-                    placeholder="Filter subject (e.g. Computer Science)…"
+                    placeholder="Filter subjects…"
                     value={subjectQuery}
                     onChange={(e) => setSubjectQuery(e.target.value)}
                   />

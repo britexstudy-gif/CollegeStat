@@ -14,26 +14,14 @@
   padding: 0 0 64px;
 }
 
-/* ── LAYER 1: Brand-Tinted Split Hero ────────────────────────────────────── */
+/* ── LAYER 1: Clean Editorial Split Hero (no clashing gradient stripe) ───── */
 .ud-hero {
   position: relative;
   border: 1px solid var(--ud-line);
   border-radius: 16px;
-  background:
-    linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--ud-brand) 6.5%, var(--ud-surface)) 0%,
-      var(--ud-surface) 46%,
-      var(--ud-surface) 100%
-    );
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.06);
+  background: var(--ud-surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.03);
   overflow: hidden;
-}
-.ud-hero::before {
-  content: "";
-  display: block;
-  height: 3px;
-  background: linear-gradient(90deg, var(--ud-brand), color-mix(in srgb, var(--ud-brand) 35%, var(--primary)));
 }
 
 .ud-hero-top {
@@ -134,10 +122,6 @@
   font-size: 13.5px;
   line-height: 1.55;
   color: var(--ud-muted);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 .ud-hero-actions {
   display: flex;
@@ -258,20 +242,17 @@
   background: rgb(217 119 6 / 0.12);
 }
 
-/* ── LAYER 2: Engineered Tab Workspace Navigation ────────────────────────── */
+/* ── LAYER 2: Clean Hairline Tab Bar (never collides with floating navbar) ─ */
 .ud-tabs {
-  position: sticky;
-  top: var(--up-top, 84px);
-  z-index: 20;
   display: flex;
   align-items: center;
-  gap: 4px;
-  margin: 16px 0 18px;
-  padding: 5px;
-  border: 1px solid var(--ud-line);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--ud-surface) 92%, transparent);
-  backdrop-filter: blur(12px);
+  gap: 2px;
+  margin: 18px 0 20px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--ud-line);
+  border-radius: 0;
+  background: transparent;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -279,35 +260,55 @@
   display: none;
 }
 .ud-tab {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 8px 13px;
+  padding: 11px 14px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 8px 8px 0 0;
   background: transparent;
   color: var(--ud-muted);
-  font: 500 13px/1 var(--up-display);
+  font: 500 13.5px/1 var(--up-display);
   white-space: nowrap;
   cursor: pointer;
-  transition: background 0.14s ease, color 0.14s ease;
+  outline: none;
+  transition: color 0.14s ease, background 0.14s ease;
 }
 .ud-tab:hover {
   color: var(--foreground);
   background: var(--ud-subtle);
 }
+.ud-tab:focus-visible {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--primary) 45%, transparent);
+}
 .ud-tab.is-active {
-  background: var(--foreground);
-  color: var(--background);
+  background: transparent;
+  color: var(--foreground);
   font-weight: 600;
+}
+.ud-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--primary);
 }
 .ud-tab-count {
   padding: 2px 6px;
   border-radius: 999px;
-  background: color-mix(in srgb, currentColor 14%, transparent);
+  background: color-mix(in srgb, var(--foreground) 7%, transparent);
+  color: var(--ud-muted);
   font-size: 11px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+}
+.ud-tab.is-active .ud-tab-count {
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
 }
 
 /* ── LAYER 3: Bento Panels & Modular Cards ───────────────────────────────── */
@@ -331,11 +332,13 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+  align-items: start;
 }
 .ud-bento-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+  align-items: start;
 }
 
 .ud-card {
@@ -492,9 +495,29 @@
 }
 .ud-donut-fill {
   fill: none;
-  stroke: var(--ud-brand);
+  stroke: var(--primary);
   stroke-width: 7;
   stroke-linecap: round;
+}
+.ud-funnel-bar {
+  display: flex;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
+  overflow: hidden;
+  gap: 2px;
+}
+.ud-funnel-bar .is-enrolled {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  border-radius: 999px 0 0 999px;
+}
+.ud-funnel-bar .is-admitted {
+  display: block;
+  height: 100%;
+  background: color-mix(in srgb, var(--primary) 38%, transparent);
 }
 .ud-donut-center {
   position: absolute;
@@ -545,8 +568,9 @@
   height: 7px;
   border-radius: 50%;
 }
-.ud-mini-funnel dt i.is-enrolled { background: var(--ud-brand); }
-.ud-mini-funnel dt i.is-admitted { background: color-mix(in srgb, var(--ud-brand) 42%, transparent); }
+.ud-mini-funnel dt i.is-total { background: color-mix(in srgb, var(--foreground) 22%, transparent); }
+.ud-mini-funnel dt i.is-enrolled { background: var(--primary); }
+.ud-mini-funnel dt i.is-admitted { background: color-mix(in srgb, var(--primary) 38%, transparent); }
 .ud-mini-funnel dd {
   display: flex;
   flex-wrap: wrap;
@@ -581,9 +605,15 @@
 }
 .ud-scorebars-box .mc-scores {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 12px 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 22px;
   margin: 0;
+  align-items: end;
+}
+.ud-scorebars-box .mc-score {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
 }
 
 .ud-report-row {
@@ -631,22 +661,32 @@
 .ud-rank-badge {
   display: inline-grid;
   place-items: center;
-  min-width: 36px;
-  padding: 2px 6px;
+  min-width: 38px;
+  padding: 3px 7px;
   border-radius: 6px;
-  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+  background: color-mix(in srgb, var(--foreground) 7%, transparent);
   color: var(--foreground);
   font-size: 12px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 .ud-rank-badge.is-top10 {
-  background: color-mix(in srgb, var(--ud-brand) 16%, transparent);
-  color: var(--ud-brand);
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
 }
 .ud-rank-badge.is-top50 {
-  background: color-mix(in srgb, var(--primary) 13%, transparent);
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
   color: var(--primary);
+}
+.ud-motto-line {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--ud-muted);
+}
+.ud-root .up-ranks {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .ud-subj-name {
   font-size: 13px;
@@ -838,7 +878,7 @@
 }
 .ud-subjects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   margin: 0;
   padding: 0;
@@ -882,8 +922,9 @@
 .ud-rank-pill {
   padding: 3px 9px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--ud-brand) 14%, transparent);
-  color: var(--ud-brand);
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
   font-size: 12.5px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -933,7 +974,7 @@
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--primary), var(--ud-brand));
+  background: var(--primary);
 }
 
 /* ── 2026/27 Essay Prompts Cards ─────────────────────────────────────────── */
@@ -1038,17 +1079,15 @@
   color: var(--primary);
 }
 
-/* Dark mode semantic color boost */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .ud-delta.is-up { color: #4ade80; }
-  :root:not([data-theme="light"]) .ud-delta.is-down { color: #fbbf24; }
-  :root:not([data-theme="light"]) .ud-rank-badge.is-top10 { color: #93c5fd; background: rgb(59 130 246 / 0.2); }
-  :root:not([data-theme="light"]) .ud-rank-pill { color: #93c5fd; background: rgb(59 130 246 / 0.2); }
-}
+/* Dark mode semantic color boost (scoped strictly to .dark / data-theme="dark") */
+.dark .ud-delta.is-up,
 :root[data-theme="dark"] .ud-delta.is-up { color: #4ade80; }
+.dark .ud-delta.is-down,
 :root[data-theme="dark"] .ud-delta.is-down { color: #fbbf24; }
-:root[data-theme="dark"] .ud-rank-badge.is-top10 { color: #93c5fd; background: rgb(59 130 246 / 0.2); }
-:root[data-theme="dark"] .ud-rank-pill { color: #93c5fd; background: rgb(59 130 246 / 0.2); }
+.dark .ud-rank-badge.is-top10,
+:root[data-theme="dark"] .ud-rank-badge.is-top10 { color: #93c5fd; background: rgb(59 130 246 / 0.2); border-color: rgb(59 130 246 / 0.35); }
+.dark .ud-rank-pill,
+:root[data-theme="dark"] .ud-rank-pill { color: #93c5fd; background: rgb(59 130 246 / 0.2); border-color: rgb(59 130 246 / 0.35); }
 
 /* ── Responsive Breakpoints ──────────────────────────────────────────────── */
 @media (max-width: 1040px) {
@@ -1087,7 +1126,10 @@
 @media (max-width: 720px) {
   .ud-side-stack,
   .ud-bento-3,
-  .ud-bento-2 {
+  .ud-bento-2,
+  .ud-scorebars-box .mc-scores,
+  .ud-subjects-grid,
+  .ud-root .up-ranks {
     grid-template-columns: minmax(0, 1fr);
   }
   .ud-visual-adm {
