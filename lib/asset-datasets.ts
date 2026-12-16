@@ -21,6 +21,8 @@ export const KEYED_DATASETS = {
   "published/college-scorecard.json": (d: { records: Record<string, unknown> }) => d.records,
   // College Scorecard 2025/26 (Most-Recent-Cohorts, file dated 2026-11-02), staged by the data run; an array keyed here by id.
   "review/scorecard-2026-11.json": (d: { records: { id: string }[] }) => Object.fromEntries(d.records.map((r) => [r.id, r])),
+  // 2026/27 structured ranking pillars (QS 2027, THE 2026), 14 OpenAlex subject rankings, and research h-index/impact.
+  "published/profile-insights-2026.json": (d: { records: Record<string, unknown> }) => d.records,
 } as const;
 export type KeyedDataset = keyof typeof KEYED_DATASETS;
 

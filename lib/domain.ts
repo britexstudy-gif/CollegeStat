@@ -293,6 +293,38 @@ export type University = {
   imported_records?: ImportedRecord[];
   identifiers?: Record<string, string | null>;
   aliases?: string[];
+  insights?: {
+    qs2027?: {
+      rank: string | null;
+      prev_rank?: string | null;
+      overall: number | null;
+      size?: string | null;
+      focus?: string | null;
+      research?: string | null;
+      pillars: { key: string; label: string; score: number; rank?: string }[];
+      source_url: string;
+    };
+    the2026?: {
+      rank: string | null;
+      overall: number | null;
+      pillars: { key: string; label: string; score: number; rank?: string }[];
+      source_url: string;
+    };
+    subject_ranks?: {
+      field: string;
+      rank: number;
+      top_papers: number;
+      year: string;
+      source_url: string;
+    }[];
+    research_stats?: {
+      works?: number | null;
+      citations?: number | null;
+      h_index?: number | null;
+      impact_2yr?: number | null;
+      source_url?: string | null;
+    };
+  };
 };
 export type Scholarship = Sourced & {
   slug?: string | null;

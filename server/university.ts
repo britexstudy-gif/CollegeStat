@@ -86,10 +86,11 @@ export async function withReviewedMedia(university: University): Promise<Univers
         university.id
       ];
   const history = (historyIndex.records as Record<string, University["history"]>)[university.id];
-  const [us, facts, current] = await Promise.all([
+  const [us, facts, current, insights] = await Promise.all([
     assetRecord<University["us_stats"]>("published/ipeds-us-stats-2023.json", university.id),
     assetRecord<University["scorecard"]>("published/college-scorecard.json", university.id),
     university.country_code === "US" ? assetRecord<University["us_current"]>("review/scorecard-2026-11.json", university.id) : undefined,
+    assetRecord<University["insights"]>("published/profile-insights-2026.json", university.id),
   ]);
   const member = commonApp.records[university.id];
   const cds = commonDataSet.records[university.id];
@@ -101,6 +102,7 @@ export async function withReviewedMedia(university: University): Promise<Univers
     ...(us ? { us_stats: us } : {}),
     ...(facts ? { scorecard: facts } : {}),
     ...(current ? { us_current: current } : {}),
+    ...(insights ? { insights } : {}),
     ...(member ? { common_app: member } : {}),
     ...(cds ? { cds } : {}),
     ...(videos?.length ? { official_videos: videos } : {}),

@@ -1,0 +1,1144 @@
+/* ==========================================================================
+ * Engineered Tabbed Bento University Dossier (university-dossier.tsx)
+ * Scoped strictly under .ud-root — never touches the public navbar.
+ * Uses only high-contrast tokens (--foreground, --up-muted, --primary, --card).
+ * ========================================================================== */
+.ud-root {
+  --ud-brand: var(--primary);
+  --ud-surface: var(--card, var(--background));
+  --ud-subtle: color-mix(in srgb, var(--foreground) 3%, var(--background));
+  --ud-line: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --ud-line-strong: color-mix(in srgb, var(--foreground) 16%, transparent);
+  --ud-muted: color-mix(in srgb, var(--foreground) 64%, transparent);
+  width: min(1180px, 100%);
+  padding: 0 0 64px;
+}
+
+/* ── LAYER 1: Brand-Tinted Split Hero ────────────────────────────────────── */
+.ud-hero {
+  position: relative;
+  border: 1px solid var(--ud-line);
+  border-radius: 16px;
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--ud-brand) 6.5%, var(--ud-surface)) 0%,
+      var(--ud-surface) 46%,
+      var(--ud-surface) 100%
+    );
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.06);
+  overflow: hidden;
+}
+.ud-hero::before {
+  content: "";
+  display: block;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ud-brand), color-mix(in srgb, var(--ud-brand) 35%, var(--primary)));
+}
+
+.ud-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 12px 22px 0;
+}
+.ud-hero-top .up-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ud-muted);
+  text-decoration: none;
+}
+.ud-hero-top .up-back:hover {
+  color: var(--foreground);
+}
+.ud-hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.ud-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--ud-line);
+  background: color-mix(in srgb, var(--ud-surface) 80%, transparent);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ud-muted);
+  white-space: nowrap;
+}
+
+.ud-hero-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px 24px;
+  align-items: center;
+  padding: 16px 22px 18px;
+}
+.ud-hero-body.has-photo {
+  grid-template-columns: minmax(0, 1fr) 236px;
+}
+.ud-hero-left {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.ud-hero-id {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.ud-hero-id .university-logo {
+  width: 60px;
+  height: 60px;
+  flex: none;
+  border-radius: 14px;
+  border: 1px solid var(--ud-line);
+  background: var(--background);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.05);
+}
+.ud-hero-titles {
+  min-width: 0;
+}
+.ud-hero-titles h1 {
+  margin: 0;
+  font-size: clamp(22px, 2.7vw, 30px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.028em;
+  color: var(--foreground);
+}
+.ud-place {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 5px 0 0;
+  font-size: 13.5px;
+  color: var(--ud-muted);
+}
+.ud-place svg {
+  flex: none;
+}
+.ud-summary {
+  margin: 0;
+  max-width: 78ch;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ud-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ud-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.ud-hero-actions .save-button {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--ud-line);
+  background: var(--background);
+  color: var(--foreground);
+  font: 500 13px/1 var(--up-display);
+  box-shadow: none;
+}
+.ud-hero-fit {
+  margin-left: auto;
+}
+
+.ud-hero-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 142px;
+  padding: 0;
+  border: 1px solid var(--ud-line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--ud-subtle);
+  cursor: pointer;
+}
+.ud-hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease;
+}
+.ud-hero-photo:hover img {
+  transform: scale(1.03);
+}
+.ud-hero-photo-tag {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgb(15 23 42 / 0.72);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  backdrop-filter: blur(6px);
+}
+
+/* Integrated 6-column KPI bar along bottom of hero */
+.ud-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--ud-line);
+  background: color-mix(in srgb, var(--ud-subtle) 65%, var(--ud-surface));
+}
+.ud-kpis > div {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 13px 18px;
+  border-right: 1px solid var(--ud-line);
+}
+.ud-kpis > div:last-child {
+  border-right: 0;
+}
+.ud-kpis dt {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ud-muted);
+}
+.ud-kpis dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 7px;
+  margin: 0;
+}
+.ud-kpis strong {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+}
+.ud-kpis dd span {
+  font-size: 11.5px;
+  color: var(--ud-muted);
+}
+.ud-delta {
+  font-size: 11px;
+  font-weight: 600;
+  font-style: normal;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.ud-delta.is-up {
+  color: #15803d;
+  background: rgb(22 163 74 / 0.12);
+}
+.ud-delta.is-down {
+  color: #b45309;
+  background: rgb(217 119 6 / 0.12);
+}
+
+/* ── LAYER 2: Engineered Tab Workspace Navigation ────────────────────────── */
+.ud-tabs {
+  position: sticky;
+  top: var(--up-top, 84px);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 16px 0 18px;
+  padding: 5px;
+  border: 1px solid var(--ud-line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ud-surface) 92%, transparent);
+  backdrop-filter: blur(12px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ud-tabs::-webkit-scrollbar {
+  display: none;
+}
+.ud-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ud-muted);
+  font: 500 13px/1 var(--up-display);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.ud-tab:hover {
+  color: var(--foreground);
+  background: var(--ud-subtle);
+}
+.ud-tab.is-active {
+  background: var(--foreground);
+  color: var(--background);
+  font-weight: 600;
+}
+.ud-tab-count {
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── LAYER 3: Bento Panels & Modular Cards ───────────────────────────────── */
+.ud-panel {
+  display: grid;
+  gap: 16px;
+}
+.ud-bento-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) 340px;
+  gap: 16px;
+  align-items: start;
+}
+.ud-main-stack,
+.ud-side-stack {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.ud-bento-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.ud-bento-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ud-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--ud-line);
+  border-radius: 14px;
+  background: var(--ud-surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.025);
+}
+.ud-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+.ud-card-head-wrap {
+  flex-wrap: wrap;
+}
+.ud-card-head-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ud-card h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.25;
+  color: var(--foreground);
+}
+.ud-card h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 650;
+  line-height: 1.25;
+  color: var(--foreground);
+}
+.ud-kicker {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ud-muted);
+}
+.ud-muted-copy {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ud-muted);
+}
+.ud-empty-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ud-muted);
+}
+.ud-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  font: 500 12.5px/1 var(--up-display);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ud-text-link:hover {
+  text-decoration: underline;
+}
+
+/* ── Admissions & Live Fit Bento Card ────────────────────────────────────── */
+.ud-fit-card.is-likely {
+  border-color: color-mix(in srgb, var(--mc-safety, #16a34a) 30%, var(--ud-line));
+}
+.ud-fit-card.is-target {
+  border-color: color-mix(in srgb, var(--primary) 30%, var(--ud-line));
+}
+.ud-fit-card.is-reach {
+  border-color: color-mix(in srgb, var(--mc-reach, #d97706) 28%, var(--ud-line));
+}
+.ud-verdict-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.ud-verdict-title i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ud-muted);
+}
+.ud-verdict-title.is-reach i { background: var(--mc-reach, #d97706); }
+.ud-verdict-title.is-target i { background: var(--primary); }
+.ud-verdict-title.is-likely i { background: var(--mc-safety, #16a34a); }
+
+.ud-score-inputs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.ud-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.ud-inline-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--primary);
+  text-decoration: none;
+}
+.ud-inline-cta:hover {
+  text-decoration: underline;
+}
+
+/* SVG Acceptance Donut + Funnel row */
+.ud-visual-adm {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--ud-line);
+  border-radius: 12px;
+  background: var(--ud-subtle);
+}
+.ud-donut {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  flex: none;
+}
+.ud-donut svg {
+  display: block;
+}
+.ud-donut-track {
+  fill: none;
+  stroke: color-mix(in srgb, var(--foreground) 10%, transparent);
+  stroke-width: 7;
+}
+.ud-donut-fill {
+  fill: none;
+  stroke: var(--ud-brand);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.ud-donut-center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+.ud-donut-center strong {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+}
+.ud-donut-center span {
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ud-muted);
+}
+
+.ud-visual-adm-right {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.ud-mini-funnel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 12px;
+  margin: 0;
+}
+.ud-mini-funnel > div {
+  display: grid;
+  gap: 2px;
+}
+.ud-mini-funnel dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--ud-muted);
+}
+.ud-mini-funnel dt i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.ud-mini-funnel dt i.is-enrolled { background: var(--ud-brand); }
+.ud-mini-funnel dt i.is-admitted { background: color-mix(in srgb, var(--ud-brand) 42%, transparent); }
+.ud-mini-funnel dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+}
+.ud-mini-funnel dd small {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ud-muted);
+}
+.ud-adm-fallback {
+  display: grid;
+  gap: 3px;
+}
+.ud-adm-fallback strong {
+  font-size: 15px;
+  color: var(--foreground);
+}
+.ud-adm-fallback span {
+  font-size: 12.5px;
+  color: var(--ud-muted);
+}
+
+.ud-scorebars-box {
+  padding-top: 4px;
+}
+.ud-scorebars-box .mc-scores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px 20px;
+  margin: 0;
+}
+
+.ud-report-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--primary) 26%, var(--ud-line));
+  background: color-mix(in srgb, var(--primary) 5%, var(--ud-surface));
+  font-size: 13px;
+}
+.ud-report-row > svg { color: var(--primary); }
+.ud-report-row p { margin: 0; color: var(--foreground); line-height: 1.4; }
+.ud-report-row a { display: inline-flex; align-items: center; gap: 4px; color: var(--primary); font-weight: 500; white-space: nowrap; }
+
+.ud-side-actions {
+  display: grid;
+  gap: 7px;
+  margin-top: 4px;
+}
+.ud-side-actions .up-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ── Overview Bento 3-Column Visual Widgets ──────────────────────────────── */
+.ud-subj-mini {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ud-subj-mini li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--ud-subtle);
+}
+.ud-rank-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 36px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.ud-rank-badge.is-top10 {
+  background: color-mix(in srgb, var(--ud-brand) 16%, transparent);
+  color: var(--ud-brand);
+}
+.ud-rank-badge.is-top50 {
+  background: color-mix(in srgb, var(--primary) 13%, transparent);
+  color: var(--primary);
+}
+.ud-subj-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ud-subj-mini small {
+  font-size: 11px;
+  color: var(--ud-muted);
+  white-space: nowrap;
+}
+
+/* Cost stacked bar snapshot */
+.ud-cost-snap {
+  display: grid;
+  gap: 10px;
+}
+.ud-cost-big {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+.ud-cost-big strong {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+}
+.ud-cost-big span {
+  font-size: 12px;
+  color: var(--ud-muted);
+}
+.ud-stackbar {
+  display: flex;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  gap: 2px;
+  background: var(--ud-subtle);
+}
+.ud-stackbar .is-tuition {
+  background: var(--primary);
+}
+.ud-stackbar .is-living {
+  background: color-mix(in srgb, var(--primary) 35%, transparent);
+}
+.ud-cost-legend {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+.ud-cost-legend > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+}
+.ud-cost-legend dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ud-muted);
+}
+.ud-cost-legend dt i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.ud-cost-legend dt i.is-tuition { background: var(--primary); }
+.ud-cost-legend dt i.is-living { background: color-mix(in srgb, var(--primary) 35%, transparent); }
+.ud-cost-legend dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+}
+.ud-cost-net {
+  margin: 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--ud-subtle);
+  font-size: 12.5px;
+  color: var(--ud-muted);
+}
+.ud-cost-net b {
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+.ud-mini-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+.ud-mini-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--primary);
+  text-decoration: none;
+}
+.ud-mini-links a:hover {
+  text-decoration: underline;
+}
+
+/* Mini Rings & Research Stat List */
+.ud-rings-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ud-line);
+}
+.ud-miniring {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.ud-miniring div {
+  display: grid;
+  line-height: 1.2;
+}
+.ud-miniring strong {
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+}
+.ud-miniring span {
+  font-size: 11.5px;
+  color: var(--ud-muted);
+}
+.ud-miniring small {
+  font-size: 10.5px;
+  color: var(--ud-muted);
+}
+.ud-stat-list {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+}
+.ud-stat-list > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+}
+.ud-stat-list dt {
+  color: var(--ud-muted);
+}
+.ud-stat-list dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+}
+.ud-known-tags,
+.ud-compact-tags {
+  margin: 4px 0 0;
+}
+
+/* ── Subject-Specific Rankings Tab & Pillar Score Charts ─────────────────── */
+.ud-search-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--ud-line);
+  border-radius: 8px;
+  background: var(--background);
+  color: var(--ud-muted);
+  min-width: 240px;
+}
+.ud-search-box input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  font: 400 13px/1 var(--up-display);
+  outline: none;
+}
+.ud-subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ud-subject-tile {
+  display: grid;
+  gap: 5px;
+  padding: 12px 14px;
+  border: 1px solid var(--ud-line);
+  border-radius: 10px;
+  background: var(--ud-subtle);
+}
+.ud-subject-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ud-subject-tile strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+.ud-subject-tile > span {
+  font-size: 11.5px;
+  color: var(--ud-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* QS 2027 & THE 2026 Horizontal Pillar Charts */
+.ud-sub-metric {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: var(--ud-muted);
+}
+.ud-sub-metric b {
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+.ud-rank-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ud-brand) 14%, transparent);
+  color: var(--ud-brand);
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.ud-pillars {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ud-pillars li {
+  display: grid;
+  gap: 4px;
+}
+.ud-pillar-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+}
+.ud-pillar-name {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.ud-pillar-vals {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.ud-pillar-vals b {
+  color: var(--foreground);
+}
+.ud-pillar-vals small {
+  color: var(--ud-muted);
+  font-size: 11px;
+}
+.ud-pillar-bar {
+  height: 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--foreground) 9%, transparent);
+  overflow: hidden;
+}
+.ud-pillar-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--ud-brand));
+}
+
+/* ── 2026/27 Essay Prompts Cards ─────────────────────────────────────────── */
+.ud-prompts-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ud-prompt-item {
+  display: grid;
+  gap: 6px;
+  padding: 13px 15px;
+  border: 1px solid var(--ud-line);
+  border-radius: 10px;
+  background: var(--ud-subtle);
+}
+.ud-prompt-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+}
+.ud-prompt-num {
+  font-weight: 700;
+  color: var(--foreground);
+}
+.ud-prompt-tag {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+  color: var(--ud-muted);
+  font-weight: 600;
+}
+.ud-prompt-tag.is-req {
+  background: color-mix(in srgb, var(--primary) 13%, transparent);
+  color: var(--primary);
+}
+.ud-prompt-limit {
+  color: var(--ud-muted);
+  margin-left: auto;
+}
+.ud-prompt-item p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--foreground);
+}
+
+/* ── Contact & Official Links ────────────────────────────────────────────── */
+.ud-research-strip {
+  margin-bottom: 10px;
+}
+.ud-contact-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13.5px;
+  color: var(--foreground);
+}
+.ud-contact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+.ud-contact-list svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--ud-muted);
+}
+.ud-contact-list a {
+  color: var(--primary);
+  text-decoration: none;
+}
+.ud-contact-list a:hover {
+  text-decoration: underline;
+}
+.ud-link-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 4px;
+}
+.ud-link-chips a {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--ud-line);
+  background: var(--ud-subtle);
+  color: var(--foreground);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.ud-link-chips a:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Dark mode semantic color boost */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ud-delta.is-up { color: #4ade80; }
+  :root:not([data-theme="light"]) .ud-delta.is-down { color: #fbbf24; }
+  :root:not([data-theme="light"]) .ud-rank-badge.is-top10 { color: #93c5fd; background: rgb(59 130 246 / 0.2); }
+  :root:not([data-theme="light"]) .ud-rank-pill { color: #93c5fd; background: rgb(59 130 246 / 0.2); }
+}
+:root[data-theme="dark"] .ud-delta.is-up { color: #4ade80; }
+:root[data-theme="dark"] .ud-delta.is-down { color: #fbbf24; }
+:root[data-theme="dark"] .ud-rank-badge.is-top10 { color: #93c5fd; background: rgb(59 130 246 / 0.2); }
+:root[data-theme="dark"] .ud-rank-pill { color: #93c5fd; background: rgb(59 130 246 / 0.2); }
+
+/* ── Responsive Breakpoints ──────────────────────────────────────────────── */
+@media (max-width: 1040px) {
+  .ud-bento-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ud-side-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ud-bento-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .ud-hero-body.has-photo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ud-hero-photo {
+    height: 150px;
+  }
+  .ud-kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ud-kpis > div {
+    border-right: 0;
+    border-bottom: 1px solid var(--ud-line);
+  }
+  .ud-kpis > div:nth-child(3n+2),
+  .ud-kpis > div:nth-child(3n) {
+    border-left: 1px solid var(--ud-line);
+  }
+  .ud-kpis > div:nth-last-child(-n+3) {
+    border-bottom: 0;
+  }
+}
+@media (max-width: 720px) {
+  .ud-side-stack,
+  .ud-bento-3,
+  .ud-bento-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ud-visual-adm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ud-hero-fit {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+@media (max-width: 600px) {
+  .ud-hero-top {
+    padding: 10px 14px 0;
+  }
+  .ud-hero-body {
+    padding: 12px 14px 14px;
+  }
+  .ud-hero-id .university-logo {
+    width: 50px;
+    height: 50px;
+  }
+  .ud-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ud-kpis > div,
+  .ud-kpis > div:nth-child(3n+2),
+  .ud-kpis > div:nth-child(3n) {
+    padding: 10px 12px;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--ud-line);
+  }
+  .ud-kpis > div:nth-child(2n) {
+    border-left: 1px solid var(--ud-line);
+  }
+  .ud-kpis > div:nth-last-child(-n+2) {
+    border-bottom: 0;
+  }
+  .ud-card {
+    padding: 16px;
+  }
+  .ud-search-box {
+    min-width: 0;
+    width: 100%;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .ud-tabs {
+    position: static;
+  }
+  .ud-hero-photo {
+    height: 108px;
+  }
+}
