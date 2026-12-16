@@ -5,6 +5,7 @@ import {
   University,
   Sourced,
   admission,
+  admissionRate,
   tuition,
   metric,
   countryName,
@@ -344,7 +345,7 @@ export function valueOf(
         )
         .sort((a, b) => b.reporting_year! - a.reporting_year!)[0]
     : undefined;
-  const existing = key === "admission" ? admission(u) : metric(u, key);
+  const existing = key === "admission" ? admissionRate(u) ?? admission(u) : metric(u, key);
   if (
     latestImported &&
     (!existing || latestImported.reporting_year! > (existing.year || 0))
@@ -378,7 +379,7 @@ export function valueOf(
     };
   }
   if (key === "admission") {
-    const a = admission(u);
+    const a = admissionRate(u);
     if (a?.acceptance_rate != null)
       return { value: a.acceptance_rate, record: a };
   }

@@ -8,8 +8,7 @@ import { countryName } from "@/lib/domain";
 import { displayName } from "@/lib/university-display-name";
 import { establishedYear, institutionType } from "@/lib/institution-facts";
 import { profileKeyFacts, type KeyFactId } from "@/lib/profile-key-facts";
-import { campusPhotos, type SectionId } from "@/lib/university-profile-data";
-import { campusAssets } from "@/lib/university-assets";
+import { type SectionId } from "@/lib/university-profile-data";
 import type { MessageKey } from "@/lib/i18n/messages";
 import { SaveButton } from "./save-button";
 import { UniversityLogo } from "./primitives";
@@ -26,21 +25,26 @@ const factLabels: Record<KeyFactId, MessageKey> = {
   deadline: "uni.fact.deadline",
 };
 
-/** Editorial unboxed university header: utility row, optional compact banner,
- * identity + actions, and a single hairline key-facts strip. */
+function heroSummary(u: University): string | null {
+  const raw = u.history?.history || u.description?.trim() || null;
+  if (!raw) return null;
+  if (/Explore its admissions, published research and official application resources\.$/.test(raw) || /^Explore .+ official resources\.?$/.test(raw)) return null;
+  return raw;
+}
+
+/** Stat-first compact hero header (no tall banner pushing data below the fold):
+ * utility row, crisp logo + title + actions, 2-line summary, and 6-column KPI strip. */
 export function UniversityHeader({ university: u, foundedFallback: founded0, typeFallback }: { university: University; foundedFallback?: number | null; typeFallback?: string | null }) {
   const t = useT();
   const s = useCollege();
   const kind = institutionType(u) ?? typeFallback ?? null;
   const founded = establishedYear(u) ?? founded0 ?? null;
   const facts = profileKeyFacts(u);
-  const banner = campusPhotos(u)[0];
-  const [bannerBroken, setBannerBroken] = useState(false);
+  const summary = heroSummary(u);
   const inCompare = s.compare.includes(u.id);
   const meta = [kind, founded ? t("up.founded", { year: founded }) : null].filter(Boolean);
-  const showBanner = !!banner && !bannerBroken;
   return (
-    <header className={"up-head" + (showBanner ? " has-banner" : "")}>
+    <header className="up-head">
       <div className="up-toprow">
         <Link className="up-back" href="/universities">
           <ArrowLeft size={14} aria-hidden="true" />
@@ -48,23 +52,12 @@ export function UniversityHeader({ university: u, foundedFallback: founded0, typ
         </Link>
         <CoverageBadge university={u} compact />
       </div>
-      {showBanner && (
-        <div className="up-banner">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={campusAssets[banner.url] || banner.url} alt="" fetchPriority="high" decoding="async" referrerPolicy="no-referrer" onError={() => setBannerBroken(true)} />
-          {(banner.source_url || banner.creator) && (
-            <a href={banner.source_url || undefined} target="_blank" rel="noreferrer" className="up-banner-credit">
-              {banner.creator ? t("up.media.credit", { name: banner.creator }) : t("up.source")}
-            </a>
-          )}
-        </div>
-      )}
       <div className="up-head-main">
         <UniversityLogo university={u} size="xl" />
         <div className="up-head-id">
           <h1>{displayName(u.name)} <VerifiedMark university={u} /></h1>
           <p className="up-place">
-            <MapPin size={14} aria-hidden="true" />
+            <MapPin size={13} aria-hidden="true" />
             <span>
               {[u.city, countryName(u.country_code)].filter(Boolean).join(", ")}
               {meta.length > 0 && " · " + meta.join(" · ")}
@@ -88,6 +81,7 @@ export function UniversityHeader({ university: u, foundedFallback: founded0, typ
           )}
         </div>
       </div>
+      {summary && <p className="up-hero-summary">{summary}</p>}
       {facts.length > 0 && (
         <dl className="up-facts" aria-label={t("uni.facts.label")}>
           {facts.map((f) => {
@@ -96,7 +90,7 @@ export function UniversityHeader({ university: u, foundedFallback: founded0, typ
               <div key={f.id}>
                 <dt>{t(factLabels[f.id])}</dt>
                 <dd>
-                  <strong>{f.value}</strong>
+                  <strong>{f.valueKey ? t(f.valueKey) : f.value}</strong>
                   {detail && <span>{detail}</span>}
                   {f.href && (
                     <a className="up-src" href={f.href} target="_blank" rel="noreferrer">{t("up.source")}</a>

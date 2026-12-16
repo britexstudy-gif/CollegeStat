@@ -342,6 +342,9 @@ export const tuition = (u: University) =>
   );
 export const admission = (u: University) =>
   latest(u.admissions.filter((a) => !a.program_id));
+/** The newest admissions record that states an acceptance rate (a newer record may carry only test scores). */
+export const admissionRate = (u: University) =>
+  latest(u.admissions.filter((a) => !a.program_id && a.acceptance_rate != null));
 export const ranking = (u: University) =>
   latest(
     u.ranking_entries.filter(

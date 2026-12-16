@@ -2,7 +2,7 @@
  * international tuition, IELTS minimum), each verified only when it has an
  * official source. Shared by the profile box, the badge and the D1 build. */
 import { deadlineDate } from "./application-dates";
-import { latest, tuition, type Deadline, type Requirement, type Sourced, type University } from "./domain";
+import { latest, tuition, type Admission, type Deadline, type Requirement, type Sourced, type University } from "./domain";
 
 export const sourceUrl = (r?: Sourced | null) => r?.source_url || r?.data_sources?.url || null;
 export const isVerified = (r?: Sourced | null) => !!r && r.verification_status === "verified" && !!sourceUrl(r);
@@ -51,4 +51,41 @@ export const englishMinimum = (u: University): Requirement | undefined => {
 export function coverageCount(u: University): number {
   if (typeof u.coverage === "number" && !u.deadlines?.length && !u.requirements?.length) return u.coverage;
   return [nextDeadline(u), tuition(u), englishMinimum(u)].filter((r) => isVerified(r)).length;
+}
+
+export type SatEssential =
+  | { kind: "minimum"; minimum: number; record: Requirement }
+  | { kind: "range"; min: number; max: number; record: Admission }
+  | { kind: "policy"; policy: "required" | "optional" | "not_considered"; record: Requirement };
+
+/** SAT fact for the Essentials box, ONLY when the university has SAT data.
+ * Priority: explicit minimum -> admitted middle-50% range -> SAT policy.
+ * Never affects coverageCount / the blue seal (which stays the 3 essentials). */
+export function satEssential(u: University): SatEssential | null {
+  const reqs = (u.requirements || []).filter((r) => r.kind === "SAT" && !r.program_id);
+  const mins = reqs.filter((r) => r.minimum != null);
+  const minRec = latest(mins.filter((r) => isVerified(r))) ?? latest(mins);
+  if (minRec && minRec.minimum != null) {
+    return { kind: "minimum", minimum: minRec.minimum, record: minRec };
+  }
+
+  const adms = (u.admissions || []).filter((a) => !a.program_id && a.sat_min != null && a.sat_max != null);
+  const admRec = latest(adms.filter((a) => isVerified(a))) ?? latest(adms);
+  if (admRec && admRec.sat_min != null && admRec.sat_max != null) {
+    return { kind: "range", min: admRec.sat_min, max: admRec.sat_max, record: admRec };
+  }
+
+  const pols = reqs.filter((r) => r.minimum == null && /·/.test(r.label || ""));
+  const polRec = latest(pols.filter((r) => isVerified(r))) ?? latest(pols);
+  if (polRec) {
+    const label = (polRec.label || "").toLowerCase();
+    const policy: "required" | "optional" | "not_considered" = /not considered|test-blind|test-free/.test(label)
+      ? "not_considered"
+      : /optional/.test(label)
+        ? "optional"
+        : "required";
+    return { kind: "policy", policy, record: polRec };
+  }
+
+  return null;
 }

@@ -12,11 +12,11 @@
 // Rows hidden from anonymous readers by Supabase row-level security are left out the same way.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from "node:fs";
 import { gzipSync } from "node:zlib";
-import { normalizeUniversity, languageMinimum, countryName, type University } from "../../lib/domain";
+import { normalizeUniversity, languageMinimum, countryName, tuition as intlTuition, type University } from "../../lib/domain";
 import { valueOf } from "../../lib/research";
 import { universityRanks, rankingPublishers } from "../../lib/ranking-highlights";
 import { normalizeSearch } from "../../lib/search-text";
-import { coverageCount } from "../../lib/coverage";
+import { coverageCount, isVerified } from "../../lib/coverage";
 
 type Row = Record<string, unknown> & { id: string };
 const IN = new URL("../../data/d1-export/", import.meta.url);
@@ -45,39 +45,66 @@ function byUni(rows: Row[]) {
 const LOCAL = process.argv.includes("--local");
 const CAT = new URL("../../data/generated/catalogue/", import.meta.url);
 const readJSON = (u: URL) => JSON.parse(readFileSync(u, "utf8"));
-/** --local: the bundled catalogue (data/generated/catalogue) plus the Nov 18
- * gap-fill rows that were imported into Supabase but not into data/published. */
+const OLDEST_YEAR = 2025;
+const DATED_TABLES = ["requirements", "costs", "deadlines", "admissions", "data_points", "university_programs"] as const;
+const STALE_TEXT = /\b20(1\d|2[0-4])\s*[\/\-–]\s*(20)?(1\d|2[0-5])\b|\b(19\d\d|20(0\d|1\d|2[0-4]))\s+(entry|intake|cohort|cycle)\b/i;
+const fresh = (r: Row) => {
+  const y = (r.year ?? r.reporting_year) as number | null | undefined;
+  if (typeof y === "number" && (y < OLDEST_YEAR || y > 2028)) return false;
+  const due = (r.due_date ?? r.due_at) as string | null | undefined;
+  if (typeof due === "string" && /^\d{4}/.test(due) && Number(due.slice(0, 4)) < OLDEST_YEAR) return false;
+  const text = `${(r.notes as string) || ""} ${(r.label as string) || ""}`;
+  if (STALE_TEXT.test(text)) return false;
+  return true;
+};
+/** --local: the bundled catalogue (data/generated/catalogue) plus the reviewed
+ * 2025/26–2027/28 gap-fill packages. Older (< 2025) rows are stripped. */
 function localDocs(): Row[] {
   const docs: Row[] = [];
   for (let i = 0; existsSync(new URL(`shard-${String(i).padStart(2, "0")}.json`, CAT)); i++)
     for (const u of Object.values(readJSON(new URL(`shard-${String(i).padStart(2, "0")}.json`, CAT))) as Row[])
-      if (u.published !== false) docs.push(u);
+      if (u.published !== false) {
+        for (const t of DATED_TABLES)
+          if (Array.isArray(u[t])) u[t] = (u[t] as Row[]).filter(fresh);
+        docs.push(u);
+      }
   // Researched gap-fill packages (scripts/data-ops/codex-gaps-build.py output),
-  // published once reviewed. Later files win on the same row id.
+  // published once reviewed. Later files win on the same row id; for distinct ids
+  // with the same year, earlier entries win in latest(), so direct per-university
+  // research comes before national/bulk datasets.
   const packages = [
-    "../../data/review/national-rules-nov20/import/rows.json",
+    "../../data/review/gaps-nov24/import/rows.json",
     "../../data/review/codex-gaps-nov18/import/rows.json",
+    "../../data/review/agent-gaps-nov19/import/rows.json",
     "../../data/review/deepseek-nov20/out/import/rows.json",
     "../../data/review/deepseek-nov20/out-nov21/import/rows.json",
-    "../../data/review/commons-photos-nov20/import/rows.json",
-    "../../data/review/wikidata-nov20/import/rows.json",
-    "../../data/review/scorecard-nov20/import/rows.json",
-    "../../data/review/cricos-nov21/import/rows.json",
+    "../../data/review/freebuff-nov20/out/import/rows.json",
+    "../../data/review/curated-2026/import/rows.json",
+    "../../data/review/cds-nov21/import/rows.json",
     "../../data/review/commonapp-nov21/import/rows.json",
+    "../../data/review/scorecard-nov20/import/rows.json",
+    "../../data/review/us-sat-nov26/import/rows.json",
+    "../../data/review/cricos-nov21/import/rows.json",
+    "../../data/review/kosaf-ucas-nov21/import/rows.json",
+    "../../data/review/duo-nl-nov21/import/rows.json",
+    "../../data/review/tier3-fr-pl-nov23/import/rows.json",
+    "../../data/review/national-rules-nov20/import/rows.json",
     "../../data/review/uz-rules-nov21/import/rows.json",
     "../../data/review/national-rules-nov21/import/rows.json",
+    "../../data/review/national-rules-nov23/import/rows.json",
+    "../../data/review/commons-photos-nov20/import/rows.json",
+    "../../data/review/wikidata-nov20/import/rows.json",
     "../../data/review/qs-asia-2027/import/rows.json",
-    "../../data/review/freebuff-nov20/out/import/rows.json",
   ].filter((f) => existsSync(new URL(f, import.meta.url)));
   const byId = new Map(docs.map((d) => [d.id, d]));
   let added = 0;
   for (const file of packages) {
     const gap = readJSON(new URL(file, import.meta.url)) as Record<string, Row[]>;
     const gapSources = new Map(gap.data_sources.map((r) => [r.id, r]));
-    for (const t of ["requirements", "costs", "deadlines", "admissions", "media"]) {
+    for (const t of ["requirements", "costs", "deadlines", "admissions", "media", "data_points", "university_programs"]) {
       for (const r of gap[t] || []) {
         const doc = byId.get(r.university_id as string);
-        if (!doc || !verified(r)) continue;
+        if (!doc || !verified(r) || (t !== "media" && !fresh(r))) continue;
         const list = ((doc[t] as Row[]) ||= []);
         const at = list.findIndex((x) => x.id === r.id);
         const row = { ...r, data_sources: gapSources.get(r.source_id as string) ?? null };
@@ -162,7 +189,7 @@ CREATE TABLE uni_facts (
   search TEXT NOT NULL, aliases TEXT, brand_color TEXT,
   rank_qs INTEGER, rank_the INTEGER, rank_arwu INTEGER, coverage INTEGER NOT NULL,
   admission REAL, tuition_usd REAL, intl REAL, grad REAL, ielts REAL, aid INTEGER NOT NULL, schol INTEGER NOT NULL,
-  subjects TEXT, progs TEXT, reported TEXT
+  subjects TEXT, progs TEXT, reported TEXT, tuition_intl REAL, tuition_cur TEXT
 );
 CREATE INDEX uni_facts_country ON uni_facts (country_code);
 CREATE INDEX uni_facts_qs ON uni_facts (rank_qs, name);
@@ -201,6 +228,11 @@ for (const u of universities) {
     aliases: JSON.stringify(n.aliases || []), brand_color: (u.brand_color as string) ?? null,
     rank_qs: rank("qs"), rank_the: rank("the"), rank_arwu: rank("arwu"), coverage: coverageCount(n),
     admission: valueOf(n, "admission").value, tuition_usd: tuition.currency === "USD" ? tuition.value : null,
+    // Verified international tuition in its own currency (country pages' typical fee).
+    ...(() => {
+      const t = intlTuition(n);
+      return isVerified(t) && t!.amount >= 0 ? { tuition_intl: t!.amount, tuition_cur: t!.currency } : { tuition_intl: null, tuition_cur: null };
+    })(),
     intl: valueOf(n, "international_students").value, grad: valueOf(n, "graduation_rate").value, ielts: languageMinimum(n, "IELTS") ?? null,
     aid: aid != null && aid > 0 ? 1 : 0,
     schol: n.university_scholarships.some((l) => l.scholarships?.published && l.scholarships.verification_status === "verified") ? 1 : 0,

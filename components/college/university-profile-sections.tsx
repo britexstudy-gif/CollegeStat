@@ -64,23 +64,63 @@ export function OverviewBody({ university: u, extras }: { university: University
   const t = useT();
   const text = overviewText(u);
   const { tiles, location } = glanceModel(u, extras);
+  const out = outcomesData(u);
   const place = [u.city, countryName(u.country_code)].filter(Boolean).join(", ");
   const sourceUrl = u.history?.sources?.[0]?.url;
+
+  // Admissions funnel (OnePrep-style enrolled / admitted-not-enrolled / not admitted bar)
+  const cds = u.cds;
+  const adm = u.admission_summary;
+  const applicants = cds?.applicants?.total ?? adm?.applicants ?? null;
+  const admitted = cds?.admitted?.total ?? adm?.admitted ?? null;
+  const enrolled = cds?.enrolled_first_year ?? adm?.enrolled ?? null;
+  const admitPct = applicants && admitted ? Math.round((admitted / applicants) * 1000) / 10 : null;
+  const yieldPct = admitted && enrolled ? Math.round((enrolled / admitted) * 1000) / 10 : null;
+  const enrolledShare = applicants && enrolled ? Math.max((enrolled / applicants) * 100, 1.5) : 0;
+  const admittedNotEnrolledShare = applicants && admitted ? Math.max(((admitted - (enrolled || 0)) / applicants) * 100, enrolled ? 1 : 2) : 0;
+
+  // Surface key outcome highlights right in Overview so the first section is information-rich
+  const highlightKeys = new Set<MessageKey>(["up.out.grad", "up.out.retention", "up.out.gpa", "up.out.debt"]);
+  const extraMetrics: { id: string; label: string; value: string }[] = [
+    ...out.tiles.filter(([k]) => highlightKeys.has(k)).map(([k, v]) => ({ id: k, label: t(k), value: v })),
+    ...(out.earnings.length ? [{ id: "earn10", label: t(out.earnings[out.earnings.length - 1][0]), value: currency(out.earnings[out.earnings.length - 1][1], "USD") }] : []),
+  ];
+
   return (
     <div className="up-overview">
-      <div className="up-overview-text">
-        {(text || (!tiles.length && !location)) && (
-          <p className="up-lead">{text ?? t("up.about.fallback", { name: u.name, place: place || u.country_code })}</p>
-        )}
-        {!!u.history?.known_for?.length && (
-          <ul className="up-tags">{u.history.known_for.slice(0, 6).map((k) => <li key={k}>{k}</li>)}</ul>
-        )}
-        {text && sourceUrl && <p className="up-links-row"><SourceLink url={sourceUrl} /></p>}
-      </div>
-      {tiles.length > 0 && (
+      {applicants && admitted && (
+        <section className="up-funnel" aria-label={t("ud.snap.title")}>
+          <div className="up-funnel-head">
+            <h3>{t("ud.snap.title")}</h3>
+            <SourceLink url={out.snapshotUrl} />
+          </div>
+          <div className="up-funnel-bar" aria-hidden="true">
+            {enrolled ? <span className="is-enrolled" style={{ width: `${enrolledShare}%` }} /> : null}
+            <span className="is-admitted" style={{ width: `${admittedNotEnrolledShare}%` }} />
+          </div>
+          <dl className="up-funnel-stats">
+            <div>
+              <dt>{t("ud.snap.applicants")}</dt>
+              <dd>{applicants.toLocaleString("en-US")}</dd>
+            </div>
+            <div>
+              <dt><i className="is-admitted" aria-hidden="true" />{t("ud.snap.admitted")}</dt>
+              <dd>{admitted.toLocaleString("en-US")}{admitPct != null ? <small>{admitPct}%</small> : null}</dd>
+            </div>
+            {enrolled ? (
+              <div>
+                <dt><i className="is-enrolled" aria-hidden="true" />{t("ud.snap.enrolled")}</dt>
+                <dd>{enrolled.toLocaleString("en-US")}{yieldPct != null ? <small>{yieldPct}% yield</small> : null}</dd>
+              </div>
+            ) : null}
+          </dl>
+        </section>
+      )}
+
+      {(tiles.length > 0 || extraMetrics.length > 0) && (
         <section aria-labelledby="up-glance-title">
           <h3 id="up-glance-title">{t("ud.glance.title")}</h3>
-          <dl className="up-stats">
+          <dl className="up-stats up-stats-dense">
             {tiles.map((x) => (
               <div key={x.id} className={x.id === "motto" ? "is-wide" : undefined}>
                 <dt>{t(glanceLabels[x.id])}</dt>
@@ -91,9 +131,26 @@ export function OverviewBody({ university: u, extras }: { university: University
                 <SourceLink url={x.url} />
               </div>
             ))}
+            {extraMetrics.map((m) => (
+              <div key={m.id}>
+                <dt>{m.label}</dt>
+                <dd>{m.value}</dd>
+              </div>
+            ))}
           </dl>
         </section>
       )}
+
+      <div className="up-overview-text">
+        {(text || (!tiles.length && !location)) && (
+          <p className="up-lead">{text ?? t("up.about.fallback", { name: u.name, place: place || u.country_code })}</p>
+        )}
+        {!!u.history?.known_for?.length && (
+          <ul className="up-tags">{u.history.known_for.slice(0, 8).map((k) => <li key={k}>{k}</li>)}</ul>
+        )}
+        {text && sourceUrl && <p className="up-links-row"><SourceLink url={sourceUrl} /></p>}
+      </div>
+
       {location && (
         <div className="up-location">
           <MapPin size={16} aria-hidden="true" />

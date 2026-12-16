@@ -134,7 +134,8 @@ export function universityView(u: University, extras: ProfileExtras | undefined,
   };
 }
 
-/** Section order below the quick-start: money first, then study, then the rest. */
+/** Section order: high-signal overview & admissions first, then costs, outcomes,
+ * rankings, programmes, scholarships, campus media and FAQ. */
 export function profileSections(
   u: University,
   v: Pick<UniversityView, "apply" | "costs" | "positions">,
@@ -142,14 +143,14 @@ export function profileSections(
   has: { programmes: boolean; media: boolean; outcomes: boolean },
 ): SectionId[] {
   return [
+    "overview" as const,
+    ...(hasApplyContent(v.apply) ? (["apply"] as const) : []),
     ...(hasCostContent(v.costs, u, extras) ? (["costs"] as const) : []),
+    ...(has.outcomes ? (["outcomes"] as const) : []),
+    ...(v.positions.length ? (["rankings"] as const) : []),
     ...(has.programmes ? (["programmes"] as const) : []),
     ...(extras?.scholarships?.length ? (["scholarships"] as const) : []),
-    ...(hasApplyContent(v.apply) ? (["apply"] as const) : []),
-    ...(v.positions.length ? (["rankings"] as const) : []),
     ...(has.media ? (["media"] as const) : []),
-    "overview" as const,
-    ...(has.outcomes ? (["outcomes"] as const) : []),
     "faq" as const,
   ];
 }

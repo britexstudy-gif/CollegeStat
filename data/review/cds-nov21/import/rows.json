@@ -1,0 +1,1866 @@
+{
+ "data_sources": [
+  {
+   "id": "2644fbc4-f306-50e6-80e4-202701b6556e",
+   "name": "University of Chicago · Common Data Set 2025-2026",
+   "organization": "University of Chicago",
+   "url": "https://data.uchicago.edu/files/2026/08/CDS_2025-2026_to_publish-1.pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "5a3b5ada-3c97-50cc-94d2-2da34437fd8d",
+   "name": "University of California-Los Angeles · Common Data Set 2025-2026",
+   "organization": "University of California-Los Angeles",
+   "url": "https://apb.ucla.edu/file/d1ab04b3-ee89-4cf2-9124-8dc0471b5e5a",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "bee10758-94bb-5322-802c-3548791edffd",
+   "name": "Northwestern University · Common Data Set 2025-2026",
+   "organization": "Northwestern University",
+   "url": "https://www.enrollment.northwestern.edu/data/2025-2026.pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "f6a5fb16-c1ce-5941-9eb4-a13d07272918",
+   "name": "University of California-Irvine · Common Data Set 2025-2026",
+   "organization": "University of California-Irvine",
+   "url": "https://irap.uci.edu/files/2026/05/2025-26-CDS-PDF-Upload.pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "213933c4-eb15-5cc0-9ecb-caa03a10646e",
+   "name": "George Washington University · Common Data Set 2025-2026",
+   "organization": "George Washington University",
+   "url": "https://irp.gwu.edu/sites/g/files/zaxdzs6056/files/2026-04/CDS-PDF-2025-2026.pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "6adeedf2-99b7-5cd6-b630-3e92d9527310",
+   "name": "Temple University · Common Data Set 2025-2026",
+   "organization": "Temple University",
+   "url": "https://ira.temple.edu/sites/ira/files/media/document/CDS%202025-26_Temple%20University_0.pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "ca532081-7a3d-5773-a94e-4fdcdf25c6b8",
+   "name": "DePaul University · Common Data Set 2025-2026",
+   "organization": "DePaul University",
+   "url": "https://irma.depaul.edu/cds/2025/2025CDS_C.pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "93beee4b-3eb5-5c04-a3f6-edbb91d9059a",
+   "name": "University of California, San Diego · Common Data Set 2025-2026",
+   "organization": "University of California, San Diego",
+   "url": "https://ir.ucsd.edu/stats/undergrad/CDS-2025-2026-Final4.pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "6a2080d0-69c1-5cc3-82e6-77f5eb7ba2a0",
+   "name": "University of Michigan-Ann Arbor · Common Data Set 2025-2026",
+   "organization": "University of Michigan-Ann Arbor",
+   "url": "https://obp.umich.edu/wp-content/uploads/pubdata/cds/cds_2025-26_umaa.pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "ce75c5ef-c060-563a-9cf7-345250c0eb91",
+   "name": "New York University · Common Data Set 2025-2026",
+   "organization": "New York University",
+   "url": "https://www.nyu.edu/content/dam/nyu/institutionalResearch/documents/cds-2025-2026/CDS%202025-2026%20FINAL%20(no%20G).pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "de8413b0-4f4b-5ccd-8573-c9ec3fd34669",
+   "name": "Duke University · Common Data Set 2025-2026",
+   "organization": "Duke University",
+   "url": "https://ir.provost.duke.edu/sites/default/files/CDS_PDF_2025-2026-20260622-website-published-version.pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "5d673854-6424-5029-aa04-fe3382aa66ac",
+   "name": "Washington University in St Louis · Common Data Set 2025-2026",
+   "organization": "Washington University in St Louis",
+   "url": "https://washu.edu/app/uploads/2026/06/2025-2026-WashU-CDS.pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "b5579bc0-a6c1-500a-b221-d73e3a479d9d",
+   "name": "University of North Carolina at Chapel Hill · Common Data Set 2025-2026",
+   "organization": "University of North Carolina at Chapel Hill",
+   "url": "https://oira.unc.edu/wp-content/uploads/sites/297/2026/06/CDS_UNCCH_2025-26_20260615.pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "9e37807c-ede2-5e6b-b3a0-7626a9c897e2",
+   "name": "University of Maryland, College Park · Common Data Set 2025-2026",
+   "organization": "University of Maryland, College Park",
+   "url": "https://irpa.umd.edu/InstitutionalData/CommonDataSet/CDS_2025-2026.xlsx",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "4f89462f-da73-5261-a411-90250a74b9e1",
+   "name": "Vanderbilt University · Common Data Set 2025-2026",
+   "organization": "Vanderbilt University",
+   "url": "https://cdn.vanderbilt.edu/vu-wpfsx/wp-content/uploads/sites/70/2026/05/CDS_2025-2026.xlsx",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "7e0833e0-5e10-5fa6-b725-dd7f519f9826",
+   "name": "University of Southern California · Common Data Set 2025-2026",
+   "organization": "University of Southern California",
+   "url": "https://oir.usc.edu/wp-content/uploads/sites/3/2026/10/CDS_2025-26_FINAL.pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "302daf16-cc95-5432-9862-20ccc9f409cf",
+   "name": "Boston University · Common Data Set 2025-2026",
+   "organization": "Boston University",
+   "url": "https://www.bu.edu/asir/files/2026/05/CDS-2025-2026-2.pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "191edcb8-e58c-5efb-b397-743c02473caf",
+   "name": "Pennsylvania State University · Common Data Set 2025-2026",
+   "organization": "Pennsylvania State University",
+   "url": "https://bpb-us-e1.wpmucdn.com/sites.psu.edu/dist/d/114442/files/2026/06/UniversityPark_CDS_2025_2026.pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "6df88c5d-273c-597c-b760-d46a2b6d070c",
+   "name": "Rice University · Common Data Set 2025-2026",
+   "organization": "Rice University",
+   "url": "https://ideas.rice.edu/wp-content/uploads/2026/08/CDS_2025-26_WEBSITE_Updated_8-3-2026.pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "c553211d-01d1-5567-9687-4b90f0eb9868",
+   "name": "Arizona State University · Common Data Set 2025-2026",
+   "organization": "Arizona State University",
+   "url": "https://uoia.asu.edu/sites/g/files/litvpz1436/files/2026-06/CDS%202025-26%20-%20ASU%20Campus%20Immersion.pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "2e9b88b3-0ddf-5e50-a9b5-856c3f058b1f",
+   "name": "Emory University · Common Data Set 2025-2026",
+   "organization": "Emory University",
+   "url": "https://provost.emory.edu/planning-administration/_includes/documents/sections/institutional-data/emory-common-date-set-2025-2026.pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "56fdcc7c-a04a-5027-8820-388b09db7852",
+   "name": "University of Pittsburgh · Common Data Set 2025-2026",
+   "organization": "University of Pittsburgh",
+   "url": "https://www.ir.pitt.edu/sites/default/files/2026-09/2025-2026%20Pittsburgh%20Common%20Data%20Set.pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "0cb4894e-995a-5ab4-815c-effd530d1372",
+   "name": "Michigan State University · Common Data Set 2025-2026",
+   "organization": "Michigan State University",
+   "url": "https://ir.msu.edu/-/media/assets/ir/docs/cds/cds-2025-2026.pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "d18a2c60-f7e8-5939-ae9e-2ae9a2874f69",
+   "name": "University of Rochester · Common Data Set 2025-2026",
+   "organization": "University of Rochester",
+   "url": "https://www.rochester.edu/provost/wp-content/uploads/2026/06/CDS-2025-26-completed-for-web.pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "58eb9ec8-f26f-54ea-adf1-a253f19e93f0",
+   "name": "University of Florida · Common Data Set 2025-2026",
+   "organization": "University of Florida",
+   "url": "https://data-apps.ir.aa.ufl.edu/public/cds/CDS%202025-26_v8_08.14.2026.pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "ef39a008-e20a-59ab-9775-1b50286fc11e",
+   "name": "Case Western Reserve University · Common Data Set 2025-2026",
+   "organization": "Case Western Reserve University",
+   "url": "https://case.edu/ir/sites/default/files/2026-02/CDS%202025-26%20Adjusted%20Final.pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "d3455a9f-cae2-5ba7-9593-7c9a7b915713",
+   "name": "Stony Brook University · Common Data Set 2025-2026",
+   "organization": "Stony Brook University",
+   "url": "https://www.stonybrook.edu/irpe/_media/Common_data_sets/CDS_2025-2026.xlsx",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "04775538-193b-5dab-8ccb-a351f2b6ea99",
+   "name": "University of California, Santa Cruz · Common Data Set 2025-2026",
+   "organization": "University of California, Santa Cruz",
+   "url": "https://mediafiles.ucsc.edu/iraps/common-data-set/common-data-set-2025-26.pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "c4ab2569-db72-5251-b29f-ea25ac6a362b",
+   "name": "Dartmouth College · Common Data Set 2025-2026",
+   "organization": "Dartmouth College",
+   "url": "https://www.dartmouth.edu/oir/pdfs/cds_2025-26.pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "74fd632b-5556-51e0-8b73-ce0aa2718239",
+   "name": "Tufts University · Common Data Set 2025-2026",
+   "organization": "Tufts University",
+   "url": "https://provost.tufts.edu/institutionalresearch/wp-content/uploads/sites/5/CDS_2025-2026.pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "9293267a-9259-5b26-96c9-3ccdaffe0509",
+   "name": "University of California, Riverside · Common Data Set 2025-2026",
+   "organization": "University of California, Riverside",
+   "url": "https://ir.ucr.edu/media/558/download",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "f7c5769a-012e-50fc-9db0-724ed5ec9459",
+   "name": "Virginia Polytechnic Institute and State University · Common Data Set 2025-2026",
+   "organization": "Virginia Polytechnic Institute and State University",
+   "url": "https://aie.vt.edu/content/dam/aie_vt_edu/common-data-set/25-26/2025-2026-CDS.xlsx",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "93684c65-befe-5107-9223-bbef79ddea52",
+   "name": "University of Connecticut · Common Data Set 2025-2026",
+   "organization": "University of Connecticut",
+   "url": "https://bpir.media.uconn.edu/wp-content/uploads/sites/3452/2026/08/UConn_CDS_2025_2026_WEB.pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "1821560b-1c2d-54c1-b9af-1f3dd5d7d244",
+   "name": "Oregon State University · Common Data Set 2025-2026",
+   "organization": "Oregon State University",
+   "url": "https://institutionalresearch.oregonstate.edu/sites/institutionalresearch.oregonstate.edu/files/2026-06/CDS-2025-26_1.pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "db78a57c-5db1-57c3-bb39-f90a320a072c",
+   "name": "University of Kansas · Common Data Set 2025-2026",
+   "organization": "University of Kansas",
+   "url": "https://aire.ku.edu/sites/air/files/files/CDS/KUCDS_2025_2026.pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  },
+  {
+   "id": "33dc9610-bcae-5768-83b4-e74406534d0c",
+   "name": "The University of Georgia · Common Data Set 2025-2026",
+   "organization": "The University of Georgia",
+   "url": "https://oir.uga.edu/wp-content/uploads/UGA_CDS_2025-2026.pdf",
+   "source_type": "official",
+   "trust_level": "high",
+   "retrieved_at": "2026-11-16"
+  }
+ ],
+ "requirements": [],
+ "costs": [
+  {
+   "university_id": "7add53a9-8ddf-5e84-bd4d-a7c8638dbb95",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 Section G1 (University of Chicago): annual undergraduate tuition $75,960 (plus required fees $2,715, room & board $21,414).",
+   "id": "b8d8d685-11b2-5455-afac-b7fd5cadc8f1",
+   "source_id": "2644fbc4-f306-50e6-80e4-202701b6556e",
+   "source_url": "https://data.uchicago.edu/files/2026/08/CDS_2025-2026_to_publish-1.pdf",
+   "year": 2025,
+   "category": "tuition",
+   "amount": 75960,
+   "currency": "USD",
+   "period": "year",
+   "student_category": "international",
+   "program_id": null
+  },
+  {
+   "university_id": "7add53a9-8ddf-5e84-bd4d-a7c8638dbb95",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 Section C13 (University of Chicago): first-year application fee.",
+   "id": "bf8ab4b5-2aef-540e-adb3-1e7c269d8e95",
+   "source_id": "2644fbc4-f306-50e6-80e4-202701b6556e",
+   "source_url": "https://data.uchicago.edu/files/2026/08/CDS_2025-2026_to_publish-1.pdf",
+   "year": 2025,
+   "category": "application_fee",
+   "amount": 90,
+   "currency": "USD",
+   "period": "total",
+   "student_category": "international",
+   "program_id": null
+  },
+  {
+   "university_id": "d5ba03bb-65aa-55a6-8234-265ea05144fc",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 Section C13 (University of California-Los Angeles): first-year application fee.",
+   "id": "7d95a21f-7620-5b97-ae13-909e55e4f31d",
+   "source_id": "5a3b5ada-3c97-50cc-94d2-2da34437fd8d",
+   "source_url": "https://apb.ucla.edu/file/d1ab04b3-ee89-4cf2-9124-8dc0471b5e5a",
+   "year": 2025,
+   "category": "application_fee",
+   "amount": 70,
+   "currency": "USD",
+   "period": "total",
+   "student_category": "international",
+   "program_id": null
+  },
+  {
+   "university_id": "e48a723c-68b4-560e-b4a0-09be01682853",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 Section C13 (Northwestern University): first-year application fee.",
+   "id": "5696e0c9-8424-59b1-92ad-6af45714d7f7",
+   "source_id": "bee10758-94bb-5322-802c-3548791edffd",
+   "source_url": "https://www.enrollment.northwestern.edu/data/2025-2026.pdf",
+   "year": 2025,
+   "category": "application_fee",
+   "amount": 75,
+   "currency": "USD",
+   "period": "total",
+   "student_category": "international",
+   "program_id": null
+  },
+  {
+   "university_id": "a13696ab-e8a7-55d8-b39d-e25eba98c101",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 Section C13 (University of California-Irvine): first-year application fee.",
+   "id": "7f200d61-747b-58cd-8f95-fb8d24ccf6eb",
+   "source_id": "f6a5fb16-c1ce-5941-9eb4-a13d07272918",
+   "source_url": "https://irap.uci.edu/files/2026/05/2025-26-CDS-PDF-Upload.pdf",
+   "year": 2025,
+   "category": "application_fee",
+   "amount": 80,
+   "currency": "USD",
+   "period": "total",
+   "student_category": "international",
+   "program_id": null
+  },
+  {
+   "university_id": "eff27116-f29e-5cc0-9d35-ce5bc27b2bad",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 Section C13 (DePaul University): first-year application fee.",
+   "id": "47131736-3fe4-56b9-b4b3-b8b47723089a",
+   "source_id": "ca532081-7a3d-5773-a94e-4fdcdf25c6b8",
+   "source_url": "https://irma.depaul.edu/cds/2025/2025CDS_C.pdf",
+   "year": 2025,
+   "category": "application_fee",
+   "amount": 0,
+   "currency": "USD",
+   "period": "total",
+   "student_category": "international",
+   "program_id": null
+  },
+  {
+   "university_id": "50c3f8cc-8595-5c76-b3cc-115e502bb710",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 Section C13 (University of North Carolina at Chapel Hill): first-year application fee.",
+   "id": "b8de0d29-62ef-5867-810f-dfd231dbd543",
+   "source_id": "b5579bc0-a6c1-500a-b221-d73e3a479d9d",
+   "source_url": "https://oira.unc.edu/wp-content/uploads/sites/297/2026/06/CDS_UNCCH_2025-26_20260615.pdf",
+   "year": 2025,
+   "category": "application_fee",
+   "amount": 85,
+   "currency": "USD",
+   "period": "total",
+   "student_category": "international",
+   "program_id": null
+  }
+ ],
+ "deadlines": [
+  {
+   "university_id": "d5ba03bb-65aa-55a6-8234-265ea05144fc",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (University of California-Los Angeles): official Regular Decision closing date.",
+   "id": "5297cad0-063b-5f98-9f01-d8fecb15d06b",
+   "source_id": "5a3b5ada-3c97-50cc-94d2-2da34437fd8d",
+   "source_url": "https://apb.ucla.edu/file/d1ab04b3-ee89-4cf2-9124-8dc0471b5e5a",
+   "year": 2026,
+   "title": "Regular Decision (Common Data Set)",
+   "program_id": null,
+   "student_category": "First-year undergraduate applicants",
+   "cycle": "2027 entry",
+   "due_at": "2026-11-30T23:59:00Z",
+   "timezone": "America/New_York",
+   "application_url": "https://apb.ucla.edu/file/d1ab04b3-ee89-4cf2-9124-8dc0471b5e5a"
+  },
+  {
+   "university_id": "e48a723c-68b4-560e-b4a0-09be01682853",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (Northwestern University): official Early Decision closing date.",
+   "id": "ff658823-dd98-570f-8466-c2e0b1d2ecf8",
+   "source_id": "bee10758-94bb-5322-802c-3548791edffd",
+   "source_url": "https://www.enrollment.northwestern.edu/data/2025-2026.pdf",
+   "year": 2026,
+   "title": "Early Decision (Common Data Set)",
+   "program_id": null,
+   "student_category": "First-year undergraduate applicants",
+   "cycle": "2027 entry",
+   "due_at": "2026-11-01T23:59:00Z",
+   "timezone": "America/New_York",
+   "application_url": "https://www.enrollment.northwestern.edu/data/2025-2026.pdf"
+  },
+  {
+   "university_id": "a13696ab-e8a7-55d8-b39d-e25eba98c101",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (University of California-Irvine): official Regular Decision closing date.",
+   "id": "850e10d1-ee99-5937-80f5-93371072a754",
+   "source_id": "f6a5fb16-c1ce-5941-9eb4-a13d07272918",
+   "source_url": "https://irap.uci.edu/files/2026/05/2025-26-CDS-PDF-Upload.pdf",
+   "year": 2026,
+   "title": "Regular Decision (Common Data Set)",
+   "program_id": null,
+   "student_category": "First-year undergraduate applicants",
+   "cycle": "2027 entry",
+   "due_at": "2026-11-30T23:59:00Z",
+   "timezone": "America/New_York",
+   "application_url": "https://irap.uci.edu/files/2026/05/2025-26-CDS-PDF-Upload.pdf"
+  },
+  {
+   "university_id": "eff27116-f29e-5cc0-9d35-ce5bc27b2bad",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (DePaul University): official Early Action closing date.",
+   "id": "5af9f340-7c3e-5fa2-bcb6-819fe4e8b66a",
+   "source_id": "ca532081-7a3d-5773-a94e-4fdcdf25c6b8",
+   "source_url": "https://irma.depaul.edu/cds/2025/2025CDS_C.pdf",
+   "year": 2026,
+   "title": "Early Action (Common Data Set)",
+   "program_id": null,
+   "student_category": "First-year undergraduate applicants",
+   "cycle": "2027 entry",
+   "due_at": "2026-11-15T23:59:00Z",
+   "timezone": "America/New_York",
+   "application_url": "https://irma.depaul.edu/cds/2025/2025CDS_C.pdf"
+  },
+  {
+   "university_id": "eff27116-f29e-5cc0-9d35-ce5bc27b2bad",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (DePaul University): official Regular Decision closing date.",
+   "id": "dcb9aa0d-d66d-5d5f-8bb5-2b842fe45272",
+   "source_id": "ca532081-7a3d-5773-a94e-4fdcdf25c6b8",
+   "source_url": "https://irma.depaul.edu/cds/2025/2025CDS_C.pdf",
+   "year": 2027,
+   "title": "Regular Decision (Common Data Set)",
+   "program_id": null,
+   "student_category": "First-year undergraduate applicants",
+   "cycle": "2027 entry",
+   "due_at": "2027-02-01T23:59:00Z",
+   "timezone": "America/New_York",
+   "application_url": "https://irma.depaul.edu/cds/2025/2025CDS_C.pdf"
+  }
+ ],
+ "admissions": [
+  {
+   "university_id": "7add53a9-8ddf-5e84-bd4d-a7c8638dbb95",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (University of Chicago): 45,533 applicants, 2,039 admitted (4.5%), 1,786 enrolled. SAT middle 50%: 1500–1560. ACT middle 50%: 34–35. CDS H6 international aid: 269 non-resident undergraduates aided.",
+   "id": "d54ff733-059c-50ad-ba53-73557429d7aa",
+   "source_id": "2644fbc4-f306-50e6-80e4-202701b6556e",
+   "source_url": "https://data.uchicago.edu/files/2026/08/CDS_2025-2026_to_publish-1.pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 4.5,
+   "sat_min": 1500,
+   "sat_max": 1560,
+   "act_min": 34,
+   "act_max": 35,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": 90
+  },
+  {
+   "university_id": "d5ba03bb-65aa-55a6-8234-265ea05144fc",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (University of California-Los Angeles): 138,587 applicants, 12,820 admitted (9.3%).",
+   "id": "83f4000c-30f4-597f-865f-54f6d68b4bb2",
+   "source_id": "5a3b5ada-3c97-50cc-94d2-2da34437fd8d",
+   "source_url": "https://apb.ucla.edu/file/d1ab04b3-ee89-4cf2-9124-8dc0471b5e5a",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 9.3,
+   "sat_min": null,
+   "sat_max": null,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": 70
+  },
+  {
+   "university_id": "e48a723c-68b4-560e-b4a0-09be01682853",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (Northwestern University): 52,676 applicants, 3,933 admitted (7.5%), 2,139 enrolled. SAT middle 50%: 1520–1560. ACT middle 50%: 34–35.",
+   "id": "2e298f09-ddfa-5291-94f4-aefea9d92cd2",
+   "source_id": "bee10758-94bb-5322-802c-3548791edffd",
+   "source_url": "https://www.enrollment.northwestern.edu/data/2025-2026.pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 7.5,
+   "sat_min": 1520,
+   "sat_max": 1560,
+   "act_min": 34,
+   "act_max": 35,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": 75
+  },
+  {
+   "university_id": "a13696ab-e8a7-55d8-b39d-e25eba98c101",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (University of California-Irvine): 124,231 applicants, 35,964 admitted (28.9%).",
+   "id": "e72b427f-2f8c-5d22-808a-5cc2f21702a1",
+   "source_id": "f6a5fb16-c1ce-5941-9eb4-a13d07272918",
+   "source_url": "https://irap.uci.edu/files/2026/05/2025-26-CDS-PDF-Upload.pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 28.9,
+   "sat_min": null,
+   "sat_max": null,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": 80
+  },
+  {
+   "university_id": "7297ee6e-31d9-5f06-a506-de580b9c5c1d",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (George Washington University): 27,034 applicants, 12,741 admitted (47.1%). ACT middle 50%: 31–34.",
+   "id": "a7c62452-0724-554e-812b-6d2fb02680f5",
+   "source_id": "213933c4-eb15-5cc0-9ecb-caa03a10646e",
+   "source_url": "https://irp.gwu.edu/sites/g/files/zaxdzs6056/files/2026-04/CDS-PDF-2025-2026.pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 47.1,
+   "sat_min": null,
+   "sat_max": null,
+   "act_min": 31,
+   "act_max": 34,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  },
+  {
+   "university_id": "210dada7-d1b4-537c-b8ad-8c58326af358",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (Temple University): 42,824 applicants, 36,922 admitted (86.2%), 5,303 enrolled.",
+   "id": "5fe6c850-5985-59bc-b49c-aea783f5ac8f",
+   "source_id": "6adeedf2-99b7-5cd6-b630-3e92d9527310",
+   "source_url": "https://ira.temple.edu/sites/ira/files/media/document/CDS%202025-26_Temple%20University_0.pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 86.2,
+   "sat_min": null,
+   "sat_max": null,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  },
+  {
+   "university_id": "eff27116-f29e-5cc0-9d35-ce5bc27b2bad",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (DePaul University): 27,462 applicants, 24,111 admitted (87.8%).",
+   "id": "a9ba1e7e-38e0-5d46-8ba6-346c9fbc85ed",
+   "source_id": "ca532081-7a3d-5773-a94e-4fdcdf25c6b8",
+   "source_url": "https://irma.depaul.edu/cds/2025/2025CDS_C.pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 87.8,
+   "sat_min": null,
+   "sat_max": null,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": 0
+  },
+  {
+   "university_id": "8db5368d-e619-5c47-a235-b8d3afff1258",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (University of California, San Diego): 136,750 applicants, 39,054 admitted (28.6%), 7,801 enrolled.",
+   "id": "aaa4be51-4697-5004-bc3e-0bdf59f960bc",
+   "source_id": "93beee4b-3eb5-5c04-a3f6-edbb91d9059a",
+   "source_url": "https://ir.ucsd.edu/stats/undergrad/CDS-2025-2026-Final4.pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 28.6,
+   "sat_min": null,
+   "sat_max": null,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  },
+  {
+   "university_id": "237842a4-aca1-5a19-b961-403c1e2e5381",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (University of Michigan-Ann Arbor): 109,112 applicants, 17,915 admitted (16.4%), 8,178 enrolled.",
+   "id": "51c604c4-29ba-56ab-b414-594546f54220",
+   "source_id": "6a2080d0-69c1-5cc3-82e6-77f5eb7ba2a0",
+   "source_url": "https://obp.umich.edu/wp-content/uploads/pubdata/cds/cds_2025-26_umaa.pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 16.4,
+   "sat_min": null,
+   "sat_max": null,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  },
+  {
+   "university_id": "cc300fc2-3770-5383-a663-b1ec31311b4d",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (New York University): 114,125 applicants, 10,340 admitted (9.1%), 5,662 enrolled.",
+   "id": "f0cc504f-34e1-5a14-983c-76c5ae87e2d3",
+   "source_id": "ce75c5ef-c060-563a-9cf7-345250c0eb91",
+   "source_url": "https://www.nyu.edu/content/dam/nyu/institutionalResearch/documents/cds-2025-2026/CDS%202025-2026%20FINAL%20(no%20G).pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 9.1,
+   "sat_min": null,
+   "sat_max": null,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  },
+  {
+   "university_id": "fb08c67d-bb79-53ff-bbfc-1313fa5602e3",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (Duke University): 55,541 applicants, 2,910 admitted (5.2%), 1,749 enrolled. SAT middle 50%: 1510–1570. ACT middle 50%: 34–35.",
+   "id": "30e313fb-f0e5-5017-94d3-eceb816d0337",
+   "source_id": "de8413b0-4f4b-5ccd-8573-c9ec3fd34669",
+   "source_url": "https://ir.provost.duke.edu/sites/default/files/CDS_PDF_2025-2026-20260622-website-published-version.pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 5.2,
+   "sat_min": 1510,
+   "sat_max": 1570,
+   "act_min": 34,
+   "act_max": 35,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  },
+  {
+   "university_id": "26ebf6e5-a612-55f5-bb38-64ba2e059762",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (Washington University in St Louis): 33,283 applicants, 3,968 admitted (11.9%), 1,961 enrolled.",
+   "id": "a89549c9-99f0-51f2-83c8-98342651fa14",
+   "source_id": "5d673854-6424-5029-aa04-fe3382aa66ac",
+   "source_url": "https://washu.edu/app/uploads/2026/06/2025-2026-WashU-CDS.pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 11.9,
+   "sat_min": null,
+   "sat_max": null,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  },
+  {
+   "university_id": "50c3f8cc-8595-5c76-b3cc-115e502bb710",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (University of North Carolina at Chapel Hill): 76,247 applicants, 12,751 admitted (16.7%), 5,091 enrolled. SAT middle 50%: 1400–1530. ACT middle 50%: 29–34.",
+   "id": "43e2cedd-5889-55d4-a70a-f6b4309ae1e7",
+   "source_id": "b5579bc0-a6c1-500a-b221-d73e3a479d9d",
+   "source_url": "https://oira.unc.edu/wp-content/uploads/sites/297/2026/06/CDS_UNCCH_2025-26_20260615.pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 16.7,
+   "sat_min": 1400,
+   "sat_max": 1530,
+   "act_min": 29,
+   "act_max": 34,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": 85
+  },
+  {
+   "university_id": "9ceb46b3-3d48-51a1-849b-aa46b8a43466",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (University of Maryland, College Park): 67,101 applicants, 30,218 admitted (45.0%), 6,559 enrolled.",
+   "id": "52577f6a-12af-5397-8811-9ad178d5dff8",
+   "source_id": "9e37807c-ede2-5e6b-b3a0-7626a9c897e2",
+   "source_url": "https://irpa.umd.edu/InstitutionalData/CommonDataSet/CDS_2025-2026.xlsx",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 45.0,
+   "sat_min": null,
+   "sat_max": null,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  },
+  {
+   "university_id": "0ea190f8-7c49-54c5-88a1-9892fd517d9a",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (Vanderbilt University): 48,196 applicants, 2,593 admitted (5.4%), 1,635 enrolled.",
+   "id": "4ece766e-db44-5107-b4fe-3ca313648dd6",
+   "source_id": "4f89462f-da73-5261-a411-90250a74b9e1",
+   "source_url": "https://cdn.vanderbilt.edu/vu-wpfsx/wp-content/uploads/sites/70/2026/05/CDS_2025-2026.xlsx",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 5.4,
+   "sat_min": null,
+   "sat_max": null,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  },
+  {
+   "university_id": "ce0c7503-d037-57dc-98ed-2818fa72fe75",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (University of Southern California): 83,488 applicants, 9,345 admitted (11.2%), 3,759 enrolled.",
+   "id": "e3265ece-92ea-5bcb-9f39-7e16b329a017",
+   "source_id": "7e0833e0-5e10-5fa6-b725-dd7f519f9826",
+   "source_url": "https://oir.usc.edu/wp-content/uploads/sites/3/2026/10/CDS_2025-26_FINAL.pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 11.2,
+   "sat_min": null,
+   "sat_max": null,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  },
+  {
+   "university_id": "2ef76bea-f0ec-5124-bd16-bfac73557290",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (Boston University): 76,776 applicants, 9,853 admitted (12.8%), 3,449 enrolled. SAT middle 50%: 1420–1510.",
+   "id": "541089b8-9f64-546b-85c5-060c128b2e2d",
+   "source_id": "302daf16-cc95-5432-9862-20ccc9f409cf",
+   "source_url": "https://www.bu.edu/asir/files/2026/05/CDS-2025-2026-2.pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 12.8,
+   "sat_min": 1420,
+   "sat_max": 1510,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  },
+  {
+   "university_id": "0cb61489-37dd-53a3-a9f2-53cbd5f1a0dd",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (Pennsylvania State University): 106,547 applicants, 58,952 admitted (55.3%), 9,148 enrolled.",
+   "id": "055b5ce8-03b5-5326-9278-bc52a76721e1",
+   "source_id": "191edcb8-e58c-5efb-b397-743c02473caf",
+   "source_url": "https://bpb-us-e1.wpmucdn.com/sites.psu.edu/dist/d/114442/files/2026/06/UniversityPark_CDS_2025_2026.pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 55.3,
+   "sat_min": null,
+   "sat_max": null,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  },
+  {
+   "university_id": "80c3fb62-6c22-5ddf-8fe8-841a0a0219b1",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (Rice University): 36,791 applicants, 2,948 admitted (8.0%), 1,263 enrolled.",
+   "id": "2a5a0563-7ad1-5f8a-a1c0-bf9ba578b3b7",
+   "source_id": "6df88c5d-273c-597c-b760-d46a2b6d070c",
+   "source_url": "https://ideas.rice.edu/wp-content/uploads/2026/08/CDS_2025-26_WEBSITE_Updated_8-3-2026.pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 8.0,
+   "sat_min": null,
+   "sat_max": null,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  },
+  {
+   "university_id": "932abd56-f67b-5374-a909-a4faa50aaeb2",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (Arizona State University): 69,617 applicants, 61,533 admitted (88.4%), 13,665 enrolled.",
+   "id": "7a127e1a-7d9e-5fe3-abaa-24116fef0e9c",
+   "source_id": "c553211d-01d1-5567-9687-4b90f0eb9868",
+   "source_url": "https://uoia.asu.edu/sites/g/files/litvpz1436/files/2026-06/CDS%202025-26%20-%20ASU%20Campus%20Immersion.pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 88.4,
+   "sat_min": null,
+   "sat_max": null,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  },
+  {
+   "university_id": "9944c4eb-317b-540e-9abc-9c1942c6ae7c",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (Emory University): 37,561 applicants, 3,869 admitted (10.3%), 1,443 enrolled.",
+   "id": "50b1fa94-0333-5134-a6af-cc321516ac79",
+   "source_id": "2e9b88b3-0ddf-5e50-a9b5-856c3f058b1f",
+   "source_url": "https://provost.emory.edu/planning-administration/_includes/documents/sections/institutional-data/emory-common-date-set-2025-2026.pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 10.3,
+   "sat_min": null,
+   "sat_max": null,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  },
+  {
+   "university_id": "4033469f-02ba-5007-89dd-40c796f8a5cb",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (University of Pittsburgh): 64,724 applicants, 38,477 admitted (59.4%), 5,876 enrolled.",
+   "id": "9cbed7d1-c7db-5a8f-96fd-b239877dab07",
+   "source_id": "56fdcc7c-a04a-5027-8820-388b09db7852",
+   "source_url": "https://www.ir.pitt.edu/sites/default/files/2026-09/2025-2026%20Pittsburgh%20Common%20Data%20Set.pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 59.4,
+   "sat_min": null,
+   "sat_max": null,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  },
+  {
+   "university_id": "63648953-ef3c-59ae-8ed9-b6be0f2c6461",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (Michigan State University): 62,965 applicants, 52,411 admitted (83.2%).",
+   "id": "4cbfbfa5-6a8a-5621-aa67-1fd822d5d7c8",
+   "source_id": "0cb4894e-995a-5ab4-815c-effd530d1372",
+   "source_url": "https://ir.msu.edu/-/media/assets/ir/docs/cds/cds-2025-2026.pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 83.2,
+   "sat_min": null,
+   "sat_max": null,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  },
+  {
+   "university_id": "a0d2f406-7c53-5645-921f-ecb098e0a9be",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (University of Rochester): 21,609 applicants, 9,056 admitted (41.9%), 1,231 enrolled.",
+   "id": "00f85dee-27bd-59e5-97a3-5fa52080bb49",
+   "source_id": "d18a2c60-f7e8-5939-ae9e-2ae9a2874f69",
+   "source_url": "https://www.rochester.edu/provost/wp-content/uploads/2026/06/CDS-2025-26-completed-for-web.pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 41.9,
+   "sat_min": null,
+   "sat_max": null,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  },
+  {
+   "university_id": "143b0eba-a5e6-54fb-95f9-2de2c7092213",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (University of Florida): 90,523 applicants, 18,403 admitted (20.3%), 7,619 enrolled.",
+   "id": "e1f1fb12-6c85-55d7-a4e6-aff0b683e514",
+   "source_id": "58eb9ec8-f26f-54ea-adf1-a253f19e93f0",
+   "source_url": "https://data-apps.ir.aa.ufl.edu/public/cds/CDS%202025-26_v8_08.14.2026.pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 20.3,
+   "sat_min": null,
+   "sat_max": null,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  },
+  {
+   "university_id": "078c204f-52fa-5af2-94ca-1f9f24faa7d2",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (Case Western Reserve University): 39,332 applicants, 13,890 admitted (35.3%), 1,663 enrolled.",
+   "id": "2da4724f-cd03-5297-957b-30faee34dda4",
+   "source_id": "ef39a008-e20a-59ab-9775-1b50286fc11e",
+   "source_url": "https://case.edu/ir/sites/default/files/2026-02/CDS%202025-26%20Adjusted%20Final.pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 35.3,
+   "sat_min": null,
+   "sat_max": null,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  },
+  {
+   "university_id": "0db3b473-2ab8-535c-ae42-cc684c82b872",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (Stony Brook University): 64,197 applicants, 30,930 admitted (48.2%), 3,964 enrolled.",
+   "id": "0d3701c1-850e-5efd-befa-08790a724e2d",
+   "source_id": "d3455a9f-cae2-5ba7-9593-7c9a7b915713",
+   "source_url": "https://www.stonybrook.edu/irpe/_media/Common_data_sets/CDS_2025-2026.xlsx",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 48.2,
+   "sat_min": null,
+   "sat_max": null,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  },
+  {
+   "university_id": "c879c2d2-47b3-56ca-ac1e-6d43a9543e85",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (University of California, Santa Cruz): 66,374 applicants, 48,274 admitted (72.7%), 4,596 enrolled.",
+   "id": "1573c96a-badb-51cf-9879-2237a3d67e4a",
+   "source_id": "04775538-193b-5dab-8ccb-a351f2b6ea99",
+   "source_url": "https://mediafiles.ucsc.edu/iraps/common-data-set/common-data-set-2025-26.pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 72.7,
+   "sat_min": null,
+   "sat_max": null,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  },
+  {
+   "university_id": "0a2ceb2f-9bd6-5ddf-bdfd-593d7ddf1056",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (Dartmouth College): 28,230 applicants, 1,699 admitted (6.0%), 1,205 enrolled.",
+   "id": "eb019e73-9df0-5ec7-8b28-7292482084d6",
+   "source_id": "c4ab2569-db72-5251-b29f-ea25ac6a362b",
+   "source_url": "https://www.dartmouth.edu/oir/pdfs/cds_2025-26.pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 6.0,
+   "sat_min": null,
+   "sat_max": null,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  },
+  {
+   "university_id": "9d306b12-837c-53c9-b645-24d99801de57",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (Tufts University): 33,395 applicants, 3,612 admitted (10.8%), 1,764 enrolled.",
+   "id": "cba486a8-36ce-57c4-8ea5-a1c08363382f",
+   "source_id": "74fd632b-5556-51e0-8b73-ce0aa2718239",
+   "source_url": "https://provost.tufts.edu/institutionalresearch/wp-content/uploads/sites/5/CDS_2025-2026.pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 10.8,
+   "sat_min": null,
+   "sat_max": null,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  },
+  {
+   "university_id": "0dbf168e-db31-5d11-8535-b9ab25438314",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (University of California, Riverside): 61,184 applicants, 52,676 admitted (86.1%), 6,686 enrolled.",
+   "id": "1d5a977a-39fa-506c-8540-f61eae96a76d",
+   "source_id": "9293267a-9259-5b26-96c9-3ccdaffe0509",
+   "source_url": "https://ir.ucr.edu/media/558/download",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 86.1,
+   "sat_min": null,
+   "sat_max": null,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  },
+  {
+   "university_id": "6e24a4e2-b0f4-5080-94f4-b31ee65b1fa7",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (Virginia Polytechnic Institute and State University): 57,755 applicants, 31,358 admitted (54.3%), 7,133 enrolled.",
+   "id": "15c48e3e-a14e-5b42-9dda-3ec9721e28d8",
+   "source_id": "f7c5769a-012e-50fc-9db0-724ed5ec9459",
+   "source_url": "https://aie.vt.edu/content/dam/aie_vt_edu/common-data-set/25-26/2025-2026-CDS.xlsx",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 54.3,
+   "sat_min": null,
+   "sat_max": null,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  },
+  {
+   "university_id": "60ad6112-e752-5e7b-aa97-db274313e0d6",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (University of Connecticut): 59,553 applicants, 32,369 admitted (54.4%), 4,663 enrolled. SAT middle 50%: 1260–1420.",
+   "id": "ccc9c39e-f995-595b-8535-0498f6d9d954",
+   "source_id": "93684c65-befe-5107-9223-bbef79ddea52",
+   "source_url": "https://bpir.media.uconn.edu/wp-content/uploads/sites/3452/2026/08/UConn_CDS_2025_2026_WEB.pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 54.4,
+   "sat_min": 1260,
+   "sat_max": 1420,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  },
+  {
+   "university_id": "6f5f16ac-5bb0-5b67-a064-390fb2ded2b3",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (Oregon State University): 29,362 applicants, 23,172 admitted (78.9%), 4,452 enrolled.",
+   "id": "aa95b66c-0498-590c-913e-4a33fe242af9",
+   "source_id": "1821560b-1c2d-54c1-b9af-1f3dd5d7d244",
+   "source_url": "https://institutionalresearch.oregonstate.edu/sites/institutionalresearch.oregonstate.edu/files/2026-06/CDS-2025-26_1.pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 78.9,
+   "sat_min": null,
+   "sat_max": null,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  },
+  {
+   "university_id": "c9d404fc-68fc-55af-81b2-dd94142c45e9",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (University of Kansas): 22,187 applicants, 20,541 admitted (92.6%), 5,040 enrolled. SAT middle 50%: 1080–1280. ACT middle 50%: 20–28.",
+   "id": "1a835a03-1607-5d21-85f1-174131110d82",
+   "source_id": "db78a57c-5db1-57c3-bb39-f90a320a072c",
+   "source_url": "https://aire.ku.edu/sites/air/files/files/CDS/KUCDS_2025_2026.pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 92.6,
+   "sat_min": 1080,
+   "sat_max": 1280,
+   "act_min": 20,
+   "act_max": 28,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  },
+  {
+   "university_id": "994a1270-1ef5-589c-a4ba-d4e1371ec13b",
+   "verification_status": "verified",
+   "verified_at": "2026-11-16",
+   "notes": "Common Data Set 2025-2026 (The University of Georgia): 47,457 applicants, 16,257 admitted (34.3%).",
+   "id": "51ed61fc-2e54-5409-b5f6-d0d7cbb913dc",
+   "source_id": "33dc9610-bcae-5768-83b4-e74406534d0c",
+   "source_url": "https://oir.uga.edu/wp-content/uploads/UGA_CDS_2025-2026.pdf",
+   "year": 2025,
+   "program_id": null,
+   "confidence": "high",
+   "acceptance_rate": 34.3,
+   "sat_min": null,
+   "sat_max": null,
+   "act_min": null,
+   "act_max": null,
+   "ielts_min": null,
+   "toefl_min": null,
+   "requirements": null,
+   "language": null,
+   "deadline": null,
+   "application_fee": null
+  }
+ ],
+ "patches": [
+  {
+   "university_id": "7add53a9-8ddf-5e84-bd4d-a7c8638dbb95",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 45533,
+     "admitted": 2039,
+     "enrolled": 1786,
+     "source_url": "https://data.uchicago.edu/files/2026/08/CDS_2025-2026_to_publish-1.pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "d5ba03bb-65aa-55a6-8234-265ea05144fc",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 138587,
+     "admitted": 12820,
+     "enrolled": 0,
+     "source_url": "https://apb.ucla.edu/file/d1ab04b3-ee89-4cf2-9124-8dc0471b5e5a",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "e48a723c-68b4-560e-b4a0-09be01682853",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 52676,
+     "admitted": 3933,
+     "enrolled": 2139,
+     "source_url": "https://www.enrollment.northwestern.edu/data/2025-2026.pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "a13696ab-e8a7-55d8-b39d-e25eba98c101",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 124231,
+     "admitted": 35964,
+     "enrolled": 0,
+     "source_url": "https://irap.uci.edu/files/2026/05/2025-26-CDS-PDF-Upload.pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "7297ee6e-31d9-5f06-a506-de580b9c5c1d",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 27034,
+     "admitted": 12741,
+     "enrolled": 0,
+     "source_url": "https://irp.gwu.edu/sites/g/files/zaxdzs6056/files/2026-04/CDS-PDF-2025-2026.pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "210dada7-d1b4-537c-b8ad-8c58326af358",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 42824,
+     "admitted": 36922,
+     "enrolled": 5303,
+     "source_url": "https://ira.temple.edu/sites/ira/files/media/document/CDS%202025-26_Temple%20University_0.pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "eff27116-f29e-5cc0-9d35-ce5bc27b2bad",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 27462,
+     "admitted": 24111,
+     "enrolled": 0,
+     "source_url": "https://irma.depaul.edu/cds/2025/2025CDS_C.pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "8db5368d-e619-5c47-a235-b8d3afff1258",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 136750,
+     "admitted": 39054,
+     "enrolled": 7801,
+     "source_url": "https://ir.ucsd.edu/stats/undergrad/CDS-2025-2026-Final4.pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "237842a4-aca1-5a19-b961-403c1e2e5381",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 109112,
+     "admitted": 17915,
+     "enrolled": 8178,
+     "source_url": "https://obp.umich.edu/wp-content/uploads/pubdata/cds/cds_2025-26_umaa.pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "cc300fc2-3770-5383-a663-b1ec31311b4d",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 114125,
+     "admitted": 10340,
+     "enrolled": 5662,
+     "source_url": "https://www.nyu.edu/content/dam/nyu/institutionalResearch/documents/cds-2025-2026/CDS%202025-2026%20FINAL%20(no%20G).pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "fb08c67d-bb79-53ff-bbfc-1313fa5602e3",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 55541,
+     "admitted": 2910,
+     "enrolled": 1749,
+     "source_url": "https://ir.provost.duke.edu/sites/default/files/CDS_PDF_2025-2026-20260622-website-published-version.pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "26ebf6e5-a612-55f5-bb38-64ba2e059762",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 33283,
+     "admitted": 3968,
+     "enrolled": 1961,
+     "source_url": "https://washu.edu/app/uploads/2026/06/2025-2026-WashU-CDS.pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "50c3f8cc-8595-5c76-b3cc-115e502bb710",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 76247,
+     "admitted": 12751,
+     "enrolled": 5091,
+     "source_url": "https://oira.unc.edu/wp-content/uploads/sites/297/2026/06/CDS_UNCCH_2025-26_20260615.pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "9ceb46b3-3d48-51a1-849b-aa46b8a43466",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 67101,
+     "admitted": 30218,
+     "enrolled": 6559,
+     "source_url": "https://irpa.umd.edu/InstitutionalData/CommonDataSet/CDS_2025-2026.xlsx",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "0ea190f8-7c49-54c5-88a1-9892fd517d9a",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 48196,
+     "admitted": 2593,
+     "enrolled": 1635,
+     "source_url": "https://cdn.vanderbilt.edu/vu-wpfsx/wp-content/uploads/sites/70/2026/05/CDS_2025-2026.xlsx",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "ce0c7503-d037-57dc-98ed-2818fa72fe75",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 83488,
+     "admitted": 9345,
+     "enrolled": 3759,
+     "source_url": "https://oir.usc.edu/wp-content/uploads/sites/3/2026/10/CDS_2025-26_FINAL.pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "2ef76bea-f0ec-5124-bd16-bfac73557290",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 76776,
+     "admitted": 9853,
+     "enrolled": 3449,
+     "source_url": "https://www.bu.edu/asir/files/2026/05/CDS-2025-2026-2.pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "0cb61489-37dd-53a3-a9f2-53cbd5f1a0dd",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 106547,
+     "admitted": 58952,
+     "enrolled": 9148,
+     "source_url": "https://bpb-us-e1.wpmucdn.com/sites.psu.edu/dist/d/114442/files/2026/06/UniversityPark_CDS_2025_2026.pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "80c3fb62-6c22-5ddf-8fe8-841a0a0219b1",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 36791,
+     "admitted": 2948,
+     "enrolled": 1263,
+     "source_url": "https://ideas.rice.edu/wp-content/uploads/2026/08/CDS_2025-26_WEBSITE_Updated_8-3-2026.pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "932abd56-f67b-5374-a909-a4faa50aaeb2",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 69617,
+     "admitted": 61533,
+     "enrolled": 13665,
+     "source_url": "https://uoia.asu.edu/sites/g/files/litvpz1436/files/2026-06/CDS%202025-26%20-%20ASU%20Campus%20Immersion.pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "9944c4eb-317b-540e-9abc-9c1942c6ae7c",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 37561,
+     "admitted": 3869,
+     "enrolled": 1443,
+     "source_url": "https://provost.emory.edu/planning-administration/_includes/documents/sections/institutional-data/emory-common-date-set-2025-2026.pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "4033469f-02ba-5007-89dd-40c796f8a5cb",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 64724,
+     "admitted": 38477,
+     "enrolled": 5876,
+     "source_url": "https://www.ir.pitt.edu/sites/default/files/2026-09/2025-2026%20Pittsburgh%20Common%20Data%20Set.pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "63648953-ef3c-59ae-8ed9-b6be0f2c6461",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 62965,
+     "admitted": 52411,
+     "enrolled": 0,
+     "source_url": "https://ir.msu.edu/-/media/assets/ir/docs/cds/cds-2025-2026.pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "a0d2f406-7c53-5645-921f-ecb098e0a9be",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 21609,
+     "admitted": 9056,
+     "enrolled": 1231,
+     "source_url": "https://www.rochester.edu/provost/wp-content/uploads/2026/06/CDS-2025-26-completed-for-web.pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "143b0eba-a5e6-54fb-95f9-2de2c7092213",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 90523,
+     "admitted": 18403,
+     "enrolled": 7619,
+     "source_url": "https://data-apps.ir.aa.ufl.edu/public/cds/CDS%202025-26_v8_08.14.2026.pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "078c204f-52fa-5af2-94ca-1f9f24faa7d2",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 39332,
+     "admitted": 13890,
+     "enrolled": 1663,
+     "source_url": "https://case.edu/ir/sites/default/files/2026-02/CDS%202025-26%20Adjusted%20Final.pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "0db3b473-2ab8-535c-ae42-cc684c82b872",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 64197,
+     "admitted": 30930,
+     "enrolled": 3964,
+     "source_url": "https://www.stonybrook.edu/irpe/_media/Common_data_sets/CDS_2025-2026.xlsx",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "c879c2d2-47b3-56ca-ac1e-6d43a9543e85",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 66374,
+     "admitted": 48274,
+     "enrolled": 4596,
+     "source_url": "https://mediafiles.ucsc.edu/iraps/common-data-set/common-data-set-2025-26.pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "0a2ceb2f-9bd6-5ddf-bdfd-593d7ddf1056",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 28230,
+     "admitted": 1699,
+     "enrolled": 1205,
+     "source_url": "https://www.dartmouth.edu/oir/pdfs/cds_2025-26.pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "9d306b12-837c-53c9-b645-24d99801de57",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 33395,
+     "admitted": 3612,
+     "enrolled": 1764,
+     "source_url": "https://provost.tufts.edu/institutionalresearch/wp-content/uploads/sites/5/CDS_2025-2026.pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "0dbf168e-db31-5d11-8535-b9ab25438314",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 61184,
+     "admitted": 52676,
+     "enrolled": 6686,
+     "source_url": "https://ir.ucr.edu/media/558/download",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "6e24a4e2-b0f4-5080-94f4-b31ee65b1fa7",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 57755,
+     "admitted": 31358,
+     "enrolled": 7133,
+     "source_url": "https://aie.vt.edu/content/dam/aie_vt_edu/common-data-set/25-26/2025-2026-CDS.xlsx",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "60ad6112-e752-5e7b-aa97-db274313e0d6",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 59553,
+     "admitted": 32369,
+     "enrolled": 4663,
+     "source_url": "https://bpir.media.uconn.edu/wp-content/uploads/sites/3452/2026/08/UConn_CDS_2025_2026_WEB.pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "6f5f16ac-5bb0-5b67-a064-390fb2ded2b3",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 29362,
+     "admitted": 23172,
+     "enrolled": 4452,
+     "source_url": "https://institutionalresearch.oregonstate.edu/sites/institutionalresearch.oregonstate.edu/files/2026-06/CDS-2025-26_1.pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "c9d404fc-68fc-55af-81b2-dd94142c45e9",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 22187,
+     "admitted": 20541,
+     "enrolled": 5040,
+     "source_url": "https://aire.ku.edu/sites/air/files/files/CDS/KUCDS_2025_2026.pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  },
+  {
+   "university_id": "994a1270-1ef5-589c-a4ba-d4e1371ec13b",
+   "fields": {
+    "admission_summary": {
+     "year": 2025,
+     "cohort": "Common Data Set 2025-2026 (first-time, first-year)",
+     "applicants": 47457,
+     "admitted": 16257,
+     "enrolled": 0,
+     "source_url": "https://oir.uga.edu/wp-content/uploads/UGA_CDS_2025-2026.pdf",
+     "checked_at": "2026-11-16"
+    }
+   }
+  }
+ ]
+}
